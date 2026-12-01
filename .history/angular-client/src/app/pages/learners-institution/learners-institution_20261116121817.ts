@@ -52,7 +52,7 @@ export class LearnersInstitution implements OnInit {
 
   fetchLearners() {
     // Fetch all active learners for this specific institution
-    this.http.get<any[]>(`http://localhost:5215/api/learners/institution/${this.institutionId}`).subscribe({
+    this.http.get<any[]>(`http://localhost:5215/api/Learners/institution/${this.institutionId}`).subscribe({
       next: (res) => {
         this.allLearners = res;
         this.learners = [...this.allLearners];

@@ -129,7 +129,7 @@
 
         <!-- Action Buttons -->
         <div class="action-row">
-          <button class="btn-download" (click)="onDownload()">
+          <button class="btn-download" type="button" aria-haspopup="dialog" (click)="download.open(exportTable, 'Institutions_County')">
             Download <i class="bi bi-caret-down-fill ms-1"></i>
           </button>
           <button class="btn-search" (click)="onSearch()">
@@ -147,7 +147,7 @@
 
         <!-- Data Table -->
         <div class="table-responsive">
-          <table class="custom-table">
+          <table #exportTable class="custom-table">
             <thead>
               <tr>
                 <th>S. No</th>
@@ -184,3 +184,5 @@
     </div>
   </main>
 </div>
+
+<app-download-format-picker #download />

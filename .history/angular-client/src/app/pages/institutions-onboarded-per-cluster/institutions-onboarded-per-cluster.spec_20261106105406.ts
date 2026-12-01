@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { InstitutionsOnboardedPerCluster } from './institutions-onboarded-per-cluster';
+import { describe, beforeEach, it, expect } from 'vitest';import { InstitutionsOnboardedPerCluster } from './institutions-onboarded-per-cluster';
 
 describe('InstitutionsOnboardedPerCluster', () => {
   let component: InstitutionsOnboardedPerCluster;

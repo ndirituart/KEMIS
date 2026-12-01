@@ -54,7 +54,7 @@ export class PendingInstitutionCounty implements OnInit {
     fetchPendingSchools(status: string = this.filter.status) {
     if (!this.county) return;
 
-    // 🔥 If status is 'Select' or empty, we don't send a status param, or we send 'All'
+    //  If status is 'Select' or empty, we don't send a status param, or we send 'All'
     const statusParam = (status === 'Select' || !status) ? 'All' : status;
 
     this.http.get<any>('http://localhost:5215/api/county-education/institutions', { 

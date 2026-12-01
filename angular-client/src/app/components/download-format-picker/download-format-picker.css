@@ -1,0 +1,35 @@
+dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 0;
+  border-radius: .75rem;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 22%);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+.format-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.format-options i {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.download-status {
+  margin: .75rem 0 0;
+}
+
+.cancel {
+  display: block;
+  margin: 1rem 0 0 auto;
+}

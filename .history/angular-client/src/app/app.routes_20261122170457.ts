@@ -74,7 +74,7 @@ export const routes: Routes = [
   { path: 'institutions-onboarded-per-cluster', component: InstitutionsOnboardedPerCluster, canActivate: [cDEGuard], data: { allowedRoles: 'County Director of Education (CDE)' } },
   { path: 'learners-registered-per-cluster', component: LearnersRegisteredPerCluster, canActivate: [cDEGuard], data: { allowedRoles: 'County Director of Education (CDE)' } },
   {
-    path: 'scde', // 🔥 Prefix!
+    path: 'scde', //  Prefix!
     component: ScdeLayout,
     canActivate: [sCDEGuard],
     data: { allowedRoles: ['Sub-County Director of Education (SCDE)'] },

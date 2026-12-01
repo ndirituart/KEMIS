@@ -1,0 +1,53 @@
+/* --- Base --- */
+.page-container { padding: 2rem; background: #f8f9fa; min-height: 100vh; font-family: system-ui, sans-serif; }
+.page-header { border-bottom: 1px solid #e0e0e0; padding-bottom: 1rem; margin-bottom: 2rem; }
+.page-header h2 { font-size: 1.5rem; font-weight: 700; color: #00b4d8; margin: 0; }
+
+/* --- Top Controls --- */
+.top-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.role-selector { display: flex; align-items: center; gap: 10px; }
+.role-selector select { width: 200px; background: #e9ecef; border: none; padding: 0.5rem; border-radius: 6px; }
+.action-buttons { display: flex; gap: 10px; }
+
+/* --- Table --- */
+.table-section { background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.table-search-row { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+.search-input { width: 300px; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; }
+.custom-table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.custom-table thead { background: #00b4d8; color: white; }
+.custom-table th, .custom-table td { padding: 0.8rem 1rem; text-align: left; font-size: 0.9rem; border-right: 1px solid #eee; border-bottom: 1px solid #eee; }
+.custom-table tbody tr:hover { background: #f8f9fa; }
+.table-footer { margin-top: 1rem; font-size: 0.9rem; color: #555; }
+
+.status-text { text-transform: capitalize; margin-right: 5px; }
+.edit-icon { color: #00b4d8; cursor: pointer; font-size: 0.8rem;}
+
+/* --- Buttons --- */
+.btn-outline-red { background: #fff; border: 1px solid #dc3545; color: #dc3545; padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; transition: 0.2s; font-size: 0.9rem;}
+.btn-outline-red:hover { background: #dc3545; color: #fff; }
+.btn-danger { background: #dc143c; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 4px; cursor: pointer; }
+.btn-primary { background: #00b4d8; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 4px; cursor: pointer; }
+
+/* --- Modals --- */
+.modal-backdrop { position: fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1050; }
+.modal-dialog { background:#fff; border-radius:8px; box-shadow:0 4px 20px rgba(0,0,0,0.15); display:flex; flex-direction:column; max-height:90vh; width:100%; overflow:hidden;}
+.large-modal { max-width: 900px; }
+.modal-header { background: #00b4d8; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.btn-close-white { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+.modal-body { padding: 2rem; overflow-y: auto; }
+.modal-footer { padding: 1rem 1.5rem; border-top: 1px solid #eee; display: flex; justify-content: flex-end; gap: 10px; }
+
+/* --- Print/View Modal Specific (Screen 2) --- */
+.pdf-view { padding: 2rem 4rem; color: #333; }
+.section-title { border-bottom: 1px dashed #999; padding-bottom: 0.5rem; margin-top: 1.5rem; font-weight: 700; font-size: 1rem; }
+.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 2rem; margin-top: 1rem; }
+.detail-row { font-size: 0.9rem; display: flex; }
+.detail-row span { width: 180px; font-weight: 500; }
+.guardian-box { background: #f8f9fa; padding: 1rem; border-radius: 8px; border: 1px solid #eee; }
+
+/* --- Edit Modal Specific (Screen 3) --- */
+.form-group { margin-bottom: 1rem; }
+.form-group label { font-size: 0.85rem; color: #555; font-weight: 600; margin-bottom: 0.3rem; display: block; }
+.form-control { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid #ccc; border-radius: 6px; background: #f8f9fa; }
+.form-control:focus { border-color: #00b4d8; outline: none; background: #fff;}
+.read-only-box { background: #e9ecef; padding: 1rem; border-radius: 6px; border: 1px solid #dee2e6; font-size: 0.9rem; }

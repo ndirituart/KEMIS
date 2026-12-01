@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { Support } from './support';
+import { describe, beforeEach, it, expect } from 'vitest';import { Support } from './support';
 
 describe('Support', () => {
   let component: Support;

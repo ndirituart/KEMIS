@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { PendingInspections } from './pending-inspections';
+import { describe, beforeEach, it, expect } from 'vitest';import { PendingInspections } from './pending-inspections';
 
 describe('PendingInspections', () => {
   let component: PendingInspections;

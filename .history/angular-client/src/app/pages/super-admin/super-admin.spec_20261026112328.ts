@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { SuperAdmin } from './super-admin';
+import { describe, beforeEach, it, expect } from 'vitest';import { SuperAdmin } from './super-admin';
 
 describe('SuperAdmin', () => {
   let component: SuperAdmin;

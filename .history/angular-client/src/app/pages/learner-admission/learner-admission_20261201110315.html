@@ -1,0 +1,233 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Learner Admission</h2>
+  </div>
+
+  <!-- Top Controls -->
+  <div class="top-controls">
+    <div class="role-selector">
+      <label>User Role:</label>
+      <select class="form-select">
+        <option>Learner</option>
+      </select>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn-outline-red" routerLink="../'">Add New Learner</button>
+      <button class="btn-outline-red">Transfer</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-section">
+    <div class="table-search-row">
+      <input type="text" class="search-input" placeholder="Search" [(ngModel)]="tableSearch">
+    </div>
+
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Unique Learner Identifier (ULI)</th>
+            <th>Certificate Type</th>
+            <th>Certificate Number</th>
+            <th>Validation Status</th>
+            <th>Full Name</th>
+            <th>Grade</th>
+            <th>Date of Admission</th>
+            <th>Status</th>
+            <th>Profile</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let learner of learners | search: tableSearch; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ learner.uli }}</td>
+            <td>{{ learner.identificationDocumentType }}</td>
+            <td>{{ learner.knecAssessmentNumber || learner.birthCertificateNumber }}</td>
+            <td>{{ learner.knecAssessmentNumber ? 'Valid' : 'In Valid' }}</td>
+            <td>{{ learner.firstName }} {{ learner.middleName }} {{ learner.lastName }}</td>
+            <td>{{ learner.grade }}</td>
+            <td>{{ learner.createdAt | date:'dd/MM/yyyy' }}</td>
+            <td>
+              <span class="status-text">{{ learner.status | titlecase }}</span>
+              <i class="bi bi-pencil-fill edit-icon"></i>
+            </td>
+            <td>
+              <button class="btn-outline-red" (click)="openViewModal(learner)">View</button>
+            </td>
+            <td>
+              <button class="btn-outline-red" (click)="openEditModal(learner)">
+                <i class="bi bi-pencil-square"></i> Edit
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer">Showing 1-{{learners.length}} of {{learners.length}} entries</div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: VIEW LEARNER (Screen 2)           -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showViewModal">
+    <div class="modal-dialog large-modal" style="max-width: 800px;">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">Learner Admissions Details</h5>
+        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
+      </div>
+      
+      <div class="modal-body pdf-view" id="printable-learner">
+        <!-- Header -->
+        <div class="text-center mb-4">
+          <img src="assets/kenya-coat-of-arms.png" height="80" alt="Coat of Arms">
+          <h4 class="mt-3 fw-bold">Admissions Office</h4>
+          <p class="text-danger">Learner Summary Admissions Form</p>
+        </div>
+
+        <!-- (A) Learner Details -->
+        <h6 class="section-title">(A) LEARNER DETAILS</h6>
+        <div class="details-grid">
+          <div class="detail-row"><span>First Name</span>: {{ selectedLearner?.firstName }}</div>
+          <div class="detail-row"><span>Middle Name</span>: {{ selectedLearner?.middleName || '' }}</div>
+          <div class="detail-row"><span>Last Name</span>: {{ selectedLearner?.lastName }}</div>
+          <div class="detail-row"><span>Country of Residence</span>: Kenya</div>
+          <div class="detail-row"><span>County</span>: {{ selectedLearner?.county }}</div>
+          <div class="detail-row"><span>Sub County</span>: {{ selectedLearner?.subCounty }}</div>
+          <div class="detail-row"><span>Location of Birth</span>: {{ selectedLearner?.locationOfBirth || '' }}</div>
+          <div class="detail-row"><span>KNEC Assessment Number</span>: {{ selectedLearner?.knecAssessmentNumber || '' }}</div>
+          <div class="detail-row"><span>Learner Interest</span>: {{ selectedLearner?.learnerInterest || '' }}</div>
+          <div class="detail-row"><span>Medical Condition</span>: {{ selectedLearner?.medicalCondition || '' }}</div>
+          <div class="detail-row"><span>Religion</span>: {{ selectedLearner?.religion || '' }}</div>
+          <div class="detail-row"><span>Unique Learner Identifier</span>: {{ selectedLearner?.uli }}</div>
+        </div>
+
+        <!-- Biographical Info -->
+        <h6 class="section-title">Biographical Information</h6>
+        <div class="details-grid">
+          <div class="detail-row"><span>Gender</span>: {{ selectedLearner?.gender }}</div>
+          <div class="detail-row"><span>Date of Birth</span>: {{ selectedLearner?.dateOfBirth }}</div>
+          <div class="detail-row"><span>Orphan</span>: {{ selectedLearner?.isOrphan ? 'YES' : 'NO' }}</div>
+          <div class="detail-row"><span>SNE/disability</span>: {{ selectedLearner?.isSne ? 'YES' : 'NO' }}</div>
+          <div class="detail-row"><span>Identification Doc Type</span>: {{ selectedLearner?.identificationDocumentType }}</div>
+          <div class="detail-row"><span>ID / Birth Cert Number</span>: {{ selectedLearner?.birthCertificateNumber }}</div>
+          <div class="detail-row"><span>Grade</span>: {{ selectedLearner?.grade }}</div>
+          <div class="detail-row"><span>Boarding Status</span>: {{ selectedLearner?.boardingStatus }}</div>
+        </div>
+
+        <!-- (B) Parent/Guardian Details -->
+        <h6 class="section-title">(B) Parent/Guardian Details</h6>
+        <div class="details-grid guardian-box">
+          <div class="detail-row"><span>Parent Name</span>: {{ selectedLearner?.parentFirstName }} {{ selectedLearner?.parentLastName }}</div>
+          <div class="detail-row"><span>Relationship</span>: {{ selectedLearner?.parentRelationship }}</div>
+          <div class="detail-row"><span>National ID</span>: {{ selectedLearner?.parentNationalId }}</div>
+          <div class="detail-row"><span>Mobile Number</span>: {{ selectedLearner?.parentMobileNo }}</div>
+          <div class="detail-row"><span>Email</span>: {{ selectedLearner?.parentEmailId }}</div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn-danger" (click)="closeModals()">Close</button>
+        <button class="btn-outline-red" onclick="window.print()">Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: EDIT LEARNER (Screen 3)           -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showEditModal">
+    <div class="modal-dialog large-modal">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">Edit Learner Details</h5>
+        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
+      </div>
+      
+      <div class="modal-body scrollable-body">
+        <form>
+          <!-- GRADE & KNEC -->
+          <h6 class="text-danger">Grade Details</h6>
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <label>Grade Level *</label>
+              <select class="form-control" [(ngModel)]="editData.grade" name="grade">
+                <option value="Grade 7">Grade 7</option>
+                <option value="Grade 8">Grade 8</option>
+                <option value="Grade 9">Grade 9</option>
+                <option value="Grade 10">Grade 10</option>
+                <option value="Grade 11">Grade 11</option>
+                <option value="Grade 12">Grade 12</option>
+              </select>
+            </div>
+            <div class="col-md-6 form-group">
+              <label>KNEC Assessment Number *</label>
+              <input type="text" class="form-control" [(ngModel)]="editData.knecAssessmentNumber" name="knec">
+            </div>
+          </div>
+
+          <!-- PERSONAL INFO -->
+          <h6 class="text-danger mt-4">Personal Information</h6>
+          <div class="row">
+            <div class="col-md-4 form-group">
+              <label>First Name *</label>
+              <input type="text" class="form-control" [(ngModel)]="editData.firstName" name="fname">
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Middle Name</label>
+              <input type="text" class="form-control" [(ngModel)]="editData.middleName" name="mname">
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Last Name *</label>
+              <input type="text" class="form-control" [(ngModel)]="editData.lastName" name="lname">
+            </div>
+          </div>
+
+          <div class="row mt-2">
+            <div class="col-md-6 form-group">
+              <label>Learner Interests</label>
+              <input type="text" class="form-control" [(ngModel)]="editData.learnerInterest" name="interest">
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Medical Condition</label>
+              <input type="text" class="form-control" [(ngModel)]="editData.medicalCondition" name="medical">
+            </div>
+          </div>
+
+          <!-- IDENTIFICATION (Highlighting the 18+ logic) -->
+          <h6 class="text-danger mt-4">Citizenship Information</h6>
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <label>Identification Document Type</label>
+              <select class="form-control" [(ngModel)]="editData.identificationDocumentType" name="idtype">
+                <option value="Birth Certificate">Birth Certificate</option>
+                <option value="National ID">National ID (For 18+)</option>
+              </select>
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Document Number</label>
+              <input type="text" class="form-control" [(ngModel)]="editData.birthCertificateNumber" name="docnum">
+            </div>
+          </div>
+
+          <!-- GUARDIAN (READ ONLY) -->
+          <h6 class="text-muted mt-5">Parent/Guardian Details (Read Only)</h6>
+          <div class="read-only-box">
+            <p><strong>Name:</strong> {{ editData.parentFirstName }} {{ editData.parentLastName }}</p>
+            <p><strong>ID:</strong> {{ editData.parentNationalId }}</p>
+            <p><strong>Mobile:</strong> {{ editData.parentMobileNo }}</p>
+            <p class="text-muted small">Guardian details cannot be changed here. Contact the system administrator.</p>
+          </div>
+
+        </form>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn-danger" (click)="closeModals()">Cancel</button>
+        <button class="btn-primary" (click)="saveLearner()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>

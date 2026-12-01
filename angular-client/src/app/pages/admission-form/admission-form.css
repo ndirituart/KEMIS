@@ -1,0 +1,45 @@
+/* --- Base --- */
+.page-container { padding: 2rem; background: #f4f7f9; min-height: 100vh; font-family: system-ui, sans-serif; }
+.page-header { margin-bottom: 2rem; }
+.page-header h2 { font-size: 1.5rem; font-weight: 700; color: #1a1a1a; }
+
+/* --- Stepper --- */
+.stepper { display: flex; align-items: center; justify-content: center; margin-bottom: 3rem; }
+.step { display: flex; flex-direction: column; align-items: center; opacity: 0.4; transition: 0.3s; }
+.step.active { opacity: 1; }
+.step-icon { width: 40px; height: 40px; border-radius: 50%; background: #00b4d8; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; margin-bottom: 0.5rem; }
+.step.active .step-icon { background: #ff7f50; /* Orange for active */ }
+.step-label { font-size: 0.85rem; font-weight: 600; color: #555; }
+.step-line { flex-grow: 1; height: 2px; background: #e0e0e0; margin: 0 1rem; max-width: 150px; }
+
+/* --- Form Layout --- */
+.form-step { background: #fff; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); max-width: 1100px; margin: 0 auto; }
+.form-row { display: flex; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.form-group { display: flex; flex-direction: column; flex: 1; min-width: 250px; }
+.form-group label { font-size: 0.9rem; font-weight: 600; color: #333; margin-bottom: 0.4rem; }
+.form-control { padding: 0.7rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem; background: #f8f9fa; }
+.form-control:focus { background: #fff; border-color: #00b4d8; outline: none; }
+.form-control[readonly] { background: #e9ecef; color: #666; cursor: not-allowed; }
+
+/* --- Col widths --- */
+.col-4 { flex: 0 0 calc(33.333% - 1rem); }
+.col-6 { flex: 0 0 calc(50% - 1rem); }
+
+/* --- Headings & Colors --- */
+.text-orange { color: #ff7f50; font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; }
+
+/* --- Radios --- */
+.radio-group { display: flex; gap: 1rem; padding-top: 0.5rem; }
+.radio-group label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; cursor: pointer; }
+
+/* --- Buttons --- */
+.form-footer { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 3rem; border-top: 1px solid #eee; padding-top: 1.5rem; }
+.btn-outline-red { background: white; border: 1px solid #dc3545; color: #dc3545; padding: 0.6rem 2rem; border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+.btn-outline-red:hover { background: #dc3545; color: white; }
+.btn-primary { background: #00b4d8; color: white; border: none; padding: 0.6rem 2rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+.btn-secondary { background: #6c757d; color: white; border: none; padding: 0.6rem 2rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+
+/* --- Review Box --- */
+.review-box { background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border: 1px solid #eee; }
+.review-box h5 { color: #00b4d8; margin-bottom: 1rem; font-size: 1rem; font-weight: 700; }
+.review-box p { margin-bottom: 0.5rem; font-size: 0.95rem; color: #333; }

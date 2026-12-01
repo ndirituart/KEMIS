@@ -1,3 +1,4 @@
+import { DownloadFormatPicker } from '../../components/download-format-picker/download-format-picker';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,7 @@ import { SearchPipe } from '../../pipes/search.pipe';
 @Component({
   selector: 'app-learners-institution',
   standalone: true,
-  imports: [CommonModule, FormsModule, SearchPipe],
+  imports: [DownloadFormatPicker, CommonModule, FormsModule, SearchPipe],
   templateUrl: './learners-institution.html',
   styleUrl: './learners-institution.css'
 })
@@ -39,6 +40,10 @@ export class LearnersInstitution implements OnInit {
   allLearners: any[] = [];
   learners: any[] = [];
   institutionId: number = 18; // Default fallback
+  download: any;
+
+    // Modals State
+  showSearchModal = false;
 
   ngOnInit() {
     // Get the institutionId of the logged-in HOI
@@ -52,7 +57,7 @@ export class LearnersInstitution implements OnInit {
 
   fetchLearners() {
     // Fetch all active learners for this specific institution
-    this.http.get<any[]>(`http://localhost:5215/api/learners/institution/${this.institutionId}`).subscribe({
+    this.http.get<any[]>(`http://localhost:5215/api/Learners/institution/${this.institutionId}`).subscribe({
       next: (res) => {
         this.allLearners = res;
         this.learners = [...this.allLearners];
@@ -85,7 +90,4 @@ export class LearnersInstitution implements OnInit {
     this.cdr.detectChanges();
   }
 
-  onDownload() {
-    console.log('Downloading data...');
-  }
 }

@@ -1,3 +1,4 @@
+import { DownloadFormatPicker } from '../../components/download-format-picker/download-format-picker';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -5,7 +6,7 @@ import { SearchPipe } from '../../pipes/search.pipe'; //for filtering
 
 @Component({
   selector: 'app-orphan-orphanLearners-sub-county',
-  imports: [CommonModule, FormsModule, SearchPipe],
+  imports: [DownloadFormatPicker, CommonModule, FormsModule, SearchPipe],
   templateUrl: './orphan-learners-sub-county.html',
   styleUrl: './orphan-learners-sub-county.css',
 })
@@ -43,7 +44,4 @@ export class OrphanLearnersSubCounty {
       console.log('Searching with filters:', this.filter);
     }
   
-    onDownload() {
-      console.log('Downloading data...');
-    }
 }

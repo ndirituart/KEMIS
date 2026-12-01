@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { SearchPipe } from '../../pipes/search.pipe';
 import { NotificationService } from '../../services/notifications.service';
 
-// 🔥 1. Define the interface so TS knows what a school looks like
+//  1. Define the interface so TS knows what a school looks like
 export interface School {
   institutionId: number;
   institutionName: string;
@@ -48,7 +48,7 @@ export class PendingInspections implements OnInit {
   showUploadModal = false;
   showCommentModal = false;
 
-  // 🔥 2. Explicitly type selectedSchool
+  //  2. Explicitly type selectedSchool
   selectedSchool: School | null = null;
 
   uploadData = { file: null as File | null, date: '' };
@@ -71,7 +71,7 @@ export class PendingInspections implements OnInit {
 
   openDetailsModal(school: School) {
     this.selectedSchool = school;
-    console.log('Selected School Details:', this.selectedSchool); // 🔥 DEBUG: Check console
+    console.log('Selected School Details:', this.selectedSchool); //  DEBUG: Check console
     this.showDetailsModal = true;
   }
 

@@ -168,7 +168,7 @@ public class InstitutionWorkflowService
        // Get SCQASO Profile (From the SubCountyQualityAssurance table)
     public async Task<SubCountyQualityAssurance> GetScqasoProfileAsync(int userId, CancellationToken ct)
     {
-        // 🔥 Notice we are querying _context.SubCountyQualityAssurances
+        //  Notice we are querying _context.SubCountyQualityAssurances
         var scqasoMapping = await _context.SubCountyQualityAssurances
             .FirstOrDefaultAsync(s => s.userId == userId && s.isActive, ct);
 

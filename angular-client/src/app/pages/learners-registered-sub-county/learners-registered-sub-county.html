@@ -61,7 +61,7 @@
 
     <!-- Download Button -->
     <div class="action-row">
-      <button class="btn-download" (click)="onDownload()">
+      <button class="btn-download" type="button" aria-haspopup="dialog" (click)="download.open(exportTable, 'Learners_SubCounty')">
         Download <i class="bi bi-caret-down-fill ms-1"></i>
       </button>
     </div>
@@ -77,7 +77,7 @@
 
     <!-- Data Table Wrapper -->
     <div class="table-responsive">
-      <table class="custom-table">
+      <table #exportTable class="custom-table">
         <thead>
           <tr>
             <th>S. No</th>
@@ -127,3 +127,5 @@
 
   </div>
 </div>
+
+<app-download-format-picker #download />

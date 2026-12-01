@@ -13,7 +13,7 @@ public class Learner
     
     public int institutionId { get; set; }
     public string institutionName { get; set; } = string.Empty;
-    public string cluster {get; set;} = string.Empty; //later for classification
+    public string? cluster {get; set;} // The ? makes it nullable //later for classification
     public string county {get; set;} = string.Empty; //later for CDE access
     public string subCounty {get; set;} = string.Empty; //later for SCDE access
     public string uli { get; set; } = string.Empty;

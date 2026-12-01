@@ -99,7 +99,7 @@ export const routes: Routes = [
   {
   path: 'scqaso',
   component: ScqasoLayout,
-  // canActivate: [subCountyQAGuard], // 🔥 COMMENT THIS OUT
+  // canActivate: [subCountyQAGuard], //  COMMENT THIS OUT
   children: [
     { path: '', redirectTo: 'sub-county-quality-assurance', pathMatch: 'full' },
     { path: 'sub-county-quality-assurance', component: SubCountyQualityAssurance },

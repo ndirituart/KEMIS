@@ -1,3 +1,4 @@
+import { DownloadFormatPicker } from '../../components/download-format-picker/download-format-picker';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,7 +11,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router'; //nav l
 @Component({
   selector: 'app-institutions-registered-county',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive, SearchPipe],
+  imports: [DownloadFormatPicker, CommonModule, FormsModule, RouterLink, RouterLinkActive, SearchPipe],
   templateUrl: './institution-registered-county.html',
   styleUrl: './institution-registered-county.css',
 })
@@ -76,7 +77,4 @@ export class InstitutionRegisteredCounty implements OnInit {
     this.cdr.detectChanges();
   }
 
-  onDownload() {
-    console.log('Downloading data...');
-  }
 }

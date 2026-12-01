@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { LearnersInstitution } from './learners-institution';
+import { describe, beforeEach, it, expect } from 'vitest';import { LearnersInstitution } from './learners-institution';
 
 describe('LearnersInstitution', () => {
   let component: LearnersInstitution;

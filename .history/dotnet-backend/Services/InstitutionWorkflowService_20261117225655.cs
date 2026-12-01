@@ -111,7 +111,7 @@ public class InstitutionWorkflowService
         var query = _context.BasicEducations
             .Where(s => s.subCounty.ToLower().Contains(subCounty.ToLower()));
 
-        // 🔥 THE MAGIC LOGIC
+        //  THE MAGIC LOGIC
         if (string.IsNullOrEmpty(status) || status == "Select" || status == "All")
         {
             // If "Select" or "All", show EVERYTHING EXCEPT "approved"
@@ -132,7 +132,7 @@ public class InstitutionWorkflowService
             .OrderByDescending(a => a.assignmentId)
             .ToListAsync(ct);
 
-        // 🔥 THIS IS THE RETURN STATEMENT THAT WAS MISSING
+        //  THIS IS THE RETURN STATEMENT THAT WAS MISSING
         return new
         {
             subCounty = subCounty,

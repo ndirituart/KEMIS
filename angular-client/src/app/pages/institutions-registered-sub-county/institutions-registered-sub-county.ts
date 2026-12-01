@@ -1,3 +1,4 @@
+import { DownloadFormatPicker } from '../../components/download-format-picker/download-format-picker';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { NotificationService } from '../../services/notifications.service';
 @Component({
   selector: 'app-institutions-registered-sub-county',
   standalone: true,
-  imports: [CommonModule, FormsModule, SearchPipe],
+  imports: [DownloadFormatPicker, CommonModule, FormsModule, SearchPipe],
   templateUrl: './institutions-registered-sub-county.html',
   styleUrl: './institutions-registered-sub-county.css',
 })
@@ -38,7 +39,6 @@ export class InstitutionsRegisteredSubCounty implements OnInit {
   tableSearch = '';
 
   // Modals State
-  showDownloadModal = false;
   showSearchModal = false;
  
 
@@ -101,55 +101,4 @@ export class InstitutionsRegisteredSubCounty implements OnInit {
     this.cdr.detectChanges();
   }
 
-  // --- Download Logic ---
-  downloadData(format: 'csv' | 'excel') {
-    if (this.institutions.length === 0) {
-      this.notification.showError('No data to download.');
-      return;
-    }
-
-    this.showDownloadModal = false;
-
-    if (format === 'csv') {
-      // Generate CSV
-      const headers = ['Institution ID', 'Certificate Number', 'Institution Name', 'Type', 'Sub County', 'Level', 'Created At'];
-      const csvData = this.institutions.map(i => [
-        i.institutionId, i.certificateNumber || 'N/A', i.institutionName, 
-        i.institutionType, i.subCounty, i.institutionLevel, i.createdAt, i.supervisorId, i.updatedAt
-      ]);
-
-      const csvContent = [
-        headers.join(','),
-        ...csvData.map(row => row.map(cell => `"${cell}"`).join(','))
-      ].join('\n');
-
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      this.triggerDownload(blob, `Institutions_${this.filter.subCounty}.csv`);
-      
-    } else {
-      // For Excel, we generate an HTML table and download as .xls
-      // (A simple way to do it without external libraries)
-      let html = '<table><thead><tr><th>ID</th><th>Cert No</th><th>Name</th><th>Type</th><th>Sub County</th><th>Level</th><th>Date</th></tr></thead><tbody>';
-      this.institutions.forEach(i => {
-        html += `<tr><td>${i.institutionId}</td><td>${i.certificateNumber}</td><td>${i.institutionName}</td><td>${i.institutionType}</td><td>${i.subCounty}</td><td>${i.institutionLevel}</td><td>${i.createdAt}</td><td>${i.supervisorId}</td><td>${i.updatedAt}</td></tr>`;
-      });
-      html += '</tbody></table>';
-      
-      const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
-      this.triggerDownload(blob, `Institutions_${this.filter.subCounty}.xls`);
-    }
-
-    this.notification.showSuccess(`Downloaded as ${format.toUpperCase()}`);
-  }
-
-  private triggerDownload(blob: Blob, filename: string) {
-    const link = document.createElement('a');
-    const url = URL.createObjectURL(blob);
-    link.setAttribute('href', url);
-    link.setAttribute('download', filename);
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
 }

@@ -1,0 +1,23 @@
+<dialog #dialog aria-label="Download data" (cancel)="busy() && $event.preventDefault()">
+  <h2>Download data</h2>
+  <p>Choose a file format.</p>
+  <div class="format-options">
+    @for (format of formats; track format.extension) {
+      <button type="button" [class]="'btn btn-outline-' + format.color"
+        [disabled]="busy() || !hasRows()" (click)="download(format.extension)">
+        <i [class]="'bi ' + format.icon" aria-hidden="true"></i>
+        {{ format.label }}
+      </button>
+    }
+  </div>
+  @if (!hasRows()) {
+    <p class="download-status" role="status">No rows match the current view.</p>
+  }
+  @if (busy()) {
+    <p class="download-status" role="status">Preparing your file…</p>
+  }
+  @if (error()) {
+    <p class="download-status text-danger" role="alert">{{ error() }}</p>
+  }
+  <button type="button" class="btn btn-outline-secondary cancel" (click)="dismiss()" [disabled]="busy()">Cancel</button>
+</dialog>

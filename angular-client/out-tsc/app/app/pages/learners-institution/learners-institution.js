@@ -173,7 +173,7 @@ export class LearnersInstitution {
     }
     fetchLearners() {
         // Fetch all active learners for this specific institution
-        this.http.get(`http://localhost:5215/api/learners/institution/${this.institutionId}`).subscribe({
+        this.http.get(`http://localhost:5215/api/Learners/institution/${this.institutionId}`).subscribe({
             next: (res) => {
                 this.allLearners = res;
                 this.learners = [...this.allLearners];

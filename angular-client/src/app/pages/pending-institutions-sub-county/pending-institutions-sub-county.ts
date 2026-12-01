@@ -32,7 +32,6 @@ export class PendingInstitutionsSubCounty implements OnInit {
   showAssignModal = false;
   showAssignScqasoModal = false;
   showViewModal = false;
-  showDownloadModal = false;
 
   selectedInstitution: any = null;
   scdeSubCounty: string = ''; //open to whichever SCDE logs in
@@ -83,42 +82,6 @@ export class PendingInstitutionsSubCounty implements OnInit {
 
   onSearch() {
     this.fetchInstitutions(this.filter.status);
-  }
-
-  // --- Download Logic ---
-  downloadData(format: 'csv' | 'excel') {
-    if (this.institutions.length === 0) {
-      this.notification.showError('No data to download.');
-      return;
-    }
-    this.showDownloadModal = false;
-
-    if (format === 'csv') {
-      const headers = ['ID', 'Cert No', 'Name', 'Sub County', 'Status', 'Assigned To', 'Date'];
-      const csvData = this.institutions.map(i => [
-        i.institutionId || 'N/A', i.certificateNumber || 'N/A', i.institutionName || 'N/A',
-        i.subCounty || 'N/A', i.status || 'N/A', i.supervisorId || 'N/A', i.createdAt || 'N/A'
-      ]);
-      const csvContent = [headers.join(','), ...csvData.map(row => row.map(cell => `"${cell}"`).join(','))].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      this.triggerDownload(blob, `Institutions_SubCounty.csv`);
-    } else {
-      let html = '<table><thead><tr><th>ID</th><th>Cert No</th><th>Name</th><th>Sub County</th><th>Status</th><th>Assigned To</th><th>Date</th></tr></thead><tbody>';
-      this.institutions.forEach(i => {
-        html += `<tr><td>${i.institutionId}</td><td>${i.certificateNumber}</td><td>${i.institutionName}</td><td>${i.subCounty}</td><td>${i.status}</td><td>${i.supervisorId}</td><td>${i.createdAt}</td></tr>`;
-      });
-      html += '</tbody></table>';
-      const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
-      this.triggerDownload(blob, `Institutions_SubCounty.xls`);
-    }
-    this.notification.showSuccess(`Downloaded as ${format.toUpperCase()}`);
-  }
-
-  private triggerDownload(blob: Blob, filename: string) {
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = filename;
-    link.click();
   }
 
   // --- Assign SCQASO Logic ---

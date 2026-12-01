@@ -71,11 +71,15 @@
     </div>
 
     <!-- Download Button -->
-    <div class="action-row">
-      <button class="btn-download" (click)="onDownload()">
-        Download <i class="bi bi-caret-down-fill ms-1"></i>
-      </button>
-    </div>
+    <!-- Action Buttons (Update these) -->
+      <div class="action-row">
+        <button class="btn-download" type="button" aria-haspopup="dialog" (click)="download.open(exportTable, 'Institutions_' + filter.subCounty)">
+          Download <i class="bi bi-caret-down-fill ms-1"></i>
+        </button>
+        <button class="btn-search" (click)="showSearchModal = true">
+          Search
+        </button>
+      </div>
   </div>
 
   <!-- Table Section -->
@@ -88,7 +92,7 @@
 
     <!-- Data Table Wrapper -->
     <div class="table-responsive">
-      <table class="custom-table">
+      <table #exportTable class="custom-table">
         <thead>
           <tr>
             <th>S. No</th>
@@ -134,3 +138,5 @@
 
   </div>
 </div>
+
+<!-- <app-download-format-picker/></app-download-format-picker> -->

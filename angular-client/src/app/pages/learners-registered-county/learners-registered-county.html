@@ -1,5 +1,4 @@
 <div class="dashboard-wrapper">
-  
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <nav class="sidebar-nav">
@@ -22,12 +21,20 @@
           <span>KEMIS Reports</span>
         </a>
         <ul class="nav-children">
-          <li><a routerLink="/institution-registered-county">Institutions onboarded in the County</a></li>
+          <li>
+            <a routerLink="/institution-registered-county">Institutions onboarded in the County</a>
+          </li>
           <li><a routerLink="/learners-registered-county">Learner list in the County</a></li>
           <li><a routerLink="/learners-per-grade-county">Learners Per Grade in the County</a></li>
           <li><a routerLink="/pending-institution-county">Pending Institutions onboarding</a></li>
-          <li><a routerLink="/institutions-onboarded-per-cluster">Institution Onboarding per Cluster</a></li>
-          <li><a routerLink="/learners-registered-per-cluster">Learners Registered Per Cluster</a></li>
+          <li>
+            <a routerLink="/institutions-onboarded-per-cluster"
+              >Institution Onboarding per Cluster</a
+            >
+          </li>
+          <li>
+            <a routerLink="/learners-registered-per-cluster">Learners Registered Per Cluster</a>
+          </li>
         </ul>
       </div>
 
@@ -77,8 +84,7 @@
 
   <!-- MAIN CONTENT -->
   <main class="main-content">
-    
-    <!-- THE MISSING HEADER 🔥
+    <!-- THE MISSING HEADER 
     <header class="top-header">
       <div class="header-left">
         <button class="back-btn" routerLink="/county-education">
@@ -100,7 +106,6 @@
 
     <!-- Page Content -->
     <div class="page-container">
-      
       <div class="page-header">
         <h2>Learners Registered Per County</h2>
       </div>
@@ -108,7 +113,6 @@
       <!-- Filters Section -->
       <div class="filter-section">
         <div class="filter-grid">
-          
           <div class="filter-group">
             <label>Institution Level</label>
             <select class="form-select" [(ngModel)]="filter.institutionLevel">
@@ -139,24 +143,28 @@
 
           <div class="filter-group">
             <label>From</label>
-            <input type="date" class="form-control" [(ngModel)]="filter.fromDate">
+            <input type="date" class="form-control" [(ngModel)]="filter.fromDate" />
           </div>
 
           <div class="filter-group">
             <label>To</label>
-            <input type="date" class="form-control" [(ngModel)]="filter.toDate">
+            <input type="date" class="form-control" [(ngModel)]="filter.toDate" />
           </div>
-          
+
           <div class="filter-group empty-spacer"></div>
-          
+
           <div class="filter-group align-end">
             <button class="btn-search" (click)="onSearch()">Search</button>
           </div>
-
         </div>
 
         <div class="action-row">
-          <button class="btn-download" (click)="onDownload()">
+          <button
+            class="btn-download"
+            type="button"
+            aria-haspopup="dialog"
+            (click)="download.open(exportTable, 'Learners_County')"
+          >
             Download <i class="bi bi-caret-down-fill ms-1"></i>
           </button>
         </div>
@@ -165,11 +173,16 @@
       <!-- Table Section -->
       <div class="table-section">
         <div class="table-search-row">
-          <input type="text" class="form-control search-input" placeholder="Search" [(ngModel)]="tableSearch">
+          <input
+            type="text"
+            class="form-control search-input"
+            placeholder="Search"
+            [(ngModel)]="tableSearch"
+          />
         </div>
 
         <div class="table-responsive">
-          <table class="custom-table">
+          <table #exportTable class="custom-table">
             <thead>
               <tr>
                 <th>S. No</th>
@@ -214,8 +227,8 @@
         <div class="table-footer">
           <span>Showing 1-25 of 2653 entries</span>
         </div>
-
       </div>
     </div>
   </main>
 </div>
+<app-download-format-picker #download />

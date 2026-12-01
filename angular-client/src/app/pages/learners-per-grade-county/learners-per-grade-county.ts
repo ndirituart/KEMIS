@@ -1,3 +1,4 @@
+import { DownloadFormatPicker } from '../../components/download-format-picker/download-format-picker';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +10,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router'; //nav links
 @Component({
   selector: 'app-learners-per-grade-county',
   standalone: true,
-  imports: [CommonModule, FormsModule, SearchPipe, RouterLink, RouterLinkActive ],
+  imports: [DownloadFormatPicker, CommonModule, FormsModule, SearchPipe, RouterLink, RouterLinkActive ],
   templateUrl: './learners-per-grade-county.html',
   styleUrl: './learners-per-grade-county.css'
 })
@@ -118,7 +119,4 @@ export class LearnersPerGradeCounty {
     console.log('Searching with filters:', this.filter);
   }
 
-  onDownload() {
-    console.log('Downloading data...');
-  }
 }

@@ -49,35 +49,12 @@
 
       <!-- Action Buttons (Update these) -->
       <div class="action-row">
-        <button class="btn-download" (click)="showDownloadModal = true">
+        <button class="btn-download" type="button" aria-haspopup="dialog" (click)="download.open(exportTable, 'Institutions_' + filter.subCounty)">
           Download <i class="bi bi-caret-down-fill ms-1"></i>
         </button>
         <button class="btn-search" (click)="showSearchModal = true">
           Search
         </button>
-      </div>
-
-      <!-- ========================================== -->
-      <!-- MODAL 1: DOWNLOAD OPTIONS                  -->
-      <!-- ========================================== -->
-      <div class="modal-backdrop" *ngIf="showDownloadModal">
-        <div class="modal-dialog small-modal">
-          <div class="modal-header bg-info text-white">
-            <h5 class="modal-title">Download Data</h5>
-            <button type="button" class="btn-close btn-close-white" (click)="showDownloadModal = false"></button>
-          </div>
-          <div class="modal-body text-center py-4">
-            <p class="mb-4">Select the format you want to download.</p>
-            <div class="d-flex justify-content-center gap-3">
-              <button class="btn btn-outline-success btn-lg px-4" (click)="downloadData('excel')">
-                <i class="bi bi-file-earmark-excel"></i> Excel
-              </button>
-              <button class="btn btn-outline-primary btn-lg px-4" (click)="downloadData('csv')">
-                <i class="bi bi-filetype-csv"></i> CSV
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- ========================================== -->
@@ -126,7 +103,7 @@
 
     <!-- Data Table Wrapper (for horizontal scrolling) -->
     <div class="table-responsive">
-      <table class="custom-table">
+      <table #exportTable class="custom-table">
         <thead>
           <tr>
             <th>S. No</th>
@@ -170,3 +147,4 @@
 
   </div>
 </div>
+<app-download-format-picker #download />

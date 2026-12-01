@@ -1,3 +1,4 @@
+import { DownloadFormatPicker } from '../../components/download-format-picker/download-format-picker';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +7,7 @@ import { SearchPipe } from '../../pipes/search.pipe';
 @Component({
   selector: 'app-learners-registered-sub-county',
   standalone: true, // Added this to ensure it compiles as standalone
-  imports: [CommonModule, FormsModule, SearchPipe],
+  imports: [DownloadFormatPicker, CommonModule, FormsModule, SearchPipe],
   templateUrl: './learners-registered-sub-county.html',
   styleUrl: './learners-registered-sub-county.css',
 })
@@ -42,7 +43,4 @@ export class LearnersRegisteredSubCounty {
     console.log('Searching with filters:', this.filter);
   }
 
-  onDownload() {
-    console.log('Downloading data...');
-  }
 }
