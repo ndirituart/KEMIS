@@ -21,3 +21,7 @@ SET
     "county" = 'Nairobi',
     "subCounty" = 'Embakasi'
 WHERE "institutionId" = 18;
+
+
+--ANOTHER QUERY To fix indexing issue
+SELECT setval(pg_get_serial_sequence('"Learners"', 'learnerId'), coalesce(max("learnerId"), 1), max("learnerId") IS NOT NULL) FROM "Learners";

@@ -17,31 +17,86 @@ public class LearnersController : ControllerBase
 
     // 1. CREATE LEARNER (Auto-fills School Data by Fetching from the logged in school)
     [HttpPost("CreateALearner")]
-    public async Task<IActionResult> CreateLearner([FromBody] Learner learner)
+    public async Task<IActionResult> CreateLearner([FromForm] CreateLearnerRequest req)
     {
-        if (learner == null) return BadRequest("Invalid data.");
+        if (req == null) return BadRequest("Invalid data.");
 
-        // 1. Fetch the school to get its details
-        var school = await _context.BasicEducations.FindAsync(learner.institutionId);
+        // 1. Fetch the school
+        var school = await _context.BasicEducations.FindAsync(req.institutionId);
         if (school == null) return NotFound("Institution not found.");
 
-        // 2. Automatically classify the learner based on the school
-        learner.institutionName = school.institutionName;
-        learner.county = school.county;
-        learner.subCounty = school.subCounty;
-        learner.cluster = school.cluster ?? "Unclassified";
+        // 2. Setup Upload Folder
+        var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "learners");
+        if (!Directory.Exists(uploadsFolder)) Directory.CreateDirectory(uploadsFolder);
 
-        // 3. Generate the ULI
-        learner.uli = await GenerateUniqueLearnerIdentifier(learner.isSne);
-        
-        // 4. Set defaults
-        learner.createdAt = DateTime.UtcNow.ToString("o");
-        learner.status = "active";
+        // 3. Helper to save files
+        async Task<string?> SaveFile(IFormFile? file)
+        {
+            if (file == null || file.Length == 0) return null;
+            var uniqueName = Guid.NewGuid().ToString() + "_" + file.FileName;
+            var filePath = Path.Combine(uploadsFolder, uniqueName);
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.CopyToAsync(stream);
+            }
+            return $"/uploads/Learners/{uniqueName}";
+        }
+
+        // 4. Save Files. The Controller takes the DTO, saves the files to the server, 
+        // takes the file paths, and maps everything into the Learner entity.
+        var photoUrl = await SaveFile(req.studentPhoto);
+        var certUrl = await SaveFile(req.studentBirthCert);
+        var parentIdUrl = await SaveFile(req.parentIdFile);
+
+        // 5. Map to Database Entity
+        var learner = new Learner
+        {
+            institutionId = req.institutionId,
+            institutionName = school.institutionName,
+            county = school.county,
+            subCounty = school.subCounty,
+            cluster = school.cluster ?? "Unclassified",
+            
+            firstName = req.firstName,
+            middleName = req.middleName,
+            lastName = req.lastName,
+            knecAssessmentNumber = req.knecAssessmentNumber,
+            countyOfBirth = req.countyOfBirth,
+            subCountyOfBirth = req.subCountyOfBirth,
+            locationOfBirth = req.locationOfBirth,
+            learnerInterest = req.learnerInterest,
+            medicalCondition = req.medicalCondition,
+            religion = req.religion,
+            gender = req.gender,
+            dateOfBirth = req.dateOfBirth,
+            isOrphan = req.isOrphan,
+            isSne = req.isSne,
+            nationality = req.nationality,
+            identificationDocumentType = req.identificationDocumentType,
+            birthCertificateNumber = req.birthCertificateNumber,
+            grade = req.grade,
+            
+            parentFirstName = req.parentFirstName,
+            parentLastName = req.parentLastName,
+            parentRelationship = req.parentRelationship,
+            parentNationalId = req.parentNationalId,
+            parentMobileNo = req.parentMobileNo,
+            parentEmailId = req.parentEmailId,
+
+            // Save File URLs
+            studentPhotoUrl = photoUrl,
+            studentBirthCertUrl = certUrl,
+            parentIdUrl = parentIdUrl,
+
+            uli = "TEMP-ULI", // We can add the generator logic back later
+            createdAt = DateTime.UtcNow.ToString("o"),
+            status = "active"
+        };
 
         _context.Learners.Add(learner);
         await _context.SaveChangesAsync();
 
-        return Ok(new { message = "Learner created and classified successfully!", learner });
+        return Ok(new { message = "Learner created successfully!", learner });
     }
 
     //Generate ULI

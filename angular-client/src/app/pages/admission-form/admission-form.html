@@ -81,7 +81,7 @@
         </div>
       </div>
 
-      <h4 class="text-orange mt-4">Address</h4>
+            <h4 class="text-orange mt-4">Address</h4>
       <div class="form-row">
         <div class="form-group col-4">
           <label>Country of Birth *</label>
@@ -89,19 +89,36 @@
             <option value="Kenya">Kenya</option>
           </select>
         </div>
+        
+        <!-- Dynamic County of Birth -->
         <div class="form-group col-4">
           <label>County of Birth *</label>
-          <select class="form-control" [(ngModel)]="formData.countyOfBirth" name="countyOfBirth">
-            <option value="">Select</option>
-            <option value="Nairobi">Nairobi</option>
-            <option value="Mombasa">Mombasa</option>
+          <select class="form-control" 
+                  [(ngModel)]="formData.countyOfBirth" 
+                  (change)="onCountyOfBirthChange()" 
+                  name="countyOfBirth" 
+                  required>
+            <option value="">Select County</option>
+            <option *ngFor="let c of countiesData" [value]="c.county">{{ c.county }}</option>
           </select>
         </div>
+
+        <!--  Dynamic Sub County of Birth -->
         <div class="form-group col-4">
           <label>Sub County of Birth *</label>
-          <select class="form-control" [(ngModel)]="formData.subCountyOfBirth" name="subCountyOfBirth">
-            <option value="">Select</option>
+          <select class="form-control" 
+                  [(ngModel)]="formData.subCountyOfBirth" 
+                  name="subCountyOfBirth" 
+                  [disabled]="!formData.countyOfBirth" 
+                  required>
+            <option value="">Select Sub County</option>
+            <option *ngFor="let sub of availableSubCountiesOfBirth" [value]="sub">{{ sub }}</option>
           </select>
+        </div>
+        <!--Location of Birth-->
+        <div class="form-group col-4">
+          <label>Location of Birth</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.locationOfBirth" name="locationOfBirth" placeholder="e.g. Nairobi Hospital">
         </div>
       </div>
 
@@ -140,6 +157,11 @@
             <label><input type="radio" [value]="true" [(ngModel)]="formData.isSne" name="isSne"> Yes</label>
           </div>
         </div>
+                <div class="form-group col-12 mt-3">
+          <label>Upload Photo (JPG or PNG only)</label>
+          <input type="file" class="form-control" (change)="onFileSelected($event, 'photo')" accept=".jpg, .jpeg, .png">
+        </div>
+
       </div>
 
       <h4 class="text-orange mt-4">Citizenship Information</h4>
@@ -160,6 +182,11 @@
         <div class="form-group col-4">
           <label>Identification Number</label>
           <input type="text" class="form-control" [(ngModel)]="formData.birthCertificateNumber" name="idNumber">
+        </div>
+        <!-- Student Birth Certificate Upload -->
+        <div class="form-group col-12 mt-3">
+          <label>Upload Birth Certificate / ID (PDF only)</label>
+          <input type="file" class="form-control" (change)="onFileSelected($event, 'cert')" accept=".pdf">
         </div>
       </div>
 
@@ -218,6 +245,11 @@
         <div class="form-group col-4">
           <label>ID No. *</label>
           <input type="text" class="form-control" [(ngModel)]="formData.parentNationalId" name="pIdNo">
+        </div>
+                <!-- Parent ID Upload -->
+        <div class="form-group col-12 mt-3">
+          <label>Parent/Guardian ID Document (PDF only)</label>
+          <input type="file" class="form-control" (change)="onFileSelected($event, 'parentId')" accept=".pdf">
         </div>
       </div>
 
