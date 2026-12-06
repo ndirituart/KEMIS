@@ -278,7 +278,7 @@ export class AdmissionForm implements OnInit {
         'Kenyenya',
         'Kisii Central',
         'Kisii South ',
-        'Kitutu Central', 
+        'Kitutu Central',
         'Marani',
         'Masaba South',
         'Nyamache',
@@ -674,7 +674,7 @@ export class AdmissionForm implements OnInit {
 
       ]
     },
-  
+
     {
       county: "Wajir",
       capital: "Wajir",
@@ -700,7 +700,7 @@ export class AdmissionForm implements OnInit {
       ]
     }
     ];
-  
+
   // 2. Variable to hold the subcounties for the selected birth county
   availableSubCountiesOfBirth: string[] = [];
 
@@ -708,15 +708,15 @@ export class AdmissionForm implements OnInit {
   onCountyOfBirthChange() {
     const selectedCounty = this.formData.countyOfBirth;
     const countyData = this.countiesData.find(c => c.county === selectedCounty);
-    
+
     if (countyData) {
       this.availableSubCountiesOfBirth = countyData.subCounty;
     } else {
       this.availableSubCountiesOfBirth = [];
     }
-    
+
     // Reset the sub-county selection when the county changes
-    this.formData.subCountyOfBirth = ''; 
+    this.formData.subCountyOfBirth = '';
   }
 
   ngOnInit() {
@@ -799,12 +799,16 @@ export class AdmissionForm implements OnInit {
   //Had to update the subission function to also take the PDF and PNG uploads
   submitAdmission() {
     const instId = localStorage.getItem('institutionId');
-    
+    if (!instId || !/^[1-9]\d*$/.test(instId)) {
+      this.notification.showError('Institution ID not found. Please log in again.');
+      return;
+    }
+
     // 1. Create FormData
     const formData = new FormData();
-    
+
     // 2. Append all text fields
-    formData.append('institutionId', instId || '0');
+    formData.append('institutionId', instId);
     formData.append('firstName', this.formData.firstName);
     formData.append('middleName', this.formData.middleName || '');
     formData.append('lastName', this.formData.lastName);
@@ -819,7 +823,7 @@ export class AdmissionForm implements OnInit {
     formData.append('grade', this.formData.grade || '');
     formData.append('identificationDocumentType', this.formData.identificationDocumentType || '');
     formData.append('birthCertificateNumber', this.formData.birthCertificateNumber || '');
-    
+
     // Parent Details
     formData.append('parentFirstName', this.formData.parentFirstName || '');
     formData.append('parentLastName', this.formData.parentLastName || '');
@@ -835,13 +839,20 @@ export class AdmissionForm implements OnInit {
 
     // 4. Post to API
     this.http.post('http://localhost:5215/api/Learners/CreateALearner', formData).subscribe({
-      next: (res) => {
+      next: () => {
         this.notification.showSuccess('Learner admitted successfully!');
-        this.router.navigate(['/learner-admission']); 
+        this.router.navigate(['/learner-admission']);
       },
       error: (err) => {
-        this.notification.showError('Failed to admit learner.');
-        console.error(err);
+        let message = `Failed to admit learner (HTTP ${err.status}).`;
+        if (err.status === 0) {
+          message = 'Could not reach the admissions API.';
+        } else if (err.status === 404 && err.error === 'Institution not found.') {
+          message = 'Your institution was not found. Please check your school account.';
+        } else if (err.status === 400) {
+          message = 'The admissions API rejected the form. Check the submitted details.';
+        }
+        this.notification.showError(message);
       }
     });
   }

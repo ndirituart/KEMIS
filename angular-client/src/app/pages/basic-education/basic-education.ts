@@ -319,7 +319,7 @@ export class BasicEducation {
         'Kenyenya',
         'Kisii Central',
         'Kisii South ',
-        'Kitutu Central', 
+        'Kitutu Central',
         'Marani',
         'Masaba South',
         'Nyamache',
@@ -715,7 +715,7 @@ export class BasicEducation {
 
       ]
     },
-  
+
     {
       county: "Wajir",
       capital: "Wajir",

@@ -46,7 +46,7 @@ import { hOIGuard } from './guards/hoi/hoi-guard';
 import { schoolDashboardGuard } from './guards/school-dashboard/school-dashboard-guard';
 import { subCountyQAGuard } from './guards/subcounty-qualityassurance/sub-county-qa-guard';
 /// Import Layouts
-// import { HoiLayoutComponent } from '../layouts/hoi-layout/hoi-layout';
+import { HoiLayout } from './layout/hoi-layout/hoi-layout';
 // import { CdeLayoutComponent } from '../layouts/cde-layout/cde-layout.';
 import { ScdeLayout } from '../app/layout/scde-layout/scde-layout';
 import { ScqasoLayout } from './layout/scqaso-layout/scqaso-layout';
@@ -67,11 +67,23 @@ export const routes: Routes = [
   { path: 'tvet', component: Tvet },
   { path: 'higher-education', component: HigherEducation },
   //HOI Children pages
-  { path: 'school-dashboard', component: SchoolDashboard, canActivate: [schoolDashboardGuard], data:{ allowedRoles: ['IT Officer', 'Deputy Principal', 'Teacher'] }  },
-  { path: 'head-of-institution', component: HeadOfInstitution, canActivate: [hOIGuard], data: { allowedRoles: 'Head of Institution (HOI)'} },
-  { path: 'learners-institution', component: LearnersInstitution, canActivate: [hOIGuard], data: { allowedRoles: 'Head of Institution (HOI)'}},
-  { path: 'learner-admissions', component: LearnerAdmission, canActivate: [hOIGuard], data:{ allowedRoles: 'Head of Institution (HOI)'}},
-  { path: 'admission-form', component: AdmissionForm, canActivate: [hOIGuard], data:{ allowedRoles: 'Head of Institution (HOI)'}},
+  {
+    path: 'hoi', //Prefix!
+    component: HoiLayout,
+    canActivate: [hOIGuard],
+    data: { allowedRoles: ['Head of Institution (HOI)'] },
+    children: [
+      // Show the HOI dashboard when opening /hoi.
+      {
+        path: '', redirectTo: 'head-of-institution', pathMatch: 'full' },
+      { path: 'school-dashboard', component: SchoolDashboard, data:{ allowedRoles: ['IT Officer', 'Deputy Principal', 'Teacher'] }  },
+      { path: 'head-of-institution', component: HeadOfInstitution },
+      { path: 'learners-institution', component: LearnersInstitution},
+      { path: 'learner-admissions', component: LearnerAdmission },
+      { path: 'admission-form', component: AdmissionForm},
+
+    ],
+  },
 
   //CDE children pages
   { path: 'county-education', component: CountyEducation, canActivate:[cDEGuard], data:{ allowedRoles: 'County Director of Education (CDE)'} },

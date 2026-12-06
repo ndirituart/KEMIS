@@ -1,0 +1,54 @@
+import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterOutlet, RouterLink, Router } from '@angular/router';
+
+
+
+@Component({
+  selector: 'app-hoi-layout',
+  imports: [ RouterOutlet, RouterLink,  CommonModule, FormsModule],
+  templateUrl: './hoi-layout.html',
+  styleUrl: './hoi-layout.css',
+})
+export class HoiLayout {
+
+  //Hoi Dashboard data
+  // Static data mapping to the screenshot
+    dashboardData = {
+      subCountyName: 'Embakasi',
+      userRole: 'Hoi',
+      stats: {
+        totalApplications: 1,
+        totalInstitutions: 1,
+        schoolsReceived: 0,
+        totalLearners: 0,
+        subjectCombinations: 0
+      },
+      submissionStatus: {
+        completed: 0,
+        inProgress: 0,
+        pending: 0
+      },
+      gender: {
+        total: 0,
+        male: 0, // Estimated from the 50/50 visual in the screenshot
+        female: 0
+      }
+    };
+
+    // For the top right dropdowns
+    selectedLevel = 'Primary School';
+    selectedSubCounty = '';
+
+    private router = inject(Router);
+
+    navigateTo(route: string) {
+      this.router.navigate([route]);
+    }
+
+    logout() {
+      // Add logout logic here
+      this.router.navigate(['/login']);
+    }
+  }

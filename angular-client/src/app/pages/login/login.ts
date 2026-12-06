@@ -116,7 +116,7 @@ export class Login {
         else if (role === 'Head of Institution (HOI)') {
           if (res.institutionId) {
             console.log("HOI detected with school. Going to dashboard.");
-            this.router.navigate(['/head-of-institution']);
+            this.router.navigate(['/hoi']);
           } else {
             console.log("HOI detected WITHOUT school. Going to onboarding.");
             this.router.navigate(['/institution-onboarding']);

@@ -1,91 +1,6 @@
-<div class="dashboard-wrapper">
+<div class="page-container">
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="sidebar-logo">
-      <img src="../../../assets/school-logo.jpg" alt="School Dashboard" />
-    </div>
-        <nav class="sidebar-nav">
-      <!-- 1. Dashboard (Default) -->
-      <a class="nav-item active">
-        <i class="bi bi-grid-fill"></i>
-        <span>Dashboard</span>
-      </a>
-
-      <!-- 2. Menu Search (Will just do a search tab instead) -->
-      <a class="nav-item">
-        <i class="bi bi-search"></i>
-        <span>Menu Search</span>
-      </a>
-
-      <!-- 3. KEMIS Reports-->
-      <div class="nav-parent has-children">
-        <a class="nav-item">
-          <i class="bi bi-clipboard-check"></i>
-          <span>KEMIS Reports</span>
-        </a>
-        <ul class="nav-children">
-          <li><a href="../learners-institution">Learner list in the Institution</a></li>
-          <li><a href="#">Learners Per Grade Institution</a></li>
-          <li><a href="#">Number of Orphan Learners</a></li>
-          <li><a href="#">SNE learners In an Institution</a></li>
-          <li><a href="#">In Active Learners List</a></li>
-        </ul>
-      </div>
-
-      <!-- 4. Registration -->
-      <div class="nav-parent has-children">
-        <a class="nav-item">
-          <i class="bi bi-pencil-square"></i>
-          <span>Registration</span>
-        </a>
-        <ul class="nav-children">
-          <li><a href="">Learner Transfer approval</a></li>
-          <li><a href="/learner-admissions">Learner Admissions</a></li>
-          <li><a href="#">Institution Update Request</a></li>
-          <li><a href="#">User Registration</a></li>
-        </ul>
-      </div>
-
-      <!--5.  User Manual Hapa si nikucopy paste tu the Manual in a page -->
-      <a class="nav-item text-danger mt-4">
-        <i class="bi bi-book"></i>
-        <span>User Manual</span>
-      </a>
-    </nav>
-  </aside>
-
-
-
-   <main class="main-content">
-
-  <!-- Top Header for School and User -->
-  <header class="top-header">
-    <div class="header-left">
-      <button class="back-btn"><i class="bi bi-chevron-left"></i></button>
-    </div>
-
-        <div class="header-right">
-      <div class="user-profile">
-        <div class="avatar">
-          <i class="bi bi-person-fill"></i>
-        </div>
-        <div class="user-info">
-          <!-- Separating having two items called "name", this is for the School Name -->
-           <!--Spent the night looking for an error kumbe it is lack of fallback <span class="name">{{ schoolData?.headOfInstitution | uppercase }}</span>-->
-          <span class="name">{{ schoolData?.headOfInstitution ? (schoolData.headOfInstitution | uppercase) : 'LOADING...' }}</span>
-          <span class="role">{{ schoolData?.role }}</span>
-        </div>
-      </div>
-      <button class="logout-btn" (click)="logout()">
-        <i class="bi bi-power"></i>
-      </button>
-    </div>
-  </header>
-
-  <!-- Page Content -->
-  <div class="content-body">
-
+  <!-- Page Title -->
     <div class="page-title">
       <h1>Institution Dashboard</h1>
       <span class="name">{{ schoolData?.institutionName ? (schoolData.institutionName  | uppercase) : 'LOADING...' }}– Academic Overview</span>
@@ -190,9 +105,7 @@
         </div>
       </div>
     </div>
-
   </div>
-</main>
 
 <!-- Loading Template -->
 <ng-template #loadingTpl>
@@ -201,4 +114,3 @@
   </div>
 </ng-template>
 
-</div>

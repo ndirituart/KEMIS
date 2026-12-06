@@ -88,7 +88,7 @@ public class LearnersController : ControllerBase
             studentBirthCertUrl = certUrl,
             parentIdUrl = parentIdUrl,
 
-            uli = "TEMP-ULI", // We can add the generator logic back later
+            uli = GenerateUniqueLearnerIdentifier(req.isSne),
             createdAt = DateTime.UtcNow.ToString("o"),
             status = "active"
         };
@@ -99,20 +99,10 @@ public class LearnersController : ControllerBase
         return Ok(new { message = "Learner created successfully!", learner });
     }
 
-    //Generate ULI
-    private async Task<string> GenerateUniqueLearnerIdentifier(bool isSne)
+    private static string GenerateUniqueLearnerIdentifier(bool isSne)
     {
-        string typeCode = isSne ? "SPE" : "REG"; //special students 
-        const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        var random = new Random();
-        string randomChars = new string(Enumerable.Repeat(chars, 3)
-            .Select(s => s[random.Next(s.Length)]).ToArray());
-
-        // Get the max ID to ensure a unique sequence
-        int maxId = await _context.Learners.AnyAsync() ? await _context.Learners.MaxAsync(l => l.learnerId) : 0;
-        string sequence = (maxId + 1).ToString("D3");
-
-        return $"KEN-{typeCode}-{randomChars}-{sequence}";
+        string typeCode = isSne ? "SPE" : "REG";
+        return $"KEN-{typeCode}-{Guid.NewGuid():N}";
     }
 
     // GET: api/Learners/{id}
