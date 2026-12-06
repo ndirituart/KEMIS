@@ -1,0 +1,101 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2 class="text-primary">Learner Transfer Approval</h2>
+  </div>
+
+  <div class="table-section">
+    <div class="table-search-row">
+      <input type="text" class="form-control search-input" placeholder="Search">
+    </div>
+
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Releasing Institution</th>
+            <th>Requested Institution</th>
+            <th>Learner Full Name</th>
+            <th>Unique Learner Identifier (ULI)</th>
+            <th>Institution Details</th>
+            <th>Transfer Requested Date</th>
+            <th>Comments</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of transfers">
+            <td>{{ t.releasingSchool }}</td>
+            <td>{{ t.requestedSchool }}</td>
+            <td>{{ t.learnerName }}</td>
+            <td>{{ t.uli }}</td>
+            <td>
+              <button class="btn-outline-red" (click)="openDetailsModal(t)">
+                <i class="bi bi-eye-fill text-danger"></i> View
+              </button>
+            </td>
+            <td>{{ t.requestDate | date:'dd-MM-yyyy hh:mm a' }}</td>
+            <td class="text-center">
+              <button class="btn-chat"><i class="bi bi-chat-fill"></i></button>
+            </td>
+            <td class="fw-bold">{{ t.status }}</td>
+            <td>
+              <!-- If pending, show Approve/Reject. If approved, show nothing. -->
+              <div *ngIf="t.status === 'Pending'">
+                <button class="btn-success btn-sm">Approve</button>
+                <button class="btn-danger btn-sm">Reject</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer">Showing 1-{{transfers.length}} of {{transfers.length}} entries</div>
+  </div>
+
+  <!-- INSTITUTION DETAILS MODAL -->
+  <div class="modal-backdrop" *ngIf="showDetailsModal">
+    <div class="modal-dialog" style="max-width: 800px;">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">Institution's Details</h5>
+        <button type="button" class="btn-close-white" (click)="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="details-columns">
+
+          <!-- Releasing School -->
+          <div class="school-column">
+            <h6 class="column-header">I. Releasing School</h6>
+            <div class="detail-list">
+              <div class="detail-row"><span>Institution Name</span> : {{ selectedTransfer?.releasingSchool }}</div>
+              <div class="detail-row"><span>Region</span> : {{ selectedTransfer?.releasingSchoolDetails?.region }}</div>
+              <div class="detail-row"><span>County</span> : {{ selectedTransfer?.releasingSchoolDetails?.county }}</div>
+              <div class="detail-row"><span>Sub County</span> : {{ selectedTransfer?.releasingSchoolDetails?.subCounty }}</div>
+              <div class="detail-row"><span>Application Type</span> : {{ selectedTransfer?.releasingSchoolDetails?.applicationType }}</div>
+              <div class="detail-row"><span>Cluster</span> : {{ selectedTransfer?.releasingSchoolDetails?.cluster }}</div>
+            </div>
+          </div>
+
+          <!-- Requesting School -->
+          <div class="school-column">
+            <h6 class="column-header">II. Requesting School</h6>
+            <div class="detail-list">
+              <div class="detail-row"><span>Institution Name</span> : {{ selectedTransfer?.requestedSchool }}</div>
+              <div class="detail-row"><span>Region</span> : {{ selectedTransfer?.requestingSchoolDetails?.region }}</div>
+              <div class="detail-row"><span>County</span> : {{ selectedTransfer?.requestingSchoolDetails?.county }}</div>
+              <div class="detail-row"><span>Sub County</span> : {{ selectedTransfer?.requestingSchoolDetails?.subCounty }}</div>
+              <div class="detail-row"><span>Application Type</span> : {{ selectedTransfer?.requestingSchoolDetails?.applicationType }}</div>
+              <div class="detail-row"><span>Cluster</span> : {{ selectedTransfer?.requestingSchoolDetails?.cluster }}</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

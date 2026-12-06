@@ -1,0 +1,52 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-learner-transfer-approval',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './learner-transfer-approval.html',
+  styleUrl: './learner-transfer-approval.css'
+})
+export class LearnerTransferApproval {
+  showDetailsModal = false;
+  selectedTransfer: any = null;
+
+  // Dummy data representing a request from Jonte School to Star Academy
+  transfers = [
+    {
+      requestId: 1,
+      releasingSchool: 'Jonte School',
+      requestedSchool: 'Star Academy',
+      learnerName: 'Samuel Njoroge Kimani',
+      uli: 'KEN202645OLLFSFD0-7',
+      requestDate: '2026-07-28T08:50:37',
+      status: 'Approved', // 'Pending', 'Approved', 'Rejected'
+      releasingSchoolDetails: {
+        region: 'Nyanza Province',
+        county: 'Kisii',
+        subCounty: 'Masaba south',
+        applicationType: 'Regular',
+        cluster: 'N/A'
+      },
+      requestingSchoolDetails: {
+        region: 'Nairobi Province',
+        county: 'Nairobi',
+        subCounty: 'Westlands',
+        applicationType: 'Regular',
+        cluster: 'N/A'
+      }
+    }
+  ];
+
+  openDetailsModal(transfer: any) {
+    this.selectedTransfer = transfer;
+    this.showDetailsModal = true;
+  }
+
+  closeModal() {
+    this.showDetailsModal = false;
+    this.selectedTransfer = null;
+  }
+}

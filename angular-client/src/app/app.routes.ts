@@ -16,6 +16,13 @@ import { HeadOfInstitution } from './pages/head-of-institution/head-of-instituti
 import { LearnersInstitution } from './pages/learners-institution/learners-institution';
 import { LearnerAdmission } from './pages/learner-admission/learner-admission';
 import { AdmissionForm } from './pages/admission-form/admission-form';
+import { OrphanLearnersSchool } from './pages/orphan-learners-school/orphan-learners-school';
+import { LearnersPerGradeSchool } from './pages/learners-per-grade-school/learners-per-grade-school';
+import { SneLearnersSchool } from './pages/sne-learners-school/sne-learners-school';
+import { InactiveLearnersSchool } from './pages/inactive-learners-school/inactive-learners-school';
+import { LearnerTransfer } from './pages/learner-transfer/learner-transfer';
+import { LearnerTransferApproval } from './pages/learner-transfer-approval/learner-transfer-approval';
+import { InstitutionUpdateRequest } from './pages/institution-update-request/institution-update-request';
 // 2. System User CDE and their child routes
 import { CountyEducation } from './pages/county-education/county-education';
 import {InstitutionRegisteredCounty} from './pages/institution-registered-county/institution-registered-county';
@@ -80,8 +87,14 @@ export const routes: Routes = [
       { path: 'head-of-institution', component: HeadOfInstitution },
       { path: 'learners-institution', component: LearnersInstitution},
       { path: 'learner-admissions', component: LearnerAdmission },
-      { path: 'admission-form', component: AdmissionForm},
-
+      { path: 'admission-form', component: AdmissionForm },
+      { path: 'learners-per-grade', component: LearnersPerGradeSchool },
+      { path: 'orphan-learners', component: OrphanLearnersSchool },
+      { path: 'sne-learners', component: SneLearnersSchool },
+      { path: 'inactive-learners', component: InactiveLearnersSchool },
+      { path: 'learner-transfer', component: LearnerTransfer },
+      { path: 'learner-transfer-approval', component: LearnerTransferApproval },
+      { path: 'institution-update-request', component: InstitutionUpdateRequest }
     ],
   },
 

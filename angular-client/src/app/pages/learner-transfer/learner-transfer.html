@@ -1,0 +1,54 @@
+<!-- Main Page Content -->
+<div class="page-container">
+  <div class="page-header">
+    <h2 class="text-primary">Learner Transfer</h2>
+  </div>
+
+  <div class="content-area">
+    <p>Click the button below to initiate a transfer request for a learner from another institution.</p>
+    <button class="btn-primary" (click)="openSearchModal()">Transfer Learner</button>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TRANSFER MODAL (Screen 3)                  -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showSearchModal">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-header bg-info text-white justify-content-center">
+        <h5 class="modal-title">Create</h5>
+        <button type="button" class="btn-close-white" style="position: absolute; right: 1rem;" (click)="closeSearchModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Search Form -->
+        <div class="search-form">
+          <label class="fw-bold">Unique Learner Identifier (ULI) <span class="text-danger">*</span></label>
+          <div class="search-input-group">
+            <input type="text" class="form-control" [(ngModel)]="searchUli" placeholder="Enter ULI...">
+            <button class="btn-outline-red" (click)="searchLearner()" [disabled]="isSearching">
+              {{ isSearching ? 'Searching...' : 'Search' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Fetched Learner Details (If found) -->
+        <div class="learner-details-box mt-4" *ngIf="foundLearner">
+          <h6 class="text-success mb-3">Learner Found!</h6>
+          <div class="details-grid">
+            <div><strong>Name:</strong> {{ foundLearner.firstName }} {{ foundLearner.middleName }} {{ foundLearner.lastName }}</div>
+            <div><strong>Grade:</strong> {{ foundLearner.grade }}</div>
+            <div><strong>Current School:</strong> {{ foundLearner.currentSchool }}</div>
+            <div><strong>Location:</strong> {{ foundLearner.subCounty }}, {{ foundLearner.county }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-outline-red" (click)="closeSearchModal()">Close</button>
+        <button class="btn-primary" (click)="requestTransfer()" [disabled]="!foundLearner">
+          Request Transfer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
