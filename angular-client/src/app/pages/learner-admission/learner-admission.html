@@ -14,7 +14,7 @@
 
     <div class="action-buttons">
       <button class="btn-outline-red" routerLink="../admission-form">Add New Learner</button>
-      <button class="btn-outline-red">Transfer</button>
+      <button class="btn-outline-red" routerLink="learner-transfer-approval">Transfer </button>
     </div>
   </div>
 
@@ -79,7 +79,7 @@
         <h5 class="modal-title">Learner Admissions Details</h5>
         <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
       </div>
-      
+
       <div class="modal-body pdf-view" id="printable-learner">
         <!-- Header -->
         <div class="text-center mb-4">
@@ -128,7 +128,7 @@
           <div class="detail-row"><span>Email</span>: {{ selectedLearner?.parentEmailId }}</div>
         </div>
       </div>
-      
+
       <div class="modal-footer">
         <button class="btn-danger" (click)="closeModals()">Close</button>
         <button class="btn-outline-red" onclick="window.print()">Download</button>
@@ -145,7 +145,7 @@
         <h5 class="modal-title">Edit Learner Details</h5>
         <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
       </div>
-      
+
       <div class="modal-body scrollable-body">
         <form>
           <!-- GRADE & KNEC -->
@@ -223,7 +223,7 @@
 
         </form>
       </div>
-      
+
       <div class="modal-footer">
         <button class="btn-danger" (click)="closeModals()">Cancel</button>
         <button class="btn-primary" (click)="saveLearner()">Save Changes</button>

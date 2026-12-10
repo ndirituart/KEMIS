@@ -3,6 +3,14 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
+interface GenderStats {
+  totalLearners: number;
+  boys: number;
+  girls: number;
+  boysPercentage: number;
+  girlsPercentage: number;
+}
+
 @Component({
   selector: 'app-head-of-institution',
   standalone: true,
@@ -11,11 +19,13 @@ import { HttpClient } from '@angular/common/http';
   styleUrl: './head-of-institution.css',
 })
 export class HeadOfInstitution implements OnInit {
+  private readonly apiUrl = 'http://localhost:5215/api/Learners';
   private http = inject(HttpClient);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
 
   isLoading = true;
+  genderStatsError = false;
 
   schoolData: any = {
     institutionName: 'Loading...',
@@ -27,7 +37,7 @@ export class HeadOfInstitution implements OnInit {
     newAdmissions: 0,
     totalTransfers: 0,
     transfers: { released: 0, pending: 0, appeals: 0 },
-    gender: { male: 0, female: 0 }
+    gender: { male: 0, female: 0, malePercentage: 0 }
   };
 
   ngOnInit() {
@@ -56,8 +66,23 @@ export class HeadOfInstitution implements OnInit {
           this.cdr.detectChanges(); // error message clearly
         }
       });
+
+      this.http.get<GenderStats>(`${this.apiUrl}/institution/${instId}/gender-stats`).subscribe({
+        next: (stats) => {
+          this.schoolData.gender.male = stats.boys;
+          this.schoolData.gender.female = stats.girls;
+          this.schoolData.gender.malePercentage = stats.boysPercentage;
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          console.error('Failed to fetch gender statistics:', err);
+          this.genderStatsError = true;
+          this.cdr.detectChanges();
+        }
+      });
     } else {
       console.warn('No institutionId found in LocalStorage.');
+      this.genderStatsError = true;
       this.isLoading = false;
     }
   }

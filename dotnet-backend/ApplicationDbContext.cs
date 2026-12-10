@@ -24,10 +24,11 @@ public class ApplicationDbContext : DbContext
     //7. Object seven Institution Decisions
     public DbSet<InstitutionDecision> InstitutionDecisions => Set<InstitutionDecision>();
     //8. Object eight Reports by SCQASO, SCDE and CDE
-    public DbSet<Report> Reports { get; set; }
-   
+    public DbSet<Report> Reports { get; set; } 
     //10. Object ten Learners
     public DbSet<Learner> Learners { get; set; }
+    //11. Learner Transfers
+     public DbSet<LearnerTransfer> LearnerTransfers { get; set; } 
 
   
     protected override void OnModelCreating(ModelBuilder modelBuilder)

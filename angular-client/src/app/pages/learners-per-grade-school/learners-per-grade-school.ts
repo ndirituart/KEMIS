@@ -27,7 +27,7 @@ export class LearnersPerGradeSchool implements OnInit {
   ngOnInit() {
     // comment this out for testing: || '18';
     const instId = localStorage.getItem('institutionId')
-    this.http.get<any[]>(`http://localhost:5215/api/learners/institution/${instId}`).subscribe({
+    this.http.get<any[]>(`http://localhost:5215/api/LearnerTransfers/institution/${instId}by-grade`).subscribe({
       next: (res) => {
         this.allLearners = res.filter(l => l.status === 'active');
         this.learners = [...this.allLearners];

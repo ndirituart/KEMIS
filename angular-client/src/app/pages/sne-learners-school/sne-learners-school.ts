@@ -23,8 +23,9 @@ export class SneLearnersSchool implements OnInit {
   learners: any[] = [];
 
   ngOnInit() {
-    const instId = localStorage.getItem('institutionId') || '18';
-    this.http.get<any[]>(`http://localhost:5215/api/learners/institution/${instId}`).subscribe({
+    //commenting this out for live fetching 
+    const instId = localStorage.getItem('institutionId') ;
+    this.http.get<any[]>(`http://localhost:5215/api/LearnerTransfers/institution/${instId}/sne`).subscribe({
       next: (res) => {
         this.allLearners = res.filter(l => l.status === 'active' && l.isSne === true);
         this.learners = [...this.allLearners];

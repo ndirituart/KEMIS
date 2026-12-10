@@ -85,7 +85,13 @@
           <p>Learner population by gender</p>
         </div>
         <div class="card-body chart-body">
-          <div class="donut-chart">
+          <div
+            class="donut-chart"
+            [style.background]="
+              schoolData.gender.male + schoolData.gender.female > 0
+                ? 'conic-gradient(#00b4d8 0% ' + schoolData.gender.malePercentage + '%, #dc3545 ' + schoolData.gender.malePercentage + '% 100%)'
+                : 'conic-gradient(#e9ecef 0% 100%)'
+            ">
             <div class="donut-inner">
               <span class="total">{{ (schoolData?.gender?.male || 0) + (schoolData?.gender?.female || 0) }}</span>
               <span class="total-label">Total Learners</span>
@@ -102,6 +108,9 @@
               Female: {{ schoolData?.gender?.female || 0 }}
             </div>
           </div>
+          <p *ngIf="genderStatsError" class="text-danger mb-0" role="alert">
+            Gender statistics could not be loaded.
+          </p>
         </div>
       </div>
     </div>

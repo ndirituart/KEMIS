@@ -32,7 +32,7 @@ export class InactiveLearnersSchool implements OnInit {
     //Commenting this out to ensure live fetching:
     //|| '18'
     const instId = localStorage.getItem('institutionId') ;
-    this.http.get<any[]>(`http://localhost:5215/api/learners/institution/${instId}`).subscribe({
+    this.http.get<any[]>(`http://localhost:5215/api/LearnerTransfers/institution/${instId}/inactive`).subscribe({
       next: (res) => {
         // Fetch all learners (we will filter inactive locally for demo)
         this.allLearners = res;

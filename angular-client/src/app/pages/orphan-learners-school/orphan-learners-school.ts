@@ -25,7 +25,7 @@ export class OrphanLearnersSchool implements OnInit {
   ngOnInit() {
     //commenting this out to make sure live testing: || '18'
     const instId = localStorage.getItem('institutionId') ;
-    this.http.get<any[]>(`http://localhost:5215/api/learners/institution/${instId}`).subscribe({
+    this.http.get<any[]>(`http://localhost:5215/api/LearnerTransfers/institution/${instId}/orphans`).subscribe({
       next: (res) => {
         this.allLearners = res.filter(l => l.status === 'active' && l.isOrphan === true);
         this.learners = [...this.allLearners];

@@ -838,9 +838,14 @@ export class AdmissionForm implements OnInit {
     if (this.selectedParentId) formData.append('parentIdFile', this.selectedParentId);
 
     // 4. Post to API
-    this.http.post('http://localhost:5215/api/Learners/CreateALearner', formData).subscribe({
-      next: () => {
-        this.notification.showSuccess('Learner admitted successfully!');
+    this.http.post<{ learner?: { uli?: string } }>('http://localhost:5215/api/Learners/CreateALearner', formData).subscribe({
+      next: (response) => {
+        const uli = response.learner?.uli;
+        if (uli) {
+          this.notification.showSuccess(`Learner admitted successfully! ULI: ${uli}`, 10000);
+        } else {
+          this.notification.showError('Learner admitted, but the API did not return the ULI.');
+        }
         this.router.navigate(['/learner-admission']);
       },
       error: (err) => {
