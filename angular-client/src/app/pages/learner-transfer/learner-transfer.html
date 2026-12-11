@@ -31,14 +31,31 @@
           </div>
         </div>
 
-        <!-- Fetched Learner Details (If found) -->
+       <!-- Fetched Learner Details (If found) -->
         <div class="learner-details-box mt-4" *ngIf="foundLearner">
           <h6 class="text-success mb-3">Learner Found!</h6>
-          <div class="details-grid">
-            <div><strong>Name:</strong> {{ foundLearner.firstName }} {{ foundLearner.middleName }} {{ foundLearner.lastName }}</div>
-            <div><strong>Grade:</strong> {{ foundLearner.grade }}</div>
-            <div><strong>Current School:</strong> {{ foundLearner.currentSchool }}</div>
-            <div><strong>Location:</strong> {{ foundLearner.subCounty }}, {{ foundLearner.county }}</div>
+          
+          <div class="d-flex align-items-start gap-4">
+            
+            <!-- New Idea to have Dynamic Image Display -->
+            <div class="profile-pic-container">
+              <img 
+                [src]="foundLearner.studentPhotoUrl ? 'http://localhost:5215' + foundLearner.studentPhotoUrl : 'assets/default-avatar.png'" 
+                alt="Student Photo" 
+                class="profile-pic"
+                onerror="this.src='assets/default-avatar.png'"
+              >
+            </div>
+
+            <!-- Learner Details -->
+            <div class="details-grid flex-grow-1">
+              <div><strong>Name:</strong> {{ foundLearner.firstName }} {{ foundLearner.middleName }} {{ foundLearner.lastName }}</div>
+              <div><strong>Grade:</strong> {{ foundLearner.grade }}</div>
+              <div><strong>Current School:</strong> {{ foundLearner.currentSchool }}</div>
+              <div><strong>Location:</strong> {{ foundLearner.subCounty }}, {{ foundLearner.county }}</div>
+              <div><strong>Gender:</strong> {{ foundLearner.gender }}</div>
+              <div><strong>ULI:</strong> {{ foundLearner.uli }}</div>
+            </div>
           </div>
         </div>
       </div>

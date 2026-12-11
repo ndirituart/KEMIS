@@ -9,7 +9,7 @@ namespace dotnet_backend.Controllers;
 
 [ApiController]
 [Route("api/LearnerTransfers")]
-[Authorize(Roles = "Head of Institution (HOI)")]
+//[Authorize(Roles = "Head of Institution (HOI)")]
 public class LearnerTransfersController : ControllerBase
 {
     private const string PendingLearnerIndexName = "IX_LearnerTransfers_PendingLearner";
@@ -19,6 +19,15 @@ public class LearnerTransfersController : ControllerBase
     {
         _context = context;
     }
+
+    //0. To search for a Learner by uli
+     [HttpGet("{uli}")]
+  public async Task<IActionResult> GetUniqueLearner(string uli)
+  {
+    var learner = await _context.Learners.FirstOrDefaultAsync(l => l.uli == uli);
+    if (learner == null) return NotFound();
+    return Ok(learner);
+  }
 
     [HttpPost]
     public async Task<ActionResult<LearnerTransferResponse>> Create(

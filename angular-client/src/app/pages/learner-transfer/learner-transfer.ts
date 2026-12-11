@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { NotificationService } from '../../services/notifications.service';
 
 @Component({
   selector: 'app-learner-transfer',
@@ -10,11 +12,17 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './learner-transfer.css'
 })
 export class LearnerTransfer {
+  private http = inject(HttpClient);
+  private cdr = inject(ChangeDetectorRef);
+  private notification = inject(NotificationService);
+
   showSearchModal = false;
   searchUli = '';
   isSearching = false;
 
   foundLearner: any = null;
+
+  // ERROR ALL DAY Resolved by Removing ngOnInit completely! 
 
   openSearchModal() {
     this.showSearchModal = true;
@@ -24,36 +32,43 @@ export class LearnerTransfer {
 
   closeSearchModal() {
     this.showSearchModal = false;
+    this.searchUli = '';
     this.foundLearner = null;
   }
 
   searchLearner() {
     if (!this.searchUli.trim()) return;
-
+    
     this.isSearching = true;
+    this.foundLearner = null;
 
-    //  DUMMY DATA: Simulating fetching a learner from Jonte School (Kisii)
-    setTimeout(() => {
-      this.isSearching = false;
-      if (this.searchUli === 'KEN202645OLLFSFD0-7') {
+    // The URL was wrong, then I transferred the method to get student by uli to LearnerTransferController
+    this.http.get<any>(`http://localhost:5215/api/LearnerTransfers/uli/${this.searchUli.trim()}`).subscribe({
+      next: (res) => {
+        this.isSearching = false;
+        console.log("FULL BACKEND RESPONSE:", res); 
+        
         this.foundLearner = {
-          firstName: 'Samuel',
-          middleName: 'Njoroge',
-          lastName: 'Kimani',
-          uli: 'KEN202645OLLFSFD0-7',
-          currentSchool: 'Jonte School',
-          county: 'Kisii',
-          subCounty: 'Masaba south',
-          grade: 'Grade 6'
+          ...res,
+          currentSchool: res.institutionName // Link a learner to their existing school
         };
-      } else {
-        alert('Learner not found. Try ULI: KEN202645OLLFSFD0-7');
+      },
+      error: (err) => {
+        this.isSearching = false;
+        console.error("Backend Error Details:", err); 
+        //To see the error message EXACTLY, debugging imenizungusha eh
+        if (err.status === 404) {
+          this.notification.showError(`Learner not found with ULI: ${this.searchUli.trim()}`);
+        } else {
+          this.notification.showError(`Error ${err.status}: ${err.error?.message || err.statusText}`);
+        }
       }
-    }, 800);
+    });
   }
 
   requestTransfer() {
-    alert(`Transfer request sent to ${this.foundLearner.currentSchool} for ${this.foundLearner.firstName}.`);
+    if (!this.foundLearner) return;
+    this.notification.showSuccess(`Transfer request sent to ${this.foundLearner.currentSchool} for ${this.foundLearner.firstName}.`);
     this.closeSearchModal();
   }
 }

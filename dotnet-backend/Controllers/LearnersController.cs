@@ -115,7 +115,7 @@ public class LearnersController : ControllerBase
   }
 
   //2(b). GET a Learner by uli for Transfer
-  [HttpGet("{uli}")]
+  [HttpGet("uli/{uli}")]
   public async Task<IActionResult> GetUniqueLearner(string uli)
   {
     var learner = await _context.Learners.FirstOrDefaultAsync(l => l.uli == uli);
