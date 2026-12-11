@@ -33,7 +33,7 @@ public class LearnersController : ControllerBase
 
         // 3. Generate the ULI
         learner.uli = await GenerateUniqueLearnerIdentifier(learner.isSne);
-        
+
         // 4. Set defaults
         learner.createdAt = DateTime.UtcNow.ToString("o");
         learner.status = "active";
@@ -44,7 +44,7 @@ public class LearnersController : ControllerBase
         return Ok(new { message = "Learner created and classified successfully!", learner });
     }
 
-        [HttpPost("CreateALearner")]
+    [HttpPost("CreateALearner")]
     public async Task<IActionResult> CreateLearner([FromForm] CreateLearnerRequest req)
     {
         if (req == null) return BadRequest("Invalid data.");
@@ -82,7 +82,7 @@ public class LearnersController : ControllerBase
             county = school.county,
             subCounty = school.subCounty,
             cluster = school.cluster ?? "Unclassified",
-            
+
             firstName = req.firstName,
             middleName = req.middleName,
             lastName = req.lastName,
@@ -97,7 +97,7 @@ public class LearnersController : ControllerBase
             grade = req.grade,
             identificationDocumentType = req.identificationDocumentType,
             birthCertificateNumber = req.birthCertificateNumber,
-            
+
             parentFirstName = req.parentFirstName,
             parentLastName = req.parentLastName,
             parentRelationship = req.parentRelationship,
@@ -105,7 +105,7 @@ public class LearnersController : ControllerBase
             parentMobileNo = req.parentMobileNo,
             parentEmailId = req.parentEmailId,
 
-            // 🔥 Save File URLs
+            //  Save File URLs
             studentPhotoUrl = photoUrl,
             studentBirthCertUrl = certUrl,
             parentIdUrl = parentIdUrl,
@@ -148,7 +148,7 @@ public class LearnersController : ControllerBase
 
 
     // 2. UPDATE DETAILS
-     [HttpPut("update/{id:int}")]
+    [HttpPut("update/{id:int}")]
     public async Task<IActionResult> UpdateLearner(int id, [FromBody] Learner updateData)
     {
         var learner = await _context.Learners.FindAsync(id);
@@ -169,7 +169,7 @@ public class LearnersController : ControllerBase
         if (!string.IsNullOrWhiteSpace(updateData.identificationDocumentType)) learner.identificationDocumentType = updateData.identificationDocumentType;
         if (!string.IsNullOrWhiteSpace(updateData.birthCertificateNumber)) learner.birthCertificateNumber = updateData.birthCertificateNumber;
         if (!string.IsNullOrWhiteSpace(updateData.boardingStatus)) learner.boardingStatus = updateData.boardingStatus;
-        
+
         // TO-DO: If they are 18+ and change to an ID, update these:
         if (!string.IsNullOrWhiteSpace(updateData.nationality)) learner.nationality = updateData.nationality;
 
@@ -195,8 +195,8 @@ public class LearnersController : ControllerBase
         learner.county = newSchool.county;
         learner.subCounty = newSchool.subCounty;
         learner.cluster = newSchool.cluster ?? "Unclassified";
-        
-        learner.status = "transferred"; 
+
+        learner.status = "transferred";
         learner.updatedAt = DateTime.UtcNow.ToString("o");
 
         await _context.SaveChangesAsync();
@@ -218,7 +218,7 @@ public class LearnersController : ControllerBase
     }
 
     // 5. DASHBOARD QUERIES (Filtered by Role)
-    
+
     // Get by School (HOI)
     [HttpGet("institution/{institutionId:int}")]
     public async Task<IActionResult> GetByInstitution(int institutionId)
@@ -249,7 +249,7 @@ public class LearnersController : ControllerBase
         return Ok(learners);
     }
 
-        // Get by Cluster
+    // Get by Cluster
     [HttpGet("cluster/{clusterName}")]
     public async Task<IActionResult> GetByCluster(string clusterName)
     {
@@ -260,13 +260,13 @@ public class LearnersController : ControllerBase
         return Ok(learners);
     }
 
-        // 1. Get by Cluster and County (For CDE Dashboard)
+    // 1. Get by Cluster and County (For CDE Dashboard)
     [HttpGet("cluster/county/{countyName}")]
     public async Task<IActionResult> GetByClusterAndCounty(string countyName, [FromQuery] string clusterName)
     {
         var learners = await _context.Learners
-            .Where(l => l.county != null && l.county.ToLower() == countyName.ToLower() 
-                     && l.cluster != null && l.cluster.ToLower() == clusterName.ToLower() 
+            .Where(l => l.county != null && l.county.ToLower() == countyName.ToLower()
+                     && l.cluster != null && l.cluster.ToLower() == clusterName.ToLower()
                      && l.status == "active")
             .ToListAsync();
 
@@ -278,8 +278,8 @@ public class LearnersController : ControllerBase
     public async Task<IActionResult> GetByClusterAndSubCounty(string subCountyName, [FromQuery] string clusterName)
     {
         var learners = await _context.Learners
-            .Where(l => l.subCounty != null && l.subCounty.ToLower() == subCountyName.ToLower() 
-                     && l.cluster != null && l.cluster.ToLower() == clusterName.ToLower() 
+            .Where(l => l.subCounty != null && l.subCounty.ToLower() == subCountyName.ToLower()
+                     && l.cluster != null && l.cluster.ToLower() == clusterName.ToLower()
                      && l.status == "active")
             .ToListAsync();
 

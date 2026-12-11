@@ -837,7 +837,7 @@ export class AdmissionForm implements OnInit {
     this.http.post('http://localhost:5215/api/Learners/CreateALearner', formData).subscribe({
       next: (res) => {
 
-         // LOOK AT YOUR BROWSER CONSOLE FOR THIS 🔥
+         // LOOK AT YOUR BROWSER CONSOLE FOR THIS 
         console.log("FULL BACKEND RESPONSE:", res); 
 
         this.notification.showSuccess('Learner admitted successfully!');

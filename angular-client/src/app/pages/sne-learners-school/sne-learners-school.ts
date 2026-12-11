@@ -14,20 +14,24 @@ import { NotificationService } from '../../services/notifications.service';
 export class SneLearnersSchool implements OnInit {
   private http = inject(HttpClient);
   private cdr = inject(ChangeDetectorRef);
-    private readonly notification = inject(NotificationService);
+  private notification = inject(NotificationService);
 
-  grades = ['All', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9'];
+  grades = ['All', 'PP1', 'PP2', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
   filter = { fromDate: '', toDate: '', grade: 'All' };
 
   allLearners: any[] = [];
   learners: any[] = [];
 
   ngOnInit() {
-    //commenting this out for live fetching 
-    const instId = localStorage.getItem('institutionId') ;
-    this.http.get<any[]>(`http://localhost:5215/api/LearnerTransfers/institution/${instId}/sne`).subscribe({
+    const instId = localStorage.getItem('institutionId');
+    this.fetchSneLearners(instId);
+  }
+
+  fetchSneLearners(instId: string | null) {
+    // This gets disabled learners and I am thinking of showing their assistive devices
+    this.http.get<any[]>(`http://localhost:5215/api/Learners/institution/${instId}/sne`).subscribe({
       next: (res) => {
-        this.allLearners = res.filter(l => l.status === 'active' && l.isSne === true);
+        this.allLearners = res;
         this.learners = [...this.allLearners];
         this.cdr.detectChanges();
       },
@@ -40,9 +44,20 @@ export class SneLearnersSchool implements OnInit {
 
   onSearch() {
     let filtered = this.allLearners;
-    if (this.filter.grade !== 'All') filtered = filtered.filter(l => l.grade === this.filter.grade);
-    if (this.filter.fromDate) filtered = filtered.filter(l => new Date(l.createdAt) >= new Date(this.filter.fromDate));
-    if (this.filter.toDate) filtered = filtered.filter(l => new Date(l.createdAt) <= new Date(this.filter.toDate));
+    
+    // 1. Filter by Grade
+    if (this.filter.grade !== 'All') {
+      filtered = filtered.filter(l => l.grade === this.filter.grade);
+    }
+
+    // 2. Filter by Dates
+    if (this.filter.fromDate) {
+      filtered = filtered.filter(l => new Date(l.createdAt) >= new Date(this.filter.fromDate));
+    }
+    if (this.filter.toDate) {
+      filtered = filtered.filter(l => new Date(l.createdAt) <= new Date(this.filter.toDate));
+    }
+
     this.learners = filtered;
     this.cdr.detectChanges();
   }

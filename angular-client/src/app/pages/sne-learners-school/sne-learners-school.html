@@ -56,6 +56,9 @@
             <th>Last Name</th>
             <th>Grade</th>
             <th>Gender</th>
+            <th> Do they need an Assistive Tool?</th>
+            <th>Assistive Device Used</th>
+            <th>Assistive Device Type
             <th>Status</th>
             <th>Date of Admission</th>
           </tr>
@@ -68,6 +71,9 @@
             <td>{{ learner.lastName }}</td>
             <td>{{ learner.grade }}</td>
             <td>{{ learner.gender }}</td>
+            <td>{{ learner.assistiveDeviceRequired}}</td>
+            <td>{{ learner.assistiveDeviceName}}</td>
+            <td>{{ learner.assistiveDeviceType}}</td>
             <td><span class="badge-status badge-assigned">{{ learner.status }}</span></td>
             <td>{{ learner.createdAt | date:'dd/MM/yyyy' }}</td>
           </tr>

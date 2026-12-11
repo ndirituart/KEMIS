@@ -56,6 +56,11 @@
             <th>Last Name</th>
             <th>Grade</th>
             <th>Gender</th>
+            <th>Guardian Relationship</th>
+            <th>Guardian First Name</th>
+            <th>Guardian Last Name</th>
+            <th>Guardian Contact Number</th>
+            <th>Guardian Contact Email </th>
             <th>Status</th>
             <th>Date of Admission</th>
           </tr>
@@ -68,6 +73,11 @@
             <td>{{ learner.lastName }}</td>
             <td>{{ learner.grade }}</td>
             <td>{{ learner.gender }}</td>
+            <td>{{ learner.parentRelationship }}</td>
+            <td>{{ learner.parentFirstName }}</td>
+            <td>{{ learner.parentLastName }}</td>
+            <td>{{ learner.parentMobileNumber }}</td>
+            <td>{{ learner.parentEmailId}}</td>
             <td><span class="badge-status badge-assigned">{{ learner.status }}</span></td>
             <td>{{ learner.createdAt | date:'dd/MM/yyyy' }}</td>
           </tr>

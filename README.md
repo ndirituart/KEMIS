@@ -2,7 +2,7 @@
 
 Hi everyone, this is a comprehensive, concrete `README.md` designed specifically for the **next developer** taking over this project.
 
-It bridges the gap between the frontend documentation (which they will have) and the backend architecture (which is currently undocumented), while also mapping out how the provided SRS documents guided the implementation.
+There are already existing frontend documentation: Learner, Institution and User Registration however the backend is currently undocumented, so this helps to map out how the provided SRS documents guided the implementation.
 
 ---
 

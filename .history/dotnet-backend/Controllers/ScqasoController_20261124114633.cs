@@ -13,17 +13,17 @@ namespace dotnet_backend.Controllers;
 public class ScqasoController : ControllerBase
 {
     private readonly InstitutionWorkflowService _workflow;
-    private readonly ApplicationDbContext _context; 
+    private readonly ApplicationDbContext _context;
 
-    // 🔥 Fixed constructor name to ScqasoController
-    public ScqasoController(InstitutionWorkflowService workflow, ApplicationDbContext context) 
+    //  Fixed constructor name to ScqasoController
+    public ScqasoController(InstitutionWorkflowService workflow, ApplicationDbContext context)
     {
         _workflow = workflow;
         _context = context;
     }
 
     private int userId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-    
+
     // 1. Get Profile
     [HttpGet("profile")]
     public Task<IActionResult> GetScqasoProfile(CancellationToken ct) =>
@@ -46,7 +46,7 @@ public class ScqasoController : ControllerBase
 
     // 5. Submit Recommendation
     [HttpPost("submit-inspection")]
-    public Task<IActionResult> SubmitInspectionAsync ([FromBody] SubmitInspectionRequest req, CancellationToken ct) =>
+    public Task<IActionResult> SubmitInspectionAsync([FromBody] SubmitInspectionRequest req, CancellationToken ct) =>
         _workflow.SubmitInspectionAsync(userId, req, ct);
 
     // 6. Get Supervisor (SCDE) Comments
@@ -68,7 +68,7 @@ public class ScqasoController : ControllerBase
         var school = await _context.BasicEducations.FindAsync(institutionId);
         if (school != null)
         {
-            school.updatedAt = DateTime.UtcNow.ToString("o"); 
+            school.updatedAt = DateTime.UtcNow.ToString("o");
             await _context.SaveChangesAsync();
         }
         return Ok(new { message = "Report uploaded" });

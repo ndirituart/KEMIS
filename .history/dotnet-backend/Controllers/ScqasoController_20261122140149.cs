@@ -17,11 +17,11 @@ public class ScqasoController : ControllerBase
         _workflow = workflow;
     }
 
-    // 🔥 SAFE FALLBACK: If the token fails, it uses a hardcoded ID for testing.
+    //  SAFE FALLBACK: If the token fails, it uses a hardcoded ID for testing.
     // REMOVE the "?? 147" when you are ready for production!
-    private int userId 
+    private int userId
     {
-        get 
+        get
         {
             var claim = User.FindFirstValue(ClaimTypes.NameIdentifier);
             return claim != null ? int.Parse(claim) : 147; // 147 is the Embakasi SCQASO

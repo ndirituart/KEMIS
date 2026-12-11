@@ -1,0 +1,88 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Special Needs Education (SNE)Learners in Institution</h2>
+  </div>
+
+  <div class="filter-section">
+    <div class="filter-grid">
+
+      <!-- Left Side Filters -->
+      <div class="filter-group">
+        <label>Institution Level</label>
+        <select class="form-select bg-light" disabled>
+          <option>Junior School</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>From</label>
+        <input type="date" class="form-control" [(ngModel)]="filter.fromDate">
+      </div>
+
+      <div class="filter-group">
+        <label>To</label>
+        <input type="date" class="form-control" [(ngModel)]="filter.toDate">
+      </div>
+
+      <!-- Right Side Filters -->
+      <div class="filter-group">
+        <label>Grade</label>
+        <select class="form-select" [(ngModel)]="filter.grade">
+          <option *ngFor="let g of grades" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+
+      <!-- Spacer and Search -->
+      <div class="filter-group"></div>
+      <div class="filter-group align-end">
+        <button class="btn-search" (click)="onSearch()">Search</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="table-section">
+    <div class="table-search-row">
+      <input type="text" class="form-control search-input" placeholder="Search">
+    </div>
+
+    <div class="table-responsive" *ngIf="learners.length > 0; else noData">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>S. No</th>
+            <th>ULI</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Grade</th>
+            <th>Gender</th>
+            <th> Assistive Tool Needed</th>
+            <th>Assistive Device Used</th>
+            <th>Assistive Device Type
+            <th>Status</th>
+            <th>Date of Admission</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let learner of learners; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ learner.uli }}</td>
+            <td>{{ learner.firstName }}</td>
+            <td>{{ learner.lastName }}</td>
+            <td>{{ learner.grade }}</td>
+            <td>{{ learner.gender }}</td>
+            <td>{{ learner.assistiveDeviceRequired}}</td>
+            <td>{{ learner.assistiveDeviceName}}</td>
+            <td>{{ learner.assistiveDeviceType}}</td>
+            <td><span class="badge-status badge-assigned">{{ learner.status }}</span></td>
+            <td>{{ learner.createdAt | date:'dd/MM/yyyy' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #noData>
+      <div class="no-data-message">No Records to display</div>
+    </ng-template>
+  </div>
+</div>

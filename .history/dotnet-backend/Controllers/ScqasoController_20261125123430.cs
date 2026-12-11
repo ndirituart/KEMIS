@@ -13,16 +13,16 @@ namespace dotnet_backend.Controllers;
 public class ScqasoController : ControllerBase
 {
     private readonly InstitutionWorkflowService _workflow;
-    private readonly ApplicationDbContext _context; 
+    private readonly ApplicationDbContext _context;
 
-    public ScqasoController(InstitutionWorkflowService workflow, ApplicationDbContext context) 
+    public ScqasoController(InstitutionWorkflowService workflow, ApplicationDbContext context)
     {
         _workflow = workflow;
         _context = context;
     }
 
     private int userId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-    
+
     // 1. Get Profile
     [HttpGet("profile")]
     public Task<IActionResult> GetScqasoProfile(CancellationToken ct) =>
@@ -44,11 +44,11 @@ public class ScqasoController : ControllerBase
         _workflow.GetPendingInspectionsAsync(userId, ct);
 
     // 5. Submit Recommendation
-        // 🔥 Combined Endpoint: Saves the comment AND the file
+    //  Combined Endpoint: Saves the comment AND the file
     [HttpPost("submit-inspection")]
     public async Task<IActionResult> SubmitInspection(
-        [FromForm] int institutionId, 
-        [FromForm] string comment, 
+        [FromForm] int institutionId,
+        [FromForm] string comment,
         [FromForm] string inspectionDate,
         IFormFile? file, // The file is optional
         CancellationToken ct)

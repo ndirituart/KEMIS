@@ -105,17 +105,27 @@ public class LearnersController : ControllerBase
         return $"KEN-{typeCode}-{Guid.NewGuid():N}";
     }
 
-    // GET: api/Learners/{id}
-    [HttpGet("{id:int}")]
-    public async Task<IActionResult> GetLearner(int id)
-    {
-        var learner = await _context.Learners.FindAsync(id);
-        if (learner == null) return NotFound();
-        return Ok(learner);
-    }
+  // 2(a) GET: api/Learners/{id}
+  [HttpGet("{id:int}")]
+  public async Task<IActionResult> GetLearner(int id)
+  {
+    var learner = await _context.Learners.FindAsync(id);
+    if (learner == null) return NotFound();
+    return Ok(learner);
+  }
+
+  //2(b). GET a Learner by uli for Transfer
+  [HttpGet("{uli}")]
+  public async Task<IActionResult> GetUniqueLearner(string uli)
+  {
+    var learner = await _context.Learners.FirstOrDefaultAsync(l => l.uli == uli);
+    if (learner == null) return NotFound();
+    return Ok(learner);
+  }
 
 
-  // 2. UPDATE DETAILS
+
+  // 3. UPDATE DETAILS
   [HttpPut("update/{id:int}")]
   public async Task<IActionResult> UpdateLearner(int id, [FromBody] Learner updateData)
   {
@@ -147,60 +157,63 @@ public class LearnersController : ControllerBase
     return Ok(new { message = "Learner updated successfully", learner });
   }
 
-    // 3. TRANSFER SCHOOL (Updates Classification) 
-    //Moved to a new file, model, controller and table
-    // [HttpPut("Transfer/{id:int}")]
-    // public async Task<IActionResult> TransferLearner(int id, [FromQuery] int newInstitutionId)
-    // {
-    //     var learner = await _context.Learners.FindAsync(id);
-    //     if (learner == null) return NotFound("Learner not found.");
+  // TRANSFER SCHOOL (Updates Classification) 
+  //Moved to a new file, model, controller and table
+  // [HttpPut("Transfer/{id:int}")]
+  // public async Task<IActionResult> TransferLearner(int id, [FromQuery] int newInstitutionId)
+  // {
+  //     var learner = await _context.Learners.FindAsync(id);
+  //     if (learner == null) return NotFound("Learner not found.");
 
-    //     var newSchool = await _context.BasicEducations.FindAsync(newInstitutionId);
-    //     if (newSchool == null) return NotFound("New institution not found.");
+  //     var newSchool = await _context.BasicEducations.FindAsync(newInstitutionId);
+  //     if (newSchool == null) return NotFound("New institution not found.");
 
-    //     // Update the school and re-classify the learner automatically!
-    //     learner.institutionId = newSchool.institutionId;
-    //     learner.institutionName = newSchool.institutionName;
-    //     learner.county = newSchool.county;
-    //     learner.subCounty = newSchool.subCounty;
-    //     learner.cluster = newSchool.cluster ?? "Unclassified";
-        
-    //     learner.status = "transferred"; 
-    //     learner.updatedAt = DateTime.UtcNow.ToString("o");
+  //     // Update the school and re-classify the learner automatically!
+  //     learner.institutionId = newSchool.institutionId;
+  //     learner.institutionName = newSchool.institutionName;
+  //     learner.county = newSchool.county;
+  //     learner.subCounty = newSchool.subCounty;
+  //     learner.cluster = newSchool.cluster ?? "Unclassified";
 
-    //     await _context.SaveChangesAsync();
-    //     return Ok(new { message = $"Successfully transferred to {newSchool.institutionName}.", learner });
-    // }
+  //     learner.status = "transferred"; 
+  //     learner.updatedAt = DateTime.UtcNow.ToString("o");
 
-    //3. GET a Learner by uli for Transfer
-    [HttpGet("{uli}")]
-    public async Task<IActionResult> GetUniqueLearner(int uli)
-    {
-        var learner = await _context.Learners.FindAsync(uli);
-        if (learner == null) return NotFound();
-        return Ok(learner);
-    }
-    // 4. DEACTIVATE
-    [HttpPut("Deactivate/{id:int}")]
-    public async Task<IActionResult> DeactivateLearner(int id)
-    {
-        var learner = await _context.Learners.FindAsync(id);
-        if (learner == null) return NotFound("Learner not found.");
+  //     await _context.SaveChangesAsync();
+  //     return Ok(new { message = $"Successfully transferred to {newSchool.institutionName}.", learner });
+  // }
 
-        learner.status = "inactive";
-        learner.updatedAt = DateTime.UtcNow.ToString("o");
 
-        await _context.SaveChangesAsync();
-        return Ok(new { message = "Learner has been marked as inactive.", learner });
-    }
+  //4. DEACTIVATE LEARNER (Mark as Inactive instead of deleting, allows auditing)
+  [HttpPut("Deactivate/{id:int}")]
+  public async Task<IActionResult> DeactivateLearner(int id)
+  {
+    var learner = await _context.Learners.FindAsync(id);
+    if (learner == null) return NotFound("Learner not found.");
+
+    learner.status = "inactive";
+    learner.updatedAt = DateTime.UtcNow.ToString("o");
+
+    await _context.SaveChangesAsync();
+    return Ok(new { message = "Learner has been marked as inactive.", learner });
+  }
+
 
     // 5. DASHBOARD QUERIES (Filtered by Role)
     
         // ==========================================
     // DASHBOARD ENDPOINTS FOR PRINCIPAL (HOI)
     // ==========================================
-
-    // 1. Gender Distribution (Boys vs Girls)
+    //5 (a). Get ALL Learners in a School
+        [HttpGet("institution/{institutionId:int}")]
+    public async Task<IActionResult> GetByInstitution(int institutionId)
+    {
+        var learners = await _context.Learners
+            .Where(l => l.institutionId == institutionId && l.status == "active")
+            .ToListAsync();
+        return Ok(learners);
+    }
+    
+    // 5(b). Gender Distribution (Boys vs Girls)
     [HttpGet("institution/{institutionId:int}/gender-stats")]
     public async Task<IActionResult> GetGenderStats(int institutionId)
     {
@@ -226,25 +239,42 @@ public class LearnersController : ControllerBase
         });
     }
 
-    // 2. Learners per Grade
-    [HttpGet("institution/{institutionId:int}/by-grade")]
-    public async Task<IActionResult> GetLearnersPerGrade(int institutionId)
-    {
-        var gradeStats = await _context.Learners
-            .Where(l => l.institutionId == institutionId && l.status == "active")
-            .GroupBy(l => l.grade)
-            .Select(g => new
-            {
-                Grade = g.Key ?? "Unassigned",
-                Count = g.Count()
-            })
-            .OrderBy(g => g.Grade) // Sort alphabetically or create a custom sort logic for PP1, PP2, Grade 1-12
-            .ToListAsync();
+  //5(c). Learners per Grade
+  [HttpGet("institution/{institutionId:int}/by-grade")]
+  public async Task<IActionResult> GetLearnersPerGrade(int institutionId)
+  {
+    var gradeStats = await _context.Learners
+        .Where(l => l.institutionId == institutionId && l.status == "active")
+        .GroupBy(l => l.grade)
+        .Select(g => new
+        {
+          Grade = g.Key ?? "Unassigned",
+          Count = g.Count()
+        })
+        .OrderBy(g => g.Grade) // Sort alphabetically or create a custom sort logic for PP1, PP2, Grade 1-12
+        .ToListAsync();
 
-        return Ok(gradeStats);
+    return Ok(gradeStats);
+  }
+
+    //5(d). Get Learners by Grade (Filtered)
+    [HttpGet("institution/{institutionId:int}/grade/{gradeName}")]
+    public async Task<IActionResult> GetLearnersByGrade(int institutionId, string gradeName)
+    {
+        var query = _context.Learners
+            .Where(l => l.institutionId == institutionId && l.status == "active");
+
+        // If a specific grade is selected, filter by it
+        if (gradeName != "All")
+        {
+            query = query.Where(l => l.grade == gradeName);
+        }
+
+        var learners = await query.ToListAsync();
+        return Ok(learners);
     }
 
-    // 3. Orphan Learners
+    // 5(e). Orphan Learners
     [HttpGet("institution/{institutionId:int}/orphans")]
     public async Task<IActionResult> GetOrphanLearners(int institutionId, [FromQuery] string? grade, [FromQuery] string? gender)
     {
@@ -261,7 +291,7 @@ public class LearnersController : ControllerBase
         return Ok(learners);
     }
 
-    // 4. Special Education Learners (SNE)
+    // 5(f). Special Education Learners (SNE)
     [HttpGet("institution/{institutionId:int}/sne")]
     public async Task<IActionResult> GetSneLearners(int institutionId, [FromQuery] string? grade)
     {
@@ -275,7 +305,7 @@ public class LearnersController : ControllerBase
         return Ok(learners);
     }
 
-    // 5. Inactive Learners
+    // 5(g). Inactive Learners
     [HttpGet("institution/{institutionId:int}/inactive")]
     public async Task<IActionResult> GetInactiveLearners(int institutionId, [FromQuery] string? grade, [FromQuery] string? gender)
     {
@@ -293,7 +323,7 @@ public class LearnersController : ControllerBase
         return Ok(learners);
     }
 
-    // Get by County (CDE)
+    //5(h). Get by County (CDE)
     [HttpGet("county/{county}")]
     public async Task<IActionResult> GetByCounty(string county)
     {
@@ -303,7 +333,7 @@ public class LearnersController : ControllerBase
         return Ok(learners);
     }
 
-    // Get by SubCounty (SCDE)
+    // 5(i). Get by SubCounty (SCDE)
     [HttpGet("subCounty/{subCounty}")]
     public async Task<IActionResult> GetBySubCounty(string subCounty)
     {
@@ -313,7 +343,7 @@ public class LearnersController : ControllerBase
         return Ok(learners);
     }
 
-        // Get by Cluster
+        //5(j).  Get by Cluster
     [HttpGet("cluster/{clusterName}")]
     public async Task<IActionResult> GetByCluster(string clusterName)
     {
@@ -324,7 +354,7 @@ public class LearnersController : ControllerBase
         return Ok(learners);
     }
 
-        // 1. Get by Cluster and County (For CDE Dashboard)
+        // 5(k). Get by Cluster and County (For CDE Dashboard)
     [HttpGet("cluster/county/{countyName}")]
     public async Task<IActionResult> GetByClusterAndCounty(string countyName, [FromQuery] string clusterName)
     {
@@ -337,7 +367,7 @@ public class LearnersController : ControllerBase
         return Ok(learners);
     }
 
-    // 2. Get by Cluster and SubCounty (For SCDE Dashboard)
+    // 5(l). Get by Cluster and SubCounty (For SCDE Dashboard)
     [HttpGet("cluster/subcounty/{subCountyName}")]
     public async Task<IActionResult> GetByClusterAndSubCounty(string subCountyName, [FromQuery] string clusterName)
     {

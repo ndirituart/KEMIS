@@ -18,18 +18,23 @@ export class LearnersPerGradeSchool implements OnInit {
 
   // Filters
   genders = ['All', 'Male', 'Female'];
-  grades = ['All', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9'];
+  grades = ['All', 'PP1', 'PP2', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
   filter = { fromDate: '', toDate: '', grade: 'All', gender: 'All' };
 
   allLearners: any[] = [];
   learners: any[] = [];
+  institutionId: string | null = null;
 
   ngOnInit() {
-    // comment this out for testing: || '18';
-    const instId = localStorage.getItem('institutionId')
-    this.http.get<any[]>(`http://localhost:5215/api/LearnerTransfers/institution/${instId}by-grade`).subscribe({
+    this.institutionId = localStorage.getItem('institutionId') || '18';
+    // 1. Initial load (Get ALL active learners)
+    this.fetchLearners('All');
+  }
+
+  fetchLearners(grade: string) {
+    this.http.get<any[]>(`http://localhost:5215/api/Learners/institution/${this.institutionId}/grade/${grade}`).subscribe({
       next: (res) => {
-        this.allLearners = res.filter(l => l.status === 'active');
+        this.allLearners = res;
         this.learners = [...this.allLearners];
         this.cdr.detectChanges();
       },
@@ -38,11 +43,17 @@ export class LearnersPerGradeSchool implements OnInit {
   }
 
   onSearch() {
+    // If the grade changed, fetch fresh data from the API
+    if (this.filter.grade !== 'All') {
+      this.fetchLearners(this.filter.grade);
+    } 
+    
+    // Apply local filters (gender, dates)
     let filtered = this.allLearners;
-    if (this.filter.grade !== 'All') filtered = filtered.filter(l => l.grade === this.filter.grade);
     if (this.filter.gender !== 'All') filtered = filtered.filter(l => l.gender === this.filter.gender);
     if (this.filter.fromDate) filtered = filtered.filter(l => new Date(l.createdAt) >= new Date(this.filter.fromDate));
     if (this.filter.toDate) filtered = filtered.filter(l => new Date(l.createdAt) <= new Date(this.filter.toDate));
+    
     this.learners = filtered;
     this.cdr.detectChanges();
   }

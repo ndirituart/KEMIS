@@ -1,4 +1,5 @@
-//This is a DTO to handle creating a new learner
+//This is a DTO to handle creating a new learner, the box that carries the Payload to backend
+//Previously the Model + Controller method independently was failing :(
 using Microsoft.AspNetCore.Http;
 using System;
 

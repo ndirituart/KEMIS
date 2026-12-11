@@ -704,7 +704,7 @@ export class AdmissionForm implements OnInit {
   // 2. Variable to hold the subcounties for the selected birth county
   availableSubCountiesOfBirth: string[] = [];
 
-  // 🔥 3. The change handler for the dropdown
+  //  3. The change handler for the dropdown
   onCountyOfBirthChange() {
     const selectedCounty = this.formData.countyOfBirth;
     const countyData = this.countiesData.find(c => c.county === selectedCounty);

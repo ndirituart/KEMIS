@@ -1,4 +1,4 @@
-import { DownloadFormatPicker } from '../../components/download-format-picker/download-format-picker';
+// import { DownloadFormatPicker } from '../../components/download-format-picker/download-format-picker';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +8,7 @@ import { SearchPipe } from '../../pipes/search.pipe';
 @Component({
   selector: 'app-learners-institution',
   standalone: true,
-  imports: [DownloadFormatPicker, CommonModule, FormsModule, SearchPipe],
+  imports: [ CommonModule, FormsModule, SearchPipe],
   templateUrl: './learners-institution.html',
   styleUrl: './learners-institution.css'
 })

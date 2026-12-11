@@ -32,7 +32,7 @@ export class LearnerTransfer {
 
     this.isSearching = true;
 
-    // 🔥 DUMMY DATA: Simulating fetching a learner from Jonte School (Kisii)
+    //  DUMMY DATA: Simulating fetching a learner from Jonte School (Kisii)
     setTimeout(() => {
       this.isSearching = false;
       if (this.searchUli === 'KEN202645OLLFSFD0-7') {
