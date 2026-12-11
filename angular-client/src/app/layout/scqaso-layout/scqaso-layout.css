@@ -110,7 +110,7 @@
   overflow-y: auto;
 }
 
-top-header {
+.top-header {
   height: 80px;
   flex-shrink: 0;
   display: flex;

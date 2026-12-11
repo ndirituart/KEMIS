@@ -1,19 +1,19 @@
+import { UserMenu } from '../../components/user-menu/user-menu';
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-scqaso-layout',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, FormsModule],
+  imports: [UserMenu, CommonModule, RouterOutlet, RouterLink, RouterLinkActive, FormsModule],
   templateUrl: './scqaso-layout.html',
   styleUrl: './scqaso-layout.css',
 })
 export class ScqasoLayout implements OnInit {
   private http = inject(HttpClient);
-  private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
 
   dashboardData = {
@@ -34,8 +34,4 @@ export class ScqasoLayout implements OnInit {
     });
   }
 
-  logout() {
-    localStorage.clear();
-    this.router.navigate(['/login']);
-  }
 }

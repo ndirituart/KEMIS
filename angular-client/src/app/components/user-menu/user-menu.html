@@ -1,0 +1,26 @@
+@if (signedIn) {
+  <div class="account" (keydown.escape)="open.set(false); accountButton.focus()">
+    <button #accountButton type="button" class="account-button" aria-label="Account options"
+      [attr.aria-expanded]="open()" (click)="open.update(value => !value)">
+      <span class="avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
+      <span class="account-details">
+        <span class="account-name">{{ label() }}</span>
+        <span class="account-role">{{ roleLabel() }}</span>
+      </span>
+      <i class="bi bi-caret-down-fill caret" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="power" aria-label="Log out" title="Log out" (click)="logout()">
+      <i class="bi bi-power" aria-hidden="true"></i>
+    </button>
+    @if (open()) {
+      <nav class="account-options" aria-label="Account">
+        @if (dashboard; as path) {
+          <a [routerLink]="path" (click)="open.set(false)" class="dashboard-link">Dashboard</a>
+        }
+        <a routerLink="/user-profile" routerLinkActive="active" (click)="open.set(false)">Profile</a>
+        <a routerLink="/change-password" routerLinkActive="active" (click)="open.set(false)">Change Password</a>
+        <button type="button" (click)="logout()">Logout</button>
+      </nav>
+    }
+  </div>
+}

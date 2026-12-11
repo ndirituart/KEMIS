@@ -1,3 +1,7 @@
+using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Cors;
 using dotnet_backend.Models;
@@ -11,6 +15,8 @@ namespace dotnet_backend.Controllers;
 [EnableCors("allowCors")]
 public class UserController : ControllerBase
 {
+    private const string PasswordHashPrefix = "identity:";
+    private static readonly PasswordHasher<User> PasswordHasher = new();
     private readonly UserDbContext _context;
     private readonly TokenService _tokenService; 
 
@@ -55,10 +61,9 @@ public class UserController : ControllerBase
      Console.WriteLine($"Login attempt for: {userLogin.emailId}");
       // Check if email address exists and edited to check institutionId too
       var user = _context.Users.AsNoTracking().FirstOrDefault(u => u.emailId == userLogin.emailId);
-      int? realinstitutionId = _context.Entry(user!).Property(u => u.institutionId).CurrentValue; //check in PostgreSQL Admin
       
       // Authentication
-      if (user == null || user.password != userLogin.password) 
+      if (user == null || !PasswordMatches(user, userLogin.password)) 
       {
         //Allow console debugging
           Console.WriteLine("User not found or password mismatch.");
@@ -92,6 +97,83 @@ public class UserController : ControllerBase
         institutionId = user.institutionId
     });
     }
+
+    [Authorize]
+    [HttpGet("me")]
+    public async Task<IActionResult> GetMyProfile(CancellationToken ct)
+    {
+        var user = await FindCurrentUserAsync(ct);
+        return user == null ? Unauthorized() : Ok(ProfileDetails(user));
+    }
+
+    [Authorize]
+    [HttpPut("me")]
+    public async Task<IActionResult> UpdateMyProfile(UpdateMyProfileRequest request, CancellationToken ct)
+    {
+        var user = await FindCurrentUserAsync(ct);
+        if (user == null) return Unauthorized();
+
+        var email = request.EmailId.Trim();
+        if (await _context.Users.AnyAsync(u => u.userId != user.userId && u.emailId == email, ct))
+            return Conflict(new { message = "That email address is already in use." });
+
+        user.fullName = request.FullName.Trim();
+        user.emailId = email;
+        user.mobileNo = request.MobileNo.Trim();
+        user.updatedAt = NowIso();
+        await _context.SaveChangesAsync(ct);
+        return Ok(ProfileDetails(user));
+    }
+
+    [Authorize]
+    [HttpPut("me/password")]
+    public async Task<IActionResult> ChangeMyPassword(ChangePassword request, CancellationToken ct)
+    {
+        var user = await FindCurrentUserAsync(ct);
+        if (user == null) return Unauthorized();
+
+        if (!PasswordMatches(user, request.currentPassword))
+            return BadRequest(new { message = "Current password is incorrect." });
+        if (string.IsNullOrWhiteSpace(request.newPassword) || request.newPassword.Length < 8)
+            return BadRequest(new { message = "Use at least eight characters for your new password." });
+        if (request.newPassword == request.currentPassword)
+            return BadRequest(new { message = "Choose a password different from your current password." });
+
+        SetPassword(user, request.newPassword);
+        user.updatedAt = NowIso();
+        await _context.SaveChangesAsync(ct);
+        return NoContent();
+    }
+
+    private static bool PasswordMatches(User user, string password)
+    {
+        if (!user.password.StartsWith(PasswordHashPrefix, StringComparison.Ordinal))
+            return user.password == password;
+
+        var hash = user.password[PasswordHashPrefix.Length..];
+        return PasswordHasher.VerifyHashedPassword(user, hash, password) != PasswordVerificationResult.Failed;
+    }
+
+    private static void SetPassword(User user, string password)
+    {
+        user.password = PasswordHashPrefix + PasswordHasher.HashPassword(user, password);
+    }
+
+    private async Task<User?> FindCurrentUserAsync(CancellationToken ct)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            return null;
+
+        return await _context.Users.SingleOrDefaultAsync(
+            u => u.userId == userId && u.status == "active" && u.deletedAt == null, ct);
+    }
+
+    private static object ProfileDetails(User user) => new
+    {
+        user.userId, user.fullName, user.emailId, user.mobileNo, user.role, user.nationalId,
+        user.county, user.subCounty, user.constituency, user.institutionId, user.status,
+        user.createdDate, user.updatedAt, user.deletedAt
+    };
 
     // 3. Get All Users Endpoint
     [HttpGet("GetUsers")]
@@ -175,14 +257,13 @@ public class UserController : ControllerBase
         var user = await _context.Users.FindAsync(id);
         if (user is null) return NotFound("User not found.");
 
-        // ⚠️ TEMPORARY PLAIN TEXT CHECK (Since you aren't hashing yet)
-        if (user.password != payload.currentPassword)
+        if (!PasswordMatches(user, payload.currentPassword))
         {
             return Unauthorized(new { message = "Current password is incorrect." });
         }
 
         // Update to the new password
-        user.password = payload.newPassword; 
+        SetPassword(user, payload.newPassword); 
         
         // Stamp the time
         user.updatedAt = DateTime.UtcNow.ToString("o");
@@ -234,3 +315,7 @@ public class UserController : ControllerBase
     }
     
 }
+public sealed record UpdateMyProfileRequest(
+    [Required] string FullName,
+    [Required, EmailAddress] string EmailId,
+    [Required] string MobileNo);

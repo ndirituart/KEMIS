@@ -1,3 +1,4 @@
+import { UserMenu } from '../../components/user-menu/user-menu';
 import { Component, OnInit, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';// Use BrowserModule/CommonModule depending on your setup
 import { CommonModule } from '@angular/common'; // Needed for *ngFor
@@ -6,7 +7,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-school-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [UserMenu, CommonModule],
   templateUrl: './school-dashboard.html',
   styleUrl: './school-dashboard.css'
 })

@@ -1,0 +1,51 @@
+<header class="d-flex justify-content-end align-items-center bg-white px-3 py-2">
+  <app-user-menu></app-user-menu>
+</header>
+<h1>User profile</h1>
+@if (error()) {
+  <p role="alert" class="text-danger">{{ error() }}</p>
+}
+@if (saved()) {
+  <p role="status">Profile updated.</p>
+}
+@if (profile(); as user) {
+  @if (draft; as details) {
+    <form #profileForm="ngForm" (ngSubmit)="save(details)">
+      <label>Full name
+        <input class="form-control" name="fullName" [(ngModel)]="details.fullName" required>
+      </label>
+      <label>Email address
+        <input class="form-control" name="emailId" type="email" [(ngModel)]="details.emailId" required email>
+      </label>
+      <label>Mobile number
+        <input class="form-control" name="mobileNo" type="tel" [(ngModel)]="details.mobileNo" required>
+      </label>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" [disabled]="profileForm.invalid || busy()">Save changes</button>
+        <button class="btn btn-outline-secondary" type="button" [disabled]="busy()" (click)="draft = null; error.set('')">Cancel</button>
+      </div>
+    </form>
+  } @else {
+    <dl>
+      <dt>Full name</dt><dd>{{ user.fullName || '?' }}</dd>
+      <dt>Email address</dt><dd>{{ user.emailId || '?' }}</dd>
+      <dt>Mobile number</dt><dd>{{ user.mobileNo || '?' }}</dd>
+      <dt>Role</dt><dd>{{ user.role }}</dd>
+      <dt>User ID</dt><dd>{{ user.userId }}</dd>
+      <dt>National ID</dt><dd>{{ user.nationalId || '?' }}</dd>
+      <dt>County</dt><dd>{{ user.county || '?' }}</dd>
+      <dt>Sub-county</dt><dd>{{ user.subCounty || '?' }}</dd>
+      <dt>Constituency</dt><dd>{{ user.constituency || '?' }}</dd>
+      <dt>Institution ID</dt><dd>{{ user.institutionId ?? '?' }}</dd>
+      <dt>Status</dt><dd>{{ user.status }}</dd>
+      <dt>Created</dt><dd>{{ user.createdDate || '?' }}</dd>
+      <dt>Last updated</dt><dd>{{ user.updatedAt || '?' }}</dd>
+      <dt>Deleted</dt><dd>{{ user.deletedAt || '?' }}</dd>
+    </dl>
+    <button class="btn btn-primary" type="button" (click)="edit(user)">Edit profile</button>
+  }
+} @else if (busy()) {
+  <p role="status">Loading your profile?</p>
+} @else {
+  <button class="btn btn-outline-secondary" type="button" (click)="load()">Try again</button>
+}

@@ -1,8 +1,23 @@
-import { Component, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { NotificationService } from '../../services/notifications.service';
+
+//The learner object that we are requesting when we look up a student. 
+// The same student we are requesting to be transferred to us
+interface TransferLearner {
+  uli: string;
+  firstName: string;
+  middleName: string | null;
+  lastName: string;
+  institutionName: string;
+  grade: string;
+  subCounty: string;
+  county: string;
+  gender: string;
+  studentPhotoUrl: string | null;
+}
 
 @Component({
   selector: 'app-learner-transfer',
@@ -12,63 +27,69 @@ import { NotificationService } from '../../services/notifications.service';
   styleUrl: './learner-transfer.css'
 })
 export class LearnerTransfer {
-  private http = inject(HttpClient);
-  private cdr = inject(ChangeDetectorRef);
-  private notification = inject(NotificationService);
+  private readonly http = inject(HttpClient);
+  private readonly notification = inject(NotificationService);
+  private readonly url = 'http://localhost:5215/api/LearnerTransfers';
 
   showSearchModal = false;
   searchUli = '';
-  isSearching = false;
+  readonly isSearching = signal(false);
+  readonly isSubmitting = signal(false);
+  readonly foundLearner = signal<TransferLearner | null>(null);
 
-  foundLearner: any = null;
-
-  // ERROR ALL DAY Resolved by Removing ngOnInit completely! 
-
-  openSearchModal() {
+  openSearchModal(): void {
     this.showSearchModal = true;
     this.searchUli = '';
-    this.foundLearner = null;
+    this.foundLearner.set(null);
   }
 
-  closeSearchModal() {
+  closeSearchModal(): void {
+    if (this.isSearching() || this.isSubmitting()) return;
     this.showSearchModal = false;
-    this.searchUli = '';
-    this.foundLearner = null;
   }
 
-  searchLearner() {
-    if (!this.searchUli.trim()) return;
-    
-    this.isSearching = true;
-    this.foundLearner = null;
+  searchLearner(): void {
+    const uli = this.searchUli.trim();
+    if (!uli || this.isSearching() || this.isSubmitting()) return;
 
-    // The URL was wrong, then I transferred the method to get student by uli to LearnerTransferController
-    this.http.get<any>(`http://localhost:5215/api/LearnerTransfers/uli/${this.searchUli.trim()}`).subscribe({
-      next: (res) => {
-        this.isSearching = false;
-        console.log("FULL BACKEND RESPONSE:", res); 
-        
-        this.foundLearner = {
-          ...res,
-          currentSchool: res.institutionName // Link a learner to their existing school
-        };
+    this.isSearching.set(true);
+    this.foundLearner.set(null);
+    this.http.get<TransferLearner>(`${this.url}/${encodeURIComponent(uli)}`).subscribe({
+      next: learner => {
+        this.foundLearner.set(learner);
+        this.isSearching.set(false);
       },
-      error: (err) => {
-        this.isSearching = false;
-        console.error("Backend Error Details:", err); 
-        //To see the error message EXACTLY, debugging imenizungusha eh
-        if (err.status === 404) {
-          this.notification.showError(`Learner not found with ULI: ${this.searchUli.trim()}`);
-        } else {
-          this.notification.showError(`Error ${err.status}: ${err.error?.message || err.statusText}`);
-        }
+      error: (error: HttpErrorResponse) => {
+        this.isSearching.set(false);
+        this.notification.showError(error.status === 404
+          ? `No learner found with ULI ${uli}.`
+          : this.errorMessage(error, 'Could not look up the learner.'));
       }
     });
   }
 
-  requestTransfer() {
-    if (!this.foundLearner) return;
-    this.notification.showSuccess(`Transfer request sent to ${this.foundLearner.currentSchool} for ${this.foundLearner.firstName}.`);
-    this.closeSearchModal();
+  requestTransfer(): void {
+    const learner = this.foundLearner();
+    if (!learner || this.isSubmitting()) return;
+
+    this.isSubmitting.set(true);
+    this.http.post(this.url, { uli: learner.uli }).subscribe({
+      next: () => {
+        this.isSubmitting.set(false);
+        this.notification.showSuccess(`Transfer request sent to ${learner.institutionName} for ${learner.firstName}.`);
+        this.showSearchModal = false;
+      },
+      error: (error: HttpErrorResponse) => {
+        this.isSubmitting.set(false);
+        this.notification.showError(this.errorMessage(error, 'Could not submit the transfer request.'));
+      }
+    });
+  }
+
+  private errorMessage(error: HttpErrorResponse, fallback: string): string {
+    if (error.status === 401 || error.status === 403) {
+      return 'Sign in with an active Head of Institution account to transfer a learner.';
+    }
+    return typeof error.error === 'string' ? error.error : error.error?.message || fallback;
   }
 }

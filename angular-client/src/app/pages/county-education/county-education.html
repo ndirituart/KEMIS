@@ -10,7 +10,7 @@
 </div>
         <nav class="sidebar-nav">
       <!-- 1. Dashboard (Default) -->
-      <a class="nav-item active">
+      <a class="nav-item active" routerLink="/cde">
         <i class="bi bi-grid-fill"></i>
         <span>Dashboard</span>
       </a>
@@ -107,19 +107,7 @@
           </option>
         </select>
 
-        <!-- User Profile -->
-        <div class="user-profile ms-3">
-          <div class="avatar">
-            <i class="bi bi-person-fill"></i>
-          </div>
-          <div class="user-info">
-            <span class="name">{{ dashboardData.county| uppercase }}</span>
-            <span class="role">{{ dashboardData.role }}</span>
-          </div>
-        </div>
-        <button class="logout-btn" (click)="logout()">
-          <i class="bi bi-power"></i>
-        </button>
+        <app-user-menu></app-user-menu>
       </div>
     </header>
 

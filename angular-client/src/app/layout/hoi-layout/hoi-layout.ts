@@ -1,3 +1,4 @@
+import { UserMenu } from '../../components/user-menu/user-menu';
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,7 @@ import { RouterOutlet, RouterLink, Router } from '@angular/router';
 
 @Component({
   selector: 'app-hoi-layout',
-  imports: [ RouterOutlet, RouterLink,  CommonModule, FormsModule],
+  imports: [UserMenu,  RouterOutlet, RouterLink,  CommonModule, FormsModule],
   templateUrl: './hoi-layout.html',
   styleUrl: './hoi-layout.css',
 })
@@ -33,8 +34,4 @@ export class HoiLayout {
       this.router.navigate([route]);
     }
 
-    logout() {
-      // Add logout logic here
-      this.router.navigate(['/login']);
-    }
   }

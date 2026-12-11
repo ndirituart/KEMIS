@@ -1,3 +1,4 @@
+import { dashboardPath } from '../../services/dashboard-path';
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -106,36 +107,11 @@ export class Login {
 
         this.notification.showSuccess('Login successful!');
 
-        // ROLE ROUTING
-        const role = res.role?.trim();
-        console.log("Routing based on role:", role);
-
-        if (role === 'Admin') {
-          this.router.navigate(['/super-admin']);
-        }
-        else if (role === 'Head of Institution (HOI)') {
-          if (res.institutionId) {
-            console.log("HOI detected with school. Going to dashboard.");
-            this.router.navigate(['/hoi']);
-          } else {
-            console.log("HOI detected WITHOUT school. Going to onboarding.");
-            this.router.navigate(['/institution-onboarding']);
-          }
-        }
-        else if (role === 'County Director of Education (CDE)') {
-          this.router.navigate(['/county-education']);
-        }
-        else if (role === 'Sub-County Director of Education (SCDE)') {
-          this.router.navigate(['/scde']);
-        }
-        else if (role === 'Sub-County Quality Assurance and Standards Officer (SCQASO)') {
-          this.router.navigate(['/scqaso']);
-        }
-        else if (role === 'IT Officer' || role === 'Teacher' || role === 'Deputy Principal') {
-          this.router.navigate(['/school-dashboard']);
-        }
-        else {
-          this.notification.showError('Unknown role: ' + role);
+        const dashboard = dashboardPath(res.role?.trim(), res.institutionId);
+        if (dashboard) {
+          this.router.navigateByUrl(dashboard);
+        } else {
+          this.notification.showError('Unknown role: ' + res.role);
         }
       },
       error: (err: any) => {

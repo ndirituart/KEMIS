@@ -1,0 +1,64 @@
+.account { position: relative; display: flex; align-items: center; color: #24292f; }
+.account-button, .power {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: .25rem;
+}
+.account-button { gap: .75rem; text-align: left; }
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.625rem;
+  height: 2.625rem;
+  border-radius: 50%;
+  color: #174875;
+  background: #f2f4f6;
+  font-size: 1.65rem;
+}
+.account-details { display: grid; max-width: min(12rem, 27vw); line-height: 1.4; }
+.account-name, .account-role { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.account-name { color: #007dab; text-transform: uppercase; font-weight: 500; }
+.account-role { color: #62676d; font-size: .875rem; }
+.caret { font-size: .65rem; }
+.power { font-size: 1.35rem; padding-inline: .15rem; }
+.account-options {
+  position: absolute;
+  z-index: 1100;
+  inset: calc(100% + .4rem) 0 auto auto;
+  display: grid;
+  min-width: 12.25rem;
+  padding-block: .4rem;
+  border: 1px solid #d5d9dd;
+  border-radius: .55rem;
+  background: white;
+  box-shadow: 0 .4rem 1rem #0002;
+}
+.account-options::before {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  top: -.35rem;
+  width: .65rem;
+  height: .65rem;
+  border-left: 1px solid #d5d9dd;
+  border-top: 1px solid #d5d9dd;
+  background: white;
+  transform: rotate(45deg);
+}
+.account-options :is(a, button) {
+  position: relative;
+  padding: .35rem 1.5rem;
+  color: inherit;
+  background: white;
+  border: 0;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.account-options :is(a, button):hover, .account-options .active, .account-options .dashboard-link {
+  background: #f5f6f7;
+}
+.account-options button { margin-top: .5rem; border-top: 1px solid #d5d9dd; }

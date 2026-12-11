@@ -10,6 +10,8 @@ import { InstitutionOnboardingComponent } from './pages/institution-onboarding/i
 import { BasicEducation } from './pages/basic-education/basic-education';
 import { Tvet } from './pages/tvet/tvet';
 import { HigherEducation } from './pages/higher-education/higher-education';
+import { ChangePassword } from './pages/change-password/change-password';
+import { UserProfile } from './pages/user-profile/user-profile';
 import { SchoolDashboard } from './pages/school-dashboard/school-dashboard';
 //1. System User HOI and their child routes
 import { HeadOfInstitution } from './pages/head-of-institution/head-of-institution';
@@ -62,6 +64,9 @@ import { ScqasoLayout } from './layout/scqaso-layout/scqaso-layout';
 
 export const routes: Routes = [
 
+  { path: 'user-profile', component: UserProfile },
+  { path: 'change-password', component: ChangePassword },
+  { path: 'school-dashboard', component: SchoolDashboard, canActivate: [schoolDashboardGuard] },
   { path: 'login', component: Login },
   { path: 'home', component: Home },
   { path: 'aboutus', component: Aboutus },
@@ -99,7 +104,8 @@ export const routes: Routes = [
   },
 
   //CDE children pages
-  { path: 'county-education', component: CountyEducation, canActivate:[cDEGuard], data:{ allowedRoles: 'County Director of Education (CDE)'} },
+  { path: 'county-education', redirectTo: 'cde', pathMatch: 'full' },
+  { path: 'cde', component: CountyEducation, canActivate:[cDEGuard], data:{ allowedRoles: 'County Director of Education (CDE)'} },
   { path: 'institution-registered-county', component: InstitutionRegisteredCounty,canActivate:[cDEGuard], data:{ allowedRoles: 'County Director of Education (CDE)'} },
   { path: 'learners-per-grade-county', component: LearnersPerGradeCounty, canActivate:[cDEGuard], data:{ allowedRoles: 'County Director of Education (CDE)'} },
   { path: 'learners-registered-county', component: LearnersRegisteredCounty, canActivate:[cDEGuard], data:{ allowedRoles: 'County Director of Education (CDE)'} },

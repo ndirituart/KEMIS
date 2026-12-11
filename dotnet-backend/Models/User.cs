@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace dotnet_backend.Models;
 
@@ -12,6 +13,7 @@ public class User
     public string emailId { get; set; } = string.Empty;
     public string fullName { get; set; } = string.Empty;
     public string mobileNo { get; set; } = string.Empty;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWriting)]
     public string password { get; set; } = string.Empty;
     public string role { get; set; } = string.Empty;
     public string nationalId { get; set; } = string.Empty;

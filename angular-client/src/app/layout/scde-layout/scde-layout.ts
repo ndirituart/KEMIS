@@ -1,3 +1,4 @@
+import { UserMenu } from '../../components/user-menu/user-menu';
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,7 @@ import { RouterOutlet, RouterLink, Router } from '@angular/router';
 
 @Component({
   selector: 'app-scde-layout',
-  imports: [ RouterOutlet, RouterLink,  CommonModule, FormsModule],
+  imports: [UserMenu,  RouterOutlet, RouterLink,  CommonModule, FormsModule],
   templateUrl: './scde-layout.html',
   styleUrl: './scde-layout.css',
 })
@@ -47,8 +48,4 @@ export class ScdeLayout {
       this.router.navigate([route]);
     }
 
-    logout() {
-      // Add logout logic here
-      this.router.navigate(['/login']);
-    }
   }

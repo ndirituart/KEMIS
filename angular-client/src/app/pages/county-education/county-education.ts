@@ -1,19 +1,19 @@
+import { UserMenu } from '../../components/user-menu/user-menu';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-county-education',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [UserMenu, CommonModule, FormsModule, RouterLink],
   templateUrl: './county-education.html',
   styleUrl: './county-education.css'
 })
 export class CountyEducation implements OnInit {
   private http = inject(HttpClient);
-  private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
 
   loggedInCounty = '';
@@ -237,8 +237,4 @@ export class CountyEducation implements OnInit {
     }
   }
 
-  logout() {
-    localStorage.clear();
-    this.router.navigate(['/login']);
-  }
 }
