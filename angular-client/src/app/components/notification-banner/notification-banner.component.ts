@@ -13,14 +13,14 @@ import { NotificationService } from '../../services/notifications.service';
         </div>
       }
       @case ('success') {
-        <div class="banner green">
+        <div class="banner green" role="status">
           <i class="bi bi-check-circle-fill"></i>
           <span>{{ notification.state().message }}</span>
           <button class="close-btn" (click)="notification.clear()">×</button>
         </div>
       }
       @case ('error') {
-        <div class="banner red">
+        <div class="banner red" role="alert">
           <i class="bi bi-exclamation-triangle-fill"></i>
           <span>{{ notification.state().message }}</span>
           <button class="close-btn" (click)="notification.clear()">×</button>
@@ -45,8 +45,8 @@ import { NotificationService } from '../../services/notifications.service';
       animation: slideIn 0.3s ease;
     }
     .blue { background-color: #0288d1; }  /* Loading is Blue */
-    .green { background---kemis-dark-blue: #1e3a8a; /*Darker version of blue*/ } /* Success is Green */
-    .red { background-color: #d32f2f; }   /* Error is Red */
+    .green { background-color: #166534; color: white; }
+    .red { background-color: #d32f2f; color: white; }   /* Error is Red */
 
     .close-btn {
       background: none;

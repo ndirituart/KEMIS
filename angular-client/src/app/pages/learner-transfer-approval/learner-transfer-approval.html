@@ -3,9 +3,24 @@
     <h2 class="text-primary">Learner Transfer Approval</h2>
   </div>
 
+  <div class="d-flex flex-wrap gap-2 mb-2" aria-label="Transfer views">
+    <button type="button" class="btn" [class.btn-primary]="view() === 'incoming'"
+      [class.btn-outline-secondary]="view() !== 'incoming'" [attr.aria-pressed]="view() === 'incoming'"
+      [disabled]="isLoading()" (click)="loadTransfers('incoming')">Incoming</button>
+    <button type="button" class="btn" [class.btn-primary]="view() === 'outgoing'"
+      [class.btn-outline-secondary]="view() !== 'outgoing'" [attr.aria-pressed]="view() === 'outgoing'"
+      [disabled]="isLoading()" (click)="loadTransfers('outgoing')">Outgoing</button>
+    <button type="button" class="btn btn-outline-secondary" [disabled]="isLoading()"
+      (click)="loadTransfers(view())">Refresh</button>
+  </div>
+  <p>{{ view() === 'incoming'
+    ? 'Requests from other schools for learners enrolled at your institution.'
+    : 'Requests your institution sent to the learners? current schools.' }}</p>
+
   <div class="table-section">
     <div class="table-search-row">
-      <input type="text" class="form-control search-input" placeholder="Search">
+      <input type="text" class="form-control search-input" placeholder="Search by learner, ULI or school" aria-label="Search transfer requests"
+        [ngModel]="search()" (ngModelChange)="search.set($event)">
     </div>
 
     <div class="table-responsive">
@@ -24,56 +39,74 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let t of transfers">
-            <td>{{ t.releasingSchool }}</td>
-            <td>{{ t.requestedSchool }}</td>
-            <td>{{ t.learnerName }}</td>
+          <tr *ngIf="isLoading()">
+            <td colspan="9" class="text-center py-4">Loading transfer requests...</td>
+          </tr>
+          <tr *ngIf="loadError()">
+            <td colspan="9" class="text-center py-4 text-danger" role="alert">{{ loadError() }}</td>
+          </tr>
+          <tr *ngIf="!isLoading() && !loadError() && filteredTransfers().length === 0">
+            <td colspan="9" class="text-center py-4">
+              {{ search().trim() ? 'No transfers match your search.' : 'No ' + view() + ' transfer requests found.' }}
+            </td>
+          </tr>
+
+          <tr *ngFor="let t of filteredTransfers()">
+            <td>{{ t.fromInstitutionName }}</td>
+            <td>{{ t.toInstitutionName }}</td>
+            <td>{{ learnerName(t) }}</td>
             <td>{{ t.uli }}</td>
             <td>
               <button class="btn-outline-red" (click)="openDetailsModal(t)">
                 <i class="bi bi-eye-fill text-danger"></i> View
               </button>
             </td>
-            <td>{{ t.requestDate | date:'dd-MM-yyyy hh:mm a' }}</td>
+            <td>{{ t.requestedAt | date:'dd-MM-yyyy hh:mm a' }}</td>
             <td class="text-center">
-              <button class="btn-chat"><i class="bi bi-chat-fill"></i></button>
+              <!-- Comments Button -->
+              <button class="btn-chat" aria-label="View transfer comments" (click)="openCommentModal(t)">
+                <i class="bi bi-chat-fill"></i>
+              </button>
             </td>
-            <td class="fw-bold">{{ t.status }}</td>
             <td>
-              <!-- If pending, show Approve/Reject. If approved, show nothing. -->
-              <div *ngIf="t.status === 'Pending'">
-                <button class="btn-success btn-sm">Approve</button>
-                <button class="btn-danger btn-sm">Reject</button>
+              <span class="fw-bold" [ngClass]="{
+                'text-warning': t.status === 'Pending',
+                'text-success': t.status === 'Approved',
+                'text-danger': t.status === 'Rejected'
+              }">{{ t.status }}</span>
+            </td>
+            <td>
+              <!-- If pending, show Approve/Reject. -->
+              <div *ngIf="view() === 'incoming' && t.status === 'Pending'" class="d-flex gap-2">
+                <button class="btn-success btn-sm" (click)="openDecisionModal(t, 'Approved')">Approve</button>
+                <button class="btn-danger btn-sm" (click)="openDecisionModal(t, 'Rejected')">Reject</button>
               </div>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
-    <div class="table-footer">Showing 1-{{transfers.length}} of {{transfers.length}} entries</div>
+    <div class="table-footer" *ngIf="!isLoading() && !loadError()">Showing {{ filteredTransfers().length }} of {{ transfers().length }} entries</div>
   </div>
 
-  <!-- INSTITUTION DETAILS MODAL -->
+  <!-- ========================================== -->
+  <!-- MODAL 1: VIEW INSTITUTION DETAILS          -->
+  <!-- ========================================== -->
   <div class="modal-backdrop" *ngIf="showDetailsModal">
     <div class="modal-dialog" style="max-width: 800px;">
       <div class="modal-header bg-info text-white">
         <h5 class="modal-title">Institution's Details</h5>
-        <button type="button" class="btn-close-white" (click)="closeModal()">✕</button>
+        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
       </div>
 
       <div class="modal-body">
         <div class="details-columns">
-
           <!-- Releasing School -->
           <div class="school-column">
             <h6 class="column-header">I. Releasing School</h6>
             <div class="detail-list">
-              <div class="detail-row"><span>Institution Name</span> : {{ selectedTransfer?.releasingSchool }}</div>
-              <div class="detail-row"><span>Region</span> : {{ selectedTransfer?.releasingSchoolDetails?.region }}</div>
-              <div class="detail-row"><span>County</span> : {{ selectedTransfer?.releasingSchoolDetails?.county }}</div>
-              <div class="detail-row"><span>Sub County</span> : {{ selectedTransfer?.releasingSchoolDetails?.subCounty }}</div>
-              <div class="detail-row"><span>Application Type</span> : {{ selectedTransfer?.releasingSchoolDetails?.applicationType }}</div>
-              <div class="detail-row"><span>Cluster</span> : {{ selectedTransfer?.releasingSchoolDetails?.cluster }}</div>
+              <div class="detail-row"><span>Institution Name</span> : {{ selectedTransfer?.fromInstitutionName }}</div>
+              <div class="detail-row"><span>Institution ID</span> : {{ selectedTransfer?.fromInstitutionId }}</div>
             </div>
           </div>
 
@@ -81,20 +114,65 @@
           <div class="school-column">
             <h6 class="column-header">II. Requesting School</h6>
             <div class="detail-list">
-              <div class="detail-row"><span>Institution Name</span> : {{ selectedTransfer?.requestedSchool }}</div>
-              <div class="detail-row"><span>Region</span> : {{ selectedTransfer?.requestingSchoolDetails?.region }}</div>
-              <div class="detail-row"><span>County</span> : {{ selectedTransfer?.requestingSchoolDetails?.county }}</div>
-              <div class="detail-row"><span>Sub County</span> : {{ selectedTransfer?.requestingSchoolDetails?.subCounty }}</div>
-              <div class="detail-row"><span>Application Type</span> : {{ selectedTransfer?.requestingSchoolDetails?.applicationType }}</div>
-              <div class="detail-row"><span>Cluster</span> : {{ selectedTransfer?.requestingSchoolDetails?.cluster }}</div>
+              <div class="detail-row"><span>Institution Name</span> : {{ selectedTransfer?.toInstitutionName }}</div>
+              <div class="detail-row"><span>Institution ID</span> : {{ selectedTransfer?.toInstitutionId }}</div>
             </div>
           </div>
-
         </div>
       </div>
 
       <div class="modal-footer">
-        <button class="btn-secondary" (click)="closeModal()">Close</button>
+        <button class="btn-secondary" (click)="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: VIEW COMMENTS                     -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showCommentModal">
+    <div class="modal-dialog" style="max-width: 500px;">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">Transfer Comments</h5>
+        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="fw-bold">Requesting Institution Comment:</label>
+          <p class="p-2 bg-light border rounded">{{ selectedTransfer?.requestComments || 'No comment provided by requesting school.' }}</p>
+        </div>
+        <div class="mb-3" *ngIf="selectedTransfer?.decisionComments">
+          <label class="fw-bold">Decision Comment:</label>
+          <p class="p-2 bg-light border rounded">{{ selectedTransfer?.decisionComments }}</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: APPROVE / REJECT DECISION         -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showDecisionModal">
+    <div class="modal-dialog" style="max-width: 500px;">
+      <div class="modal-header" [ngClass]="status === 'Approved' ? 'bg-success' : 'bg-danger'" style="color: white;">
+        <h5 class="modal-title">{{ status }} Transfer</h5>
+        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to <strong>{{ status === 'Approved' ? 'approve' : 'reject' }}</strong> the transfer request for <strong>{{ selectedTransfer ? learnerName(selectedTransfer) : '' }}</strong>?</p>
+        <div class="mb-3">
+          <label class="form-label fw-bold">Add a comment (Optional)</label>
+          <textarea class="form-control" rows="3" [(ngModel)]="decisionComment" maxlength="2000" [disabled]="isSubmitting()" placeholder="Enter reason for decision..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModals()">Cancel</button>
+        <button class="btn" [ngClass]="status === 'Approved' ? 'btn-success' : 'btn-danger'" (click)="submitDecision()" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Saving?' : (status === 'Approved' ? 'Confirm approval' : 'Confirm rejection') }}
+        </button>
       </div>
     </div>
   </div>

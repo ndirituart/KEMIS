@@ -50,6 +50,7 @@ export class Login {
     rememberMe: false,
   };
 
+    //The user object
   registerModel = {
     fullName: '',
     emailId: '',
@@ -124,53 +125,6 @@ export class Login {
 
 
 
-  // --- Sign-Up / Register Handler ---
-  onRegister(): void {
-
-
-    const error = this.validateRegister();
-    if (error) {
-      this.notification.showError(error);
-      return;
-    }
-
-    this.isLoading = true;
-    this.notification.showLoading('Creating your account...');
-
-    //this is the object that registers the user(s)
-    const payload =
-    {
-      userId: 0,
-      fullName: this.registerModel.fullName,
-      emailId: this.registerModel.emailId,
-      password: this.registerModel.password,
-      mobileNo: this.registerModel.mobileNo,
-      role: this.registerModel.role || 'User',
-      nationalId: this.registerModel.nationalId,
-      county:   this.registerModel.county,
-      subCounty: this.registerModel.subCounty,
-      constituency: this.registerModel.constituency,
-      createdDate: new Date().toISOString(),
-    };
-
-    //injecting the HTTP client to make a POST request to the API endpoint for user registration
-    this.http.post<any>(`${this.apiUrl}/CreateNewUser`, payload).subscribe({
-      next: (res: any) => {
-        this.isLoading = false;
-        this.notification.showSuccess('Registration successful! Logging you in...');
-        this.completeLogin(res);
-      },
-      error: (err: any) => {
-        this.isLoading = false;
-        if (err.status === 500) {
-          this.notification.showError(err.error || 'Email ID already exists.');
-        } else {
-          this.notification.showError('Registration failed. Please check your details.');
-        }
-      },
-    });
-  }
-
   // --- 2FA Verification Handler ---
   onVerify2FA(): void {
     if (!/^\d{6}$/.test(this.twoFaModel.code)) {
@@ -221,41 +175,7 @@ export class Login {
     return null;
   }
 
-  // --- Enforce Strict Registration Validation ---
-  private validateRegister(): string | null {
-    if (!this.registerModel.fullName || this.registerModel.fullName.length < 3) {
-      return 'Institution Name must be at least 3 characters.';
-    }
-    if (!/\S+@\S+\.\S+/.test(this.registerModel.emailId)) {
-      return 'Please enter a valid emailId address.';
-    }
-    if (!this.registerModel.mobileNo) {
-      return 'Mobile Number is required.';
-    }
-    if (!this.registerModel.role) {
-      return 'Please select a role.';
-    }
 
-    // Password Enforcement: Minimum 8 chars, letters, numbers, special character
-    const pwd = this.registerModel.password;
-    if (pwd.length < 8) {
-      return 'Password must be at least 8 characters long.';
-    }
-    if (!/[a-zA-Z]/.test(pwd)) {
-      return 'Password must contain at least one letter.';
-    }
-    if (!/[0-9]/.test(pwd)) {
-      return 'Password must contain at least one number.';
-    }
-    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pwd)) {
-      return 'Password must contain at least one special character.';
-    }
-    if (this.registerModel.password !== this.registerModel.confirmPassword) {
-      return 'Passwords do not match.';
-    }
-
-    return null;
-  }
 
   updatePasswordStrength(): void {
     const pwd = this.registerModel.password;

@@ -7,6 +7,7 @@
   <div class="content-area">
     <p>Click the button below to initiate a transfer request for a learner from another institution.</p>
     <button class="btn-primary" (click)="openSearchModal()">Transfer Learner</button>
+    <a class="ms-3" routerLink="/hoi/learner-transfer-approval" [queryParams]="{ view: 'outgoing' }">View transfer status</a>
   </div>
 
   <!-- ========================================== -->

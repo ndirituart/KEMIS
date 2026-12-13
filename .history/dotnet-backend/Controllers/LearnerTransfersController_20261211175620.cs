@@ -1,0 +1,239 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using dotnet_backend.Models;
+using Npgsql;
+
+namespace dotnet_backend.Controllers;
+
+[ApiController]
+[Route("api/LearnerTransfers")]
+//[Authorize(Roles = "Head of Institution (HOI)")]
+public class LearnerTransfersController : ControllerBase
+{
+    private const string PendingLearnerIndexName = "IX_LearnerTransfers_PendingLearner";
+    private readonly ApplicationDbContext _context;
+
+    public LearnerTransfersController(ApplicationDbContext context)
+    {
+        _context = context;
+    }
+
+    //0. To search for a Learner by uli
+    [HttpGet("{uli}")]
+    public async Task<IActionResult> GetUniqueLearner(string uli)
+    {
+        var learner = await _context.Learners.FirstOrDefaultAsync(l => l.uli == uli);
+        if (learner == null) return NotFound();
+        return Ok(learner);
+    }
+  
+  //1. Create a Learner Transfer Request
+
+    [HttpPost]
+    public async Task<ActionResult<LearnerTransferResponse>> Create(
+        [FromBody] CreateLearnerTransferRequest request,
+        CancellationToken cancellationToken)
+    {
+        var currentUser = await GetCurrentHoiAsync(cancellationToken);
+        if (currentUser == null) return Unauthorized();
+        if (currentUser.institutionId is not int destinationInstitutionId)
+            return Conflict("The HOI account is not linked to an institution.");
+
+        var destination = await _context.BasicEducations
+            .SingleOrDefaultAsync(s => s.institutionId == destinationInstitutionId && s.isActive, cancellationToken);
+        if (destination == null) return Conflict("The destination institution is not active.");
+
+        var uli = request.Uli.Trim();
+        var learner = await _context.Learners
+            .SingleOrDefaultAsync(l => l.uli == uli && l.status == "active", cancellationToken);
+        if (learner == null) return NotFound("No active learner was found with that ULI.");
+        if (learner.institutionId == destinationInstitutionId)
+            return Conflict("The learner is already enrolled at this institution.");
+
+        var source = await _context.BasicEducations
+            .SingleOrDefaultAsync(s => s.institutionId == learner.institutionId && s.isActive, cancellationToken);
+        if (source == null) return Conflict("The learner's current institution is not active.");
+
+        var hasPendingRequest = await _context.LearnerTransfers
+            .AnyAsync(t => t.learnerId == learner.learnerId && t.status == "Pending", cancellationToken);
+        if (hasPendingRequest) return Conflict("A transfer request is already pending for this learner.");
+
+        var transfer = new LearnerTransfer
+        {
+            learnerId = learner.learnerId,
+            fromInstitutionId = source.institutionId,
+            toInstitutionId = destination.institutionId,
+            initiatedByUserId = currentUser.userId,
+            requestComments = string.IsNullOrWhiteSpace(request.Comments) ? null : request.Comments.Trim()
+        };
+
+        _context.LearnerTransfers.Add(transfer);
+        try
+        {
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (IsPendingLearnerConflict(exception))
+        {
+            return Conflict("A transfer request is already pending for this learner.");
+        }
+
+        var response = await TransferResponseQuery()
+            .SingleAsync(t => t.TransferId == transfer.transferId, cancellationToken);
+
+        return CreatedAtAction(nameof(GetById), new { id = transfer.transferId }, response);
+    }
+
+    [HttpGet("incoming")]
+    public async Task<ActionResult<IReadOnlyList<LearnerTransferResponse>>> GetIncoming(
+        CancellationToken cancellationToken)
+    {
+        var currentUser = await GetCurrentHoiAsync(cancellationToken);
+        if (currentUser == null) return Unauthorized();
+        if (currentUser.institutionId is not int institutionId)
+            return Conflict("The HOI account is not linked to an institution.");
+
+        var transfers = await TransferResponseQuery()
+            .Where(t => t.FromInstitutionId == institutionId && t.Status == "Pending")
+            .OrderByDescending(t => t.RequestedAt)
+            .ToListAsync(cancellationToken);
+
+        return Ok(transfers);
+    }
+
+    [HttpGet("outgoing")]
+    public async Task<ActionResult<IReadOnlyList<LearnerTransferResponse>>> GetOutgoing(
+        CancellationToken cancellationToken)
+    {
+        var currentUser = await GetCurrentHoiAsync(cancellationToken);
+        if (currentUser == null) return Unauthorized();
+        if (currentUser.institutionId is not int institutionId)
+            return Conflict("The HOI account is not linked to an institution.");
+
+        var transfers = await TransferResponseQuery()
+            .Where(t => t.ToInstitutionId == institutionId)
+            .OrderByDescending(t => t.RequestedAt)
+            .ToListAsync(cancellationToken);
+
+        return Ok(transfers);
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<LearnerTransferResponse>> GetById(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var currentUser = await GetCurrentHoiAsync(cancellationToken);
+        if (currentUser == null) return Unauthorized();
+        if (currentUser.institutionId is not int institutionId)
+            return Conflict("The HOI account is not linked to an institution.");
+
+        var transfer = await TransferResponseQuery()
+            .SingleOrDefaultAsync(t => t.TransferId == id, cancellationToken);
+        if (transfer == null) return NotFound("Transfer request not found.");
+        if (transfer.FromInstitutionId != institutionId && transfer.ToInstitutionId != institutionId)
+            return Forbid();
+
+        return Ok(transfer);
+    }
+
+    [HttpPost("{id:int}/decision")]
+    public async Task<ActionResult<LearnerTransferResponse>> Decide(
+        int id,
+        [FromBody] ReviewLearnerTransferRequest request,
+        CancellationToken cancellationToken)
+    {
+        var currentUser = await GetCurrentHoiAsync(cancellationToken);
+        if (currentUser == null) return Unauthorized();
+        if (currentUser.institutionId is not int institutionId)
+            return Conflict("The HOI account is not linked to an institution.");
+
+        var transfer = await _context.LearnerTransfers
+            .Include(t => t.learner)
+            .SingleOrDefaultAsync(t => t.transferId == id, cancellationToken);
+        if (transfer == null) return NotFound("Transfer request not found.");
+        if (transfer.fromInstitutionId != institutionId) return Forbid();
+        if (transfer.status != "Pending") return Conflict("This transfer request has already been decided.");
+
+        var approved = request.Decision == "Approved";
+        if (approved)
+        {
+            if (transfer.learner.institutionId != transfer.fromInstitutionId)
+                return Conflict("The learner's current institution has changed since this request was created.");
+
+            var destination = await _context.BasicEducations
+                .SingleOrDefaultAsync(s => s.institutionId == transfer.toInstitutionId && s.isActive, cancellationToken);
+            if (destination == null) return Conflict("The destination institution is no longer active.");
+
+            transfer.learner.institutionId = destination.institutionId;
+            transfer.learner.institutionName = destination.institutionName;
+            transfer.learner.county = destination.county;
+            transfer.learner.subCounty = destination.subCounty;
+            transfer.learner.cluster = destination.cluster ?? "Unclassified";
+            transfer.learner.status = "active";
+            transfer.learner.updatedAt = DateTime.UtcNow.ToString("o");
+        }
+
+        transfer.status = approved ? "Approved" : "Rejected";
+        transfer.decidedByUserId = currentUser.userId;
+        transfer.decidedAt = DateTimeOffset.UtcNow;
+        transfer.decisionComments = string.IsNullOrWhiteSpace(request.Comments) ? null : request.Comments.Trim();
+
+        try
+        {
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Conflict("This transfer request has already been decided.");
+        }
+
+        var response = await TransferResponseQuery()
+            .SingleAsync(t => t.TransferId == transfer.transferId, cancellationToken);
+
+        return Ok(response);
+    }
+
+    private async Task<User?> GetCurrentHoiAsync(CancellationToken cancellationToken)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            return null;
+
+        return await _context.Users.SingleOrDefaultAsync(
+            u => u.userId == userId &&
+                 u.role == "Head of Institution (HOI)" &&
+                 u.status == "active" &&
+                 u.deletedAt == null,
+            cancellationToken);
+    }
+
+    private IQueryable<LearnerTransferResponse> TransferResponseQuery() =>
+        _context.LearnerTransfers
+            .AsNoTracking()
+            .Select(t => new LearnerTransferResponse(
+                t.transferId,
+                t.learnerId,
+                t.learner.uli,
+                t.learner.firstName,
+                t.learner.middleName,
+                t.learner.lastName,
+                t.fromInstitutionId,
+                t.fromInstitution.institutionName,
+                t.toInstitutionId,
+                t.toInstitution.institutionName,
+                t.initiatedByUserId,
+                t.initiatedByUser.fullName,
+                t.requestedAt,
+                t.status,
+                t.decidedByUserId,
+                t.decidedByUser == null ? null : t.decidedByUser.fullName,
+                t.decidedAt,
+                t.requestComments,
+                t.decisionComments));
+
+    private static bool IsPendingLearnerConflict(DbUpdateException exception) =>
+        exception.InnerException is PostgresException postgresException &&
+        postgresException.SqlState == PostgresErrorCodes.UniqueViolation &&
+        postgresException.ConstraintName == PendingLearnerIndexName;
+}

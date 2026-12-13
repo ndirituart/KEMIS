@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
@@ -22,7 +23,7 @@ interface TransferLearner {
 @Component({
   selector: 'app-learner-transfer',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './learner-transfer.html',
   styleUrl: './learner-transfer.css'
 })
@@ -76,7 +77,7 @@ export class LearnerTransfer {
     this.http.post(this.url, { uli: learner.uli }).subscribe({
       next: () => {
         this.isSubmitting.set(false);
-        this.notification.showSuccess(`Transfer request sent to ${learner.institutionName} for ${learner.firstName}.`);
+        this.notification.showSuccess('Transfer sent successfully');
         this.showSearchModal = false;
       },
       error: (error: HttpErrorResponse) => {

@@ -37,9 +37,6 @@ public class LearnerTransfer
     public string? decisionComments { get; set; }
 }
 
-// Add these at the bottom of Models/LearnerTransfer.cs
-
-/// <summary>Data for initiating a learner transfer using the learner's ULI.</summary>
 public sealed record CreateLearnerTransferRequest
 {
     [Required]

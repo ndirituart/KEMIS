@@ -32,6 +32,9 @@ export class NotificationService {
   }
 
   private autoDismiss(delay: number): void {
-    setTimeout(() => this.clear(), delay);
+    const current = this.state();
+    setTimeout(() => {
+      if (this.state() === current) this.clear();
+    }, delay);
   }
 }

@@ -21,15 +21,16 @@ public class LearnerTransfersController : ControllerBase
     }
 
     //0. To search for a Learner by uli
-     [HttpGet("{uli}")]
-  public async Task<IActionResult> GetUniqueLearner(string uli)
-  {
-    var learner = await _context.Learners.FirstOrDefaultAsync(l => l.uli == uli);
-    if (learner == null) return NotFound();
-    return Ok(learner);
-  }
+    [HttpGet("{uli}")]
+    public async Task<IActionResult> GetUniqueLearner(string uli)
+    {
+        var learner = await _context.Learners.FirstOrDefaultAsync(l => l.uli == uli);
+        if (learner == null) return NotFound();
+        return Ok(learner);
+    }
 
-    [HttpPost]
+  //1. Create a Learner Transfer Request
+    [HttpPost("CreateATransfer")]
     public async Task<ActionResult<LearnerTransferResponse>> Create(
         [FromBody] CreateLearnerTransferRequest request,
         CancellationToken cancellationToken)
@@ -77,30 +78,33 @@ public class LearnerTransfersController : ControllerBase
             return Conflict("A transfer request is already pending for this learner.");
         }
 
-        var response = await TransferResponseQuery()
-            .SingleAsync(t => t.TransferId == transfer.transferId, cancellationToken);
+        var response = await TransferResponseQuery(
+                _context.LearnerTransfers.Where(t => t.transferId == transfer.transferId))
+            .SingleAsync(cancellationToken);
 
         return CreatedAtAction(nameof(GetById), new { id = transfer.transferId }, response);
     }
 
-    [HttpGet("incoming")]
+//2. Get all incoming transfer requests for the current HOI's institution
+    [HttpGet("Incoming")]
     public async Task<ActionResult<IReadOnlyList<LearnerTransferResponse>>> GetIncoming(
-        CancellationToken cancellationToken)
+        [FromQuery] bool includeDecided, CancellationToken cancellationToken)
     {
         var currentUser = await GetCurrentHoiAsync(cancellationToken);
         if (currentUser == null) return Unauthorized();
         if (currentUser.institutionId is not int institutionId)
             return Conflict("The HOI account is not linked to an institution.");
 
-        var transfers = await TransferResponseQuery()
-            .Where(t => t.FromInstitutionId == institutionId && t.Status == "Pending")
-            .OrderByDescending(t => t.RequestedAt)
+        var transfers = await TransferResponseQuery(_context.LearnerTransfers
+                .Where(t => t.fromInstitutionId == institutionId && (includeDecided || t.status == "Pending"))
+                .OrderByDescending(t => t.requestedAt))
             .ToListAsync(cancellationToken);
 
         return Ok(transfers);
     }
 
-    [HttpGet("outgoing")]
+ //3. See all requests send to other institutions by logged in HOI
+    [HttpGet("Outgoing")]
     public async Task<ActionResult<IReadOnlyList<LearnerTransferResponse>>> GetOutgoing(
         CancellationToken cancellationToken)
     {
@@ -109,14 +113,15 @@ public class LearnerTransfersController : ControllerBase
         if (currentUser.institutionId is not int institutionId)
             return Conflict("The HOI account is not linked to an institution.");
 
-        var transfers = await TransferResponseQuery()
-            .Where(t => t.ToInstitutionId == institutionId)
-            .OrderByDescending(t => t.RequestedAt)
+        var transfers = await TransferResponseQuery(_context.LearnerTransfers
+                .Where(t => t.toInstitutionId == institutionId)
+                .OrderByDescending(t => t.requestedAt))
             .ToListAsync(cancellationToken);
 
         return Ok(transfers);
     }
 
+//4. View a specific transfer request
     [HttpGet("{id:int}")]
     public async Task<ActionResult<LearnerTransferResponse>> GetById(
         int id,
@@ -127,8 +132,8 @@ public class LearnerTransfersController : ControllerBase
         if (currentUser.institutionId is not int institutionId)
             return Conflict("The HOI account is not linked to an institution.");
 
-        var transfer = await TransferResponseQuery()
-            .SingleOrDefaultAsync(t => t.TransferId == id, cancellationToken);
+        var transfer = await TransferResponseQuery(_context.LearnerTransfers.Where(t => t.transferId == id))
+            .SingleOrDefaultAsync(cancellationToken);
         if (transfer == null) return NotFound("Transfer request not found.");
         if (transfer.FromInstitutionId != institutionId && transfer.ToInstitutionId != institutionId)
             return Forbid();
@@ -136,7 +141,8 @@ public class LearnerTransfersController : ControllerBase
         return Ok(transfer);
     }
 
-    [HttpPost("{id:int}/decision")]
+//5. See final decision (Approval/Rejection) on a transfer request and update the learner's institution if approved
+    [HttpPost("{id:int}/Decision")]
     public async Task<ActionResult<LearnerTransferResponse>> Decide(
         int id,
         [FromBody] ReviewLearnerTransferRequest request,
@@ -187,12 +193,14 @@ public class LearnerTransfersController : ControllerBase
             return Conflict("This transfer request has already been decided.");
         }
 
-        var response = await TransferResponseQuery()
-            .SingleAsync(t => t.TransferId == transfer.transferId, cancellationToken);
+        var response = await TransferResponseQuery(
+                _context.LearnerTransfers.Where(t => t.transferId == transfer.transferId))
+            .SingleAsync(cancellationToken);
 
         return Ok(response);
     }
 
+    //6. View a HOI. Debating if this is redundant or not because this is visible on Users part
     private async Task<User?> GetCurrentHoiAsync(CancellationToken cancellationToken)
     {
         if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
@@ -206,8 +214,9 @@ public class LearnerTransfersController : ControllerBase
             cancellationToken);
     }
 
-    private IQueryable<LearnerTransferResponse> TransferResponseQuery() =>
-        _context.LearnerTransfers
+    //7. Query Transer decision from database
+    private static IQueryable<LearnerTransferResponse> TransferResponseQuery(IQueryable<LearnerTransfer> transfers) =>
+        transfers
             .AsNoTracking()
             .Select(t => new LearnerTransferResponse(
                 t.transferId,
@@ -230,6 +239,8 @@ public class LearnerTransfersController : ControllerBase
                 t.requestComments,
                 t.decisionComments));
 
+//8. See if there is a pending learner conflict when creating a transfer request. Not sure if this
+//  is necessary but saw on StackOverflow such an exception helps with user account status conflict
     private static bool IsPendingLearnerConflict(DbUpdateException exception) =>
         exception.InnerException is PostgresException postgresException &&
         postgresException.SqlState == PostgresErrorCodes.UniqueViolation &&
