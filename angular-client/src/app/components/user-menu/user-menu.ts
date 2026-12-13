@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { dashboardPath } from '../../services/dashboard-path';
 
@@ -7,6 +7,8 @@ interface MenuProfile {
   fullName: string;
   role: string;
   institutionId: number | null;
+  county?: string;
+  subCounty?: string;
 }
 
 @Component({
@@ -20,6 +22,8 @@ export class UserMenu {
   private readonly router = inject(Router);
   private readonly http = inject(HttpClient);
   private readonly element = inject(ElementRef<HTMLElement>);
+  readonly showLocation = input(false);
+  readonly location = signal('');
   readonly open = signal(false);
   readonly signedIn = !!localStorage.getItem('token');  //The JWT Authentication Token
   private readonly role = signal(localStorage.getItem('userRole'));  //The user role is key because it affects routing after login
@@ -37,12 +41,18 @@ export class UserMenu {
       next: profile => {
         this.label.set(profile.fullName || 'My account');
         this.role.set(profile.role);
-        if (profile.role === 'Head of Institution (HOI)' && profile.institutionId != null) {
+        const county = profile.county?.trim();
+        const subCounty = profile.subCounty?.trim();
+        this.location.set(this.roleLabel() === 'CDE' ? county || '' : [subCounty, county].filter(Boolean).join(', '));
+        const schoolUser = ['HOI', 'Teacher', 'IT Officer', 'Deputy Principal'].includes(this.roleLabel() ?? '');
+        if (profile.institutionId != null && (this.roleLabel() === 'HOI' || (this.showLocation() && schoolUser))) {
           this.http.get<{ institutionName: string }>(
             `http://localhost:5215/api/BasicEducation/GetSchool/${profile.institutionId}`,
           ).subscribe({
             next: school => {
-              if (school.institutionName) this.label.set(school.institutionName);
+              if (!school.institutionName) return;
+              if (this.showLocation()) this.location.set(school.institutionName);
+              else this.label.set(school.institutionName);
             },
             error: () => { /* Keep the account name if institution details are unavailable. */ },
           });

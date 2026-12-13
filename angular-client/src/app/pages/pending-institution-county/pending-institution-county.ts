@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +10,7 @@ import { NotificationService } from '../../services/notifications.service';
 @Component({
   selector: 'app-pending-institution-county',
   standalone: true,
-  imports: [CommonModule, FormsModule, SearchPipe],
+  imports: [RouterLink, CommonModule, FormsModule, SearchPipe],
   templateUrl: './pending-institution-county.html',
   styleUrl: './pending-institution-county.css'
 })

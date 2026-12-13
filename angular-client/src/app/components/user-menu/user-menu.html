@@ -3,9 +3,9 @@
     <button #accountButton type="button" class="account-button" aria-label="Account options"
       [attr.aria-expanded]="open()" (click)="open.update(value => !value)">
       <span class="avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
-      <span class="account-details">
+      <span class="account-details" [class.with-location]="showLocation()">
         <span class="account-name">{{ label() }}</span>
-        <span class="account-role">{{ roleLabel() }}</span>
+        <span class="account-role">{{ roleLabel() }}@if (showLocation() && location()) { &middot; {{ location() }} }</span>
       </span>
       <i class="bi bi-caret-down-fill caret" aria-hidden="true"></i>
     </button>

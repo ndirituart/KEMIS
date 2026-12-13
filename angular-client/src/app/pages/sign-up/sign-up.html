@@ -1,92 +1,67 @@
-<!-- Register Form -->
-    <form  (ngSubmit)="onRegister()">
-      <h2>Register A User</h2>
-
-      <!-- Full Name -->
-      <div class="form-group">
-        <label for="register-fullName">Full Name:</label>
-        <input type="text" id="register-fullName" name="fullName" [(ngModel)]="registerModel.fullName" required autocomplete="name" placeholder="John Doe" />
-      </div>
-
-      <!-- Email -->
-      <div class="form-group">
-        <label for="register-emailId">Email:</label>
-        <input type="emailId" id="register-emailId" name="emailId" [(ngModel)]="registerModel.emailId" required autocomplete="emailId" placeholder="example@domain.com" />
-      </div>
-
-      <!-- Mobile Number -->
-      <div class="form-group">
-        <label for="register-mobile">Mobile Number:</label>
-        <input type="tel" id="register-mobile" name="mobileNo" [(ngModel)]="registerModel.mobileNo" placeholder="e.g. 0712345678" required />
-      </div>
-
-      <!-- Role Selection -->
-      <div class="form-group">
-        <label for="register-role">Role:</label>
-        <select id="register-role" name="role" [(ngModel)]="registerModel.role" class="styled-select" required>
-          <option value="" disabled selected>Select a role</option>
-          <option value="Admin">Admin</option>
-          <option value="Head of Institution (HOI)">Head of Institution (HOI)</option>
-          <option value="County Director of Education (CDE)">County Director of Education (CDE)</option>
-          <option value="Sub-County Director of Education (SCDE)">Sub-County Director of Education (SCDE)</option>
-          <option value="County Quality Assurance and Standards Officer (CQASO)">County Quality Assurance and Standards Officer (CQASO)</option>
-          <option value="Sub-County Quality Assurance and Standards Officer (SCQASO)">Sub-County Quality Assurance and Standards Officer (SCQASO)</option>
-          <option value="IT Officer">IT Officer</option>
-          <option value="Deputy Principal">Deputy Principal</option>
-            <option value="Teacher">Teacher/Facilitator</option>
+<header class="top-header">
+  <a class="back-btn" [routerLink]="dashboard" [attr.aria-label]="dashboard === '/login' ? 'Back to login' : 'Back to dashboard'">
+    <i class="bi bi-chevron-left"></i>
+  </a>
+  <app-user-menu [showLocation]="true"></app-user-menu>
+</header>
+<main>
+  <h1>User Registration</h1>
+  <p>Enter the new user's details and assign their role. All fields are required.</p>
+  <form #form="ngForm" (ngSubmit)="onRegister(form.valid)" autocomplete="off">
+    <section>
+      <h2><i class="bi bi-person"></i> Personal details</h2>
+      <label>Full name<input name="fullName" [(ngModel)]="registerModel.fullName" minlength="3" required></label>
+      <label>National ID<input inputmode="numeric" name="nationalId" [(ngModel)]="registerModel.nationalId" required></label>
+      <label>Email address<input type="email" name="emailId" [(ngModel)]="registerModel.emailId" email required></label>
+      <label>Mobile number<input type="tel" name="mobileNo" [(ngModel)]="registerModel.mobileNo" required></label>
+    </section>
+    <section>
+      <h2><i class="bi bi-building"></i> Role and work location</h2>
+      <label class="wide">Role
+        <select name="role" [(ngModel)]="registerModel.role" required>
+          <option value="" disabled>Select a role</option>
+          @for (role of roles; track role) { <option [value]="role">{{ role }}</option> }
         </select>
-      </div>
-
-      <!--ID Number-->
-      <div class="form-group">
-        <label for="register-nationalId">National ID:</label>
-        <input type="tel" id="register-nationalId" name="nationalId" [(ngModel)]="registerModel.nationalId" placeholder="e.g. 12345678" required />
-      </div>
-
-      <!--County-->
-      <div class="form-group">
-        <label for="register-county">County of Work:</label>
-        <input type="tel" id="register-county" name="county" [(ngModel)]="registerModel.county" placeholder="e.g. Nairobi, Nakuru" required />
-      </div>
-
-       <!--Sub-County-->
-      <div class="form-group">
-        <label for="register-subCounty">Sub-County of Work:</label>
-        <input type="tel" id="register-subCounty" name="subCounty" [(ngModel)]="registerModel.subCounty" placeholder="e.g. Embakasi, Kangemi" required />
-      </div>
-
-       <!--Constituency-->
-      <div class="form-group">
-        <label for="register-constituency">Constituency of Work:</label>
-        <input type="tel" id="register-constituency" name="constituency" [(ngModel)]="registerModel.constituency" placeholder="e.g. South C" required />
-      </div>
-
-
-      <!-- Password -->
-      <div class="form-group password-group">
-        <label for="register-password">Password:</label>
-        <div class="input-wrapper">
-          <input [type]="showRegisterPasswordText ? 'text' : 'password'" id="register-password" name="password" [(ngModel)]="registerModel.password" (input)="updatePasswordStrength()" required autocomplete="new-password" />
-          <span class="password-toggle" (click)="toggleRegisterPasswordVisibility()" role="button" aria-label="Toggle password visibility">
-            <i class="far" [ngClass]="showRegisterPasswordText ? 'fa-eye-slash' : 'fa-eye'"></i>
-          </span>
-        </div>
-        <p class="strength-text" [style.color]="passwordStrengthColor">{{ passwordStrengthText }}</p>
-      </div>
-
-      <!-- Confirm Password -->
-      <div class="form-group password-group">
-        <label for="register-confirm-password">Confirm Password:</label>
-        <div class="input-wrapper">
-          <input [type]="showRegisterConfirmPasswordText ? 'text' : 'password'" id="register-confirm-password" name="confirmPassword" [(ngModel)]="registerModel.confirmPassword" required autocomplete="new-password" />
-          <span class="password-toggle" (click)="toggleRegisterConfirmPasswordVisibility()" role="button" aria-label="Toggle confirm password visibility">
-            <i class="far" [ngClass]="showRegisterConfirmPasswordText ? 'fa-eye-slash' : 'fa-eye'"></i>
-          </span>
+      </label>
+      <label>County
+        <select name="county" [(ngModel)]="registerModel.county" (change)="onCountyChange()" required>
+          <option value="" disabled>Select county</option>
+          @for (c of countiesData; track c.code) { <option [value]="c.county">{{ c.county }}</option> }
+        </select>
+      </label>
+      <label>Sub-county
+        <select name="subCounty" [(ngModel)]="registerModel.subCounty" required>
+          <option value="" disabled>Select sub-county</option>
+          @for (area of availableSubCounty; track area) { <option [value]="area">{{ area }}</option> }
+        </select>
+      </label>
+      <label class="wide">Constituency<input name="constituency" [(ngModel)]="registerModel.constituency" required></label>
+    </section>
+    <section>
+      <h2><i class="bi bi-lock"></i> Account password</h2>
+      <div>
+        <label for="password">Password</label>
+        <div class="password">
+          <input id="password" [type]="showPassword ? 'text' : 'password'" name="password" autocomplete="new-password" [(ngModel)]="registerModel.password" required>
+          <button type="button" aria-label="Toggle password visibility" [attr.aria-pressed]="showPassword" (click)="showPassword = !showPassword">
+            <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
         </div>
       </div>
-
-      <button type="submit" class="submit-btn">
-        <span class="btn-text" *ngIf="!isLoading">Register</span>
-        <span class="spinner" *ngIf="isLoading"><i class="fas fa-spinner fa-spin"></i></span>
-      </button>
-    </form>
+      <div>
+        <label for="confirmPassword">Confirm password</label>
+        <div class="password">
+          <input id="confirmPassword" [type]="showConfirmation ? 'text' : 'password'" name="confirmPassword" autocomplete="new-password" [(ngModel)]="registerModel.confirmPassword" required>
+          <button type="button" aria-label="Toggle confirmation visibility" [attr.aria-pressed]="showConfirmation" (click)="showConfirmation = !showConfirmation">
+            <i [class]="showConfirmation ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+      </div>
+      <small class="wide">Use at least 8 characters, including a letter, a number and a special character.</small>
+    </section>
+    <footer>
+      <a [routerLink]="dashboard">Cancel</a>
+      <button type="submit" [disabled]="saving()"><i class="bi bi-person-plus"></i> {{ saving() ? 'Creating...' : 'Create user' }}</button>
+    </footer>
+  </form>
+</main>

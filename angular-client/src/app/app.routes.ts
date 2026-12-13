@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { Login } from './pages/login/login';
+import { SignUp } from './pages/sign-up/sign-up';
 import { Aboutus } from './pages/aboutus/aboutus';
 import { Systemmodules } from './pages/systemmodules/systemmodules';
 import { Resources } from './pages/resources/resources';
@@ -68,6 +69,7 @@ export const routes: Routes = [
   { path: 'change-password', component: ChangePassword },
   { path: 'school-dashboard', component: SchoolDashboard, canActivate: [schoolDashboardGuard] },
   { path: 'login', component: Login },
+  { path: 'sign-up', component: SignUp },
   { path: 'home', component: Home },
   { path: 'aboutus', component: Aboutus },
   { path: 'systemmodules', component: Systemmodules},

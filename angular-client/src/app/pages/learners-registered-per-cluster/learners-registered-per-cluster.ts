@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +7,7 @@ import { SearchPipe } from '../../pipes/search.pipe'; // for filtering
 @Component({
   selector: 'app-learners-registered-per-cluster',
   standalone: true,
-  imports: [CommonModule, FormsModule, SearchPipe],
+  imports: [RouterLink, CommonModule, FormsModule, SearchPipe],
   templateUrl: './learners-registered-per-cluster.html',
   styleUrl: './learners-registered-per-cluster.css'
 })

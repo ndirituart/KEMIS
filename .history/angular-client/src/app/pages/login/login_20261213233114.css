@@ -1,0 +1,274 @@
+/* --- Base Layout --- */
+.login-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+/* ==========================================
+   LEFT PANEL (Blue Background)
+   ========================================== */
+.left-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #e6f7ff 0%, #d6efff 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.brand-section {
+  max-width: 400px;
+}
+
+.ministry-logo {
+  width: 120px;
+  margin-bottom: 2rem;
+}
+
+.brand-section h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 1rem;
+}
+
+.brand-section p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.footer-text {
+  position: absolute;
+  bottom: 2rem;
+  color: #888;
+  font-size: 0.85rem;
+}
+.footer-text p { margin: 0; }
+
+/* ==========================================
+   RIGHT PANEL (Image & Card)
+   ========================================== */
+.right-panel {
+  flex: 1;
+  /* Replace with your actual image path */
+  background: url('assets/login.png') no-repeat center center;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dark overlay to make the card pop */
+.right-panel::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Back to Home Button */
+.back-home-btn {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  transition: 0.2s;
+  text-decoration: none;
+}
+.back-home-btn:hover { background: #f8f9fa; }
+
+/* ==========================================
+   LOGIN CARD
+   ========================================== */
+.login-card {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 10;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.card-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 0.5rem;
+}
+
+.card-header p {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+/* --- Forms --- */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.4rem;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  color: #888;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem; /* Space for left icon */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #f4f8fb; /* Slightly blue background */
+  transition: 0.2s;
+  box-sizing: border-box; /* Prevents input from overflowing */
+}
+
+.input-wrapper input:focus {
+  border-color: #00b4d8;
+  background: #fff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 1rem;
+  color: #888;
+  cursor: pointer;
+}
+
+/* --- Options --- */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #555;
+  cursor: pointer;
+}
+
+.forgot-link {
+  color: #00b4d8;
+  text-decoration: none;
+  font-weight: 600;
+}
+.forgot-link:hover { text-decoration: underline; }
+
+/* --- Button --- */
+.login-btn {
+  width: 100%;
+  padding: 0.85rem;
+  background: #00b4d8;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.login-btn:hover:not(:disabled) { background: #008fa8; }
+.login-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* --- Footer Links --- */
+.card-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  border-top: 1px solid #eee;
+  padding-top: 1.5rem;
+}
+
+.sign-up-link {
+  display: block;
+  color: #00b4d8;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+}
+.sign-up-link:hover { text-decoration: underline; }
+
+.support-text {
+  font-size: 0.85rem;
+  color: #777;
+  margin: 0;
+}
+
+.support-text a {
+  color: #00b4d8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Spinner Animation */
+.spin {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* --- Responsive Mobile View --- */
+@media (max-width: 900px) {
+  .login-container {
+    flex-direction: column;
+  }
+  .left-panel {
+    display: none; /* Hide left panel on mobile */
+  }
+  .right-panel {
+    flex: 1;
+    width: 100%;
+  }
+  .login-card {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+}

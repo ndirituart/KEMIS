@@ -33,23 +33,37 @@ public class UserController : ControllerBase
         return DateTime.UtcNow.ToString("o");
     }
     
-    // 1. Create User Endpoint
-    [HttpPost("CreateNewUser")]
-    public IActionResult CreateUser([FromBody] User obj)
-    {
-        var userExistWithEmail = _context.Users.FirstOrDefault(u => u.emailId == obj.emailId);
 
-        // If user does NOT exist, create the account
-        if (userExistWithEmail == null)
-        {
-            _context.Users.Add(obj);
-            _context.SaveChanges();
-            return CreatedAtAction(nameof(GetUser), new { id = obj.userId }, obj);
-        }
-        else
-        {
-            return BadRequest("User with the same emailId already exists.");
-        }
+    [Authorize]
+    [HttpPost("CreateNewUser")]
+    public async Task<IActionResult> CreateUser([FromBody] User obj, CancellationToken ct)
+    {
+        var creator = await FindCurrentUserAsync(ct);
+        if (creator == null) return Unauthorized();
+        var schoolRole = obj.role is "IT Officer" or "Teacher" or "Deputy Principal";
+        if (!schoolRole && obj.role != "Sub-County Director of Education (SCDE)" &&
+            obj.role != InstitutionWorkflowService.ScqasoRole)
+            return BadRequest(new { message = "Select a valid role." });
+
+        obj.emailId = obj.emailId.Trim();
+        if (!new EmailAddressAttribute().IsValid(obj.emailId) || obj.fullName.Trim().Length < 3 ||
+            string.IsNullOrWhiteSpace(obj.mobileNo) || obj.password.Length < 8 ||
+            !obj.password.Any(char.IsLetter) || !obj.password.Any(char.IsDigit) ||
+            !obj.password.Any(c => !char.IsLetterOrDigit(c) && !char.IsWhiteSpace(c)))
+            return BadRequest(new { message = "Check the contact details and password requirements." });
+
+        if (await _context.Users.AnyAsync(u => u.emailId == obj.emailId, ct))
+            return Conflict(new { message = "An account already uses this email address." });
+
+        obj.userId = 0;
+        obj.institutionId = schoolRole ? creator.institutionId : null;
+        obj.status = "active";
+        obj.createdDate = NowIso();
+        obj.updatedAt = obj.deletedAt = null;
+        SetPassword(obj, obj.password);
+        _context.Users.Add(obj);
+        await _context.SaveChangesAsync(ct);
+        return CreatedAtAction(nameof(GetUser), new { id = obj.userId }, ProfileDetails(obj));
     }
 
     // 2. Login Endpoint
@@ -223,8 +237,8 @@ public class UserController : ControllerBase
     if (!string.IsNullOrWhiteSpace(user.mobileNo)) 
         existingUser.mobileNo = user.mobileNo;
 
-    if (!string.IsNullOrWhiteSpace(user.role)) 
-        existingUser.role = user.role;
+    if (!string.IsNullOrWhiteSpace(user.role) && user.role != existingUser.role && !User.IsInRole("Admin")) return Forbid();
+    if (!string.IsNullOrWhiteSpace(user.role)) existingUser.role = user.role;
 
     if (!string.IsNullOrWhiteSpace(user.county)) 
         existingUser.county = user.county;

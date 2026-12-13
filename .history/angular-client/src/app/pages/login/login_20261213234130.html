@@ -1,0 +1,74 @@
+﻿<div class="login-container">
+
+  <!-- LEFT PANEL: Welcome & Branding -->
+  <div class="left-panel">
+    <div class="brand-section">
+      <div class="crest"><img src="assets/ministry-logo.png" alt="Kenya coat of arms" /></div>
+      <h1>Welcome Back</h1>
+      <p>Access your education management portal to streamline learning and administrative processes.</p>
+    </div>
+
+    <div class="footer-text">
+      <p>Ministry of Education</p>
+      <p>Republic of Kenya</p>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: Background Image & Login Card -->
+  <div class="right-panel">
+    <button class="back-home-btn" routerLink="/">
+      <i class="bi bi-chevron-left"></i> Back to Home
+    </button>
+
+    <div class="login-card">
+      <div class="card-header">
+        <h2>Login</h2>
+        <p>Enter your credentials to continue</p>
+      </div>
+
+      <form (ngSubmit)="onLogin()">
+        <!-- Email Input -->
+        <div class="form-group">
+          <label for="emailId">Email ID</label>
+          <div class="input-wrapper">
+            <i class="bi bi-envelope-fill input-icon"></i>
+            <input type="email" id="emailId" autocomplete="username" name="emailId" [(ngModel)]="loginModel.emailId" placeholder="Enter your email" required />
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <i class="bi bi-lock input-icon"></i>
+            <input [type]="showLoginPasswordText ? 'text' : 'password'" id="password" autocomplete="current-password" name="password" [(ngModel)]="loginModel.password" placeholder="Enter your password" required />
+            <button type="button" class="password-toggle" [attr.aria-label]="showLoginPasswordText ? 'Hide password' : 'Show password'" (click)="toggleLoginPasswordVisibility()">
+              <i class="bi" [ngClass]="showLoginPasswordText ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" name="rememberMe" [(ngModel)]="loginModel.rememberMe" /> Remember me
+          </label>
+          <a routerLink="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <!-- Login Button -->
+        <button type="submit" class="login-btn" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Login</span>
+          <span *ngIf="isLoading"><i class="bi bi-arrow-repeat spin"></i> Logging in...</span>
+        </button>
+      </form>
+
+      <div class="card-footer">
+        <a routerLink="/sign-up" class="sign-up-link">Not Enrolled, Sign Up here</a>
+        <p class="support-text">Need help? <a routerLink="#">Contact Support</a></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+

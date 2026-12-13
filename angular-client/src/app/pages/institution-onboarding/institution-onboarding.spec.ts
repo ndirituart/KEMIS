@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, beforeEach, it, expect } from 'vitest';
-import { InstitutionOnboarding } from './institution-onboarding';
+import { InstitutionOnboardingComponent as InstitutionOnboarding } from './institution-onboarding';
 
 describe('InstitutionOnboarding', () => {
   let component: InstitutionOnboarding;

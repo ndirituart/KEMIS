@@ -62,3 +62,6 @@
   background: #f5f6f7;
 }
 .account-options button { margin-top: .5rem; border-top: 1px solid #d5d9dd; }
+
+.account-details.with-location { max-width: min(28rem, calc(100vw - 200px)); }
+.with-location .account-role { white-space: normal; overflow-wrap: anywhere; }
