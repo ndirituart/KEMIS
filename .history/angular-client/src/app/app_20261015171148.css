@@ -60,7 +60,7 @@
   align-items: center;
   gap: 20px;
   font-size: 0.85rem;
-  color: var(--kemis-secondary);       /* ✅ now applied */
+  color: var(--kemis-secondary);       /*  now applied */
 }
 
 .contact-info span {
@@ -71,7 +71,7 @@
 }
 
 .contact-info i {
-  color: var(--kemis-blue);            /* ✅ now applied */
+  color: var(--kemis-blue);            /*  now applied */
   font-size: 1rem;
 }
 
@@ -96,7 +96,7 @@
 .nav-links a {
   cursor: pointer;
   text-decoration: none;
-  color: var(--kemis-dark-blue);        /* ✅ now applied */
+  color: var(--kemis-dark-blue);        /*  now applied */
   font-weight: 600;
   padding: 8px 16px;
   border-radius: 6px;
@@ -106,13 +106,13 @@
 
 .nav-links a:hover {
   color: var(--kemis-white);
-  background: var(--kemis-light-blue);  /* ✅ now applied */
+  background: var(--kemis-light-blue);  /*  now applied */
   transform: translateY(-1px);
 }
 
 .nav-links a.active {
   color: var(--kemis-white);
-  background: var(--kemis-dark-blue);   /* ✅ fixed 3-dash typo */
+  background: var(--kemis-dark-blue);   /*  fixed 3-dash typo */
 }
 
 /* --- Search Button --- */
@@ -201,7 +201,7 @@ body {
   background: var(--kemis-white);
   border-radius: var(--border-radius);
   box-shadow: var(--kemis-shadow-lg);
-  color: var(--kemis-dark);              /* ✅ now applied */
+  color: var(--kemis-dark);              /*  now applied */
   line-height: 1.7;
   position: relative;
   overflow: hidden;

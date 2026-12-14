@@ -129,7 +129,7 @@
   <label>Sex *</label>
   <select class="form-control" [(ngModel)]="formData.gender" name="gender" required>
     <option value="">Select</option>
-    <!-- 🔥 Dynamic logic based on school type -->
+    <!--  Dynamic logic based on school type -->
     <option *ngIf="schoolDetails?.institutionType !== 'Girls School'" value="Male">Male</option>
     <option *ngIf="schoolDetails?.institutionType !== 'Boys School'" value="Female">Female</option>
   </select>

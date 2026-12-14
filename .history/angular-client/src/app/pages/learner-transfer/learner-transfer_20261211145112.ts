@@ -22,7 +22,7 @@ export class LearnerTransfer {
 
   foundLearner: any = null;
 
-  // 🔥 REMOVED ngOnInit completely! 
+  //  REMOVED ngOnInit completely! 
   // We don't want to fetch anything when the page loads.
 
   openSearchModal() {

@@ -46,7 +46,7 @@ export class LearnersRegisteredCounty implements OnInit {
   }
 
   fetchLearners() {
-    // 🔥 Calling the LearnersController endpoint directly
+    //  Calling the LearnersController endpoint directly
     this.http.get<any[]>(`http://localhost:5215/api/Learners/county/${this.filter.county}`).subscribe({
       next: (res) => {
         // Add an 'age' property dynamically since the table displays it

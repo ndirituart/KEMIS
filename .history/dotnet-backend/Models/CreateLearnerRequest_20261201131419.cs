@@ -25,7 +25,7 @@ public class CreateLearnerRequest
     public string? identificationDocumentType { get; set; }
     public string? birthCertificateNumber { get; set; }
     public string? grade { get; set; }
-    
+
     public string? parentFirstName { get; set; }
     public string? parentLastName { get; set; }
     public string? parentRelationship { get; set; }
@@ -33,7 +33,7 @@ public class CreateLearnerRequest
     public string? parentMobileNo { get; set; }
     public string? parentEmailId { get; set; }
 
-    // 🔥 The Files
+    //  The Files
     public IFormFile? studentPhoto { get; set; }
     public IFormFile? studentBirthCert { get; set; }
     public IFormFile? parentIdFile { get; set; }

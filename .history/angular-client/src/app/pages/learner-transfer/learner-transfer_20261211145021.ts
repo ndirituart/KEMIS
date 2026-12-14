@@ -22,7 +22,7 @@ export class LearnerTransfer {
 
   foundLearner: any = null;
 
-  // 🔥 REMOVED ngOnInit completely! 
+  //  REMOVED ngOnInit completely! 
   // We don't want to fetch anything when the page loads.
 
   openSearchModal() {
@@ -58,7 +58,7 @@ export class LearnerTransfer {
         this.isSearching = false;
         console.error("Backend Error Details:", err); 
         
-        // 🔥 Print the exact error to the UI so you know what's wrong
+        //  Print the exact error to the UI so you know what's wrong
         if (err.status === 404) {
           this.notification.showError(`Learner not found with ULI: ${this.searchUli.trim()}`);
         } else {

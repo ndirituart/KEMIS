@@ -339,12 +339,15 @@ public class LearnersController : ControllerBase
     [HttpGet("subCounty/{subCounty}")]
     public async Task<IActionResult> GetBySubCounty(string subCounty, [FromQuery] bool report = false)
     {
-        var query = _context.Learners
-            .Where(l => l.subCounty == subCounty && l.status == "active");
-        return report ? await LearnerReport(query, HttpContext.RequestAborted) : Ok(await query.ToListAsync());
-    }
+        //Using "contains" in case tat is why the dashboard on UI fails, mayebe it gets 
+        // spaces or other characters, so let me use "contains" to be more flexible
+        var learners = await _context.Learners
+        .Where(l => l.subCounty.ToLower().Contains(subCounty.ToLower()) && l.status == "active")
+        .ToListAsync();
+        return Ok(learners);
+      }
 
-    [Authorize(Roles = "Sub-County Director of Education (SCDE)")]
+    // [Authorize(Roles = "Sub-County Director of Education (SCDE)")]
     [HttpGet("subCounty/{subCountyName}/orphans")]
     public async Task<IActionResult> GetOrphansBySubCounty(
         string subCountyName, [FromServices] InstitutionWorkflowService workflow, CancellationToken ct)

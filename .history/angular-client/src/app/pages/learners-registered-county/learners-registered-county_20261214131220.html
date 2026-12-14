@@ -1,0 +1,115 @@
+<div class="dashboard-wrapper">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <!-- 1. Dashboard -->
+      <a class="nav-item" routerLink="/county-education" routerLinkActive="active">
+        <i class="bi bi-grid-fill"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <!-- 2. Menu Search -->
+      <a class="nav-item">
+        <i class="bi bi-search"></i>
+        <span>Menu Search</span>
+      </a>
+
+      <!-- 3. KEMIS Reports -->
+      <div class="nav-parent has-children">
+        <a class="nav-item">
+          <i class="bi bi-clipboard-check"></i>
+          <span>KEMIS Reports</span>
+        </a>
+        <ul class="nav-children">
+          <li>
+            <a routerLink="/institution-registered-county">Institutions onboarded in the County</a>
+          </li>
+          <li><a routerLink="/learners-registered-county">Learner list in the County</a></li>
+          <li><a routerLink="/learners-per-grade-county">Learners Per Grade in the County</a></li>
+          <li><a routerLink="/pending-institution-county">Pending Institutions onboarding</a></li>
+          <li>
+            <a routerLink="/institutions-onboarded-per-cluster"
+              >Institution Onboarding per Cluster</a
+            >
+          </li>
+          <li>
+            <a routerLink="/learners-registered-per-cluster">Learners Registered Per Cluster</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 4. Registration -->
+      <div class="nav-parent has-children">
+        <a class="nav-item">
+          <i class="bi bi-pencil-square"></i>
+          <span>Registration</span>
+        </a>
+        <ul class="nav-children">
+          <li><a routerLink="#">Learner Transfer approval</a></li>
+          <li><a routerLink="#">Learner Admissions</a></li>
+          <li><a routerLink="#">Institution Update Request</a></li>
+          <li><a routerLink="/sign-up">User Registration</a></li>
+        </ul>
+      </div>
+
+      <!-- 5. Escalations -->
+      <a class="nav-item text-danger mt-4">
+        <i class="bi bi-book"></i>
+        <span>Escalations</span>
+      </a>
+
+      <!-- 6. Admin Registration -->
+      <div class="nav-parent has-children">
+        <a class="nav-item">
+          <i class="bi bi-pencil-square"></i>
+          <span>Admin Registration</span>
+        </a>
+        <ul class="nav-children">
+          <li><a routerLink="#">Institution Approval</a></li>
+          <li><a routerLink="#">Learner Transfer Appeal</a></li>
+          <li><a routerLink="/sign-up">System Admin User Registration</a></li>
+          <li><a routerLink="#">Certificate Issuance recommendation</a></li>
+          <li><a routerLink="#">Institution Details Update Approval</a></li>
+          <li><a routerLink="#">Institution Email Update</a></li>
+        </ul>
+      </div>
+
+      <!-- 7. User Manual -->
+      <a class="nav-item text-danger mt-4">
+        <i class="bi bi-book"></i>
+        <span>User Manual</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- THE MISSING HEADER 
+    <header class="top-header">
+      <div class="header-left">
+        <button class="back-btn" routerLink="/county-education">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+      </div>
+      <div class="header-right">
+        <div class="user-profile">
+          <div class="avatar">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div class="user-info">
+            <span class="name">NAIROBI CDE</span>
+            <span class="role">CDE</span>
+          </div>
+        </div>
+      </div>
+    </header> -->
+
+    <!-- Page Content -->
+    <div class="page-container">
+      <div class="page-header">
+        <h2>Learners Registered Per County</h2>
+      </div>
+
+    </div>
+  </main>
+</div>
