@@ -1,23 +1,38 @@
-<dialog #dialog aria-label="Download data" (cancel)="busy() && $event.preventDefault()">
-  <h2>Download data</h2>
-  <p>Choose a file format.</p>
-  <div class="format-options">
-    @for (format of formats; track format.extension) {
-      <button type="button" [class]="'btn btn-outline-' + format.color"
-        [disabled]="busy() || !hasRows()" (click)="download(format.extension)">
-        <i [class]="'bi ' + format.icon" aria-hidden="true"></i>
-        {{ format.label }}
+<dialog #dialog class="modal-backdrop" aria-label="Download data" (cancel)="busy() && $event.preventDefault()">
+  <div class="download-modal">
+    <div class="modal-header">
+      <h3>Download data</h3>
+      <p>Choose a file format.</p>
+    </div>
+
+    <div class="format-grid">
+      <button type="button" [disabled]="busy() || !hasRows()" class="format-btn format-btn-excel" (click)="download('xlsx')">
+        <i class="bi bi-file-earmark-excel"></i>
+        <span>Excel</span>
       </button>
+
+      <button type="button" [disabled]="busy() || !hasRows()" class="format-btn format-btn-pdf" (click)="download('pdf')">
+        <i class="bi bi-file-earmark-pdf"></i>
+        <span>PDF</span>
+      </button>
+
+      <button type="button" [disabled]="busy() || !hasRows()" class="format-btn format-btn-csv" (click)="download('csv')">
+        <i class="bi bi-filetype-csv"></i>
+        <span>CSV</span>
+      </button>
+    </div>
+
+    @if (!hasRows()) {
+      <p class="download-status" role="status">No rows match the current view.</p>
     }
+    @if (busy()) {
+      <p class="download-status" role="status">Preparing your file…</p>
+    }
+    @if (error()) {
+      <p class="download-status text-danger" role="alert">{{ error() }}</p>
+    }
+    <div class="modal-footer">
+      <button type="button" [disabled]="busy()" class="btn-search" (click)="dismiss()">Cancel</button>
+    </div>
   </div>
-  @if (!hasRows()) {
-    <p class="download-status" role="status">No rows match the current view.</p>
-  }
-  @if (busy()) {
-    <p class="download-status" role="status">Preparing your file…</p>
-  }
-  @if (error()) {
-    <p class="download-status text-danger" role="alert">{{ error() }}</p>
-  }
-  <button type="button" class="btn btn-outline-secondary cancel" (click)="dismiss()" [disabled]="busy()">Cancel</button>
 </dialog>

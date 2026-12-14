@@ -1,4 +1,3 @@
-import { UserMenu } from '../../components/user-menu/user-menu';
 import { dashboardPath } from '../../services/dashboard-path';
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -9,7 +8,7 @@ import { NotificationService } from '../../services/notifications.service';
 
 @Component({
   selector: 'app-sign-up',
-  imports: [UserMenu, CommonModule, FormsModule, RouterLink],
+  imports: [ CommonModule, FormsModule, RouterLink],
   templateUrl: './sign-up.html',
   styleUrl: './sign-up.css',
 })

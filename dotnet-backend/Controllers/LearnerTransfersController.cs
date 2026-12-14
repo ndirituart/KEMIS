@@ -55,6 +55,13 @@ public class LearnerTransfersController : ControllerBase
             .SingleOrDefaultAsync(s => s.institutionId == learner.institutionId && s.isActive, cancellationToken);
         if (source == null) return Conflict("The learner's current institution is not active.");
 
+       //TODO: Check if the source and destination are of the same level (Primary, JSS, SSS)
+       //Done
+        if (source.institutionLevel != destination.institutionLevel)
+        {
+            return BadRequest($"Transfer rejected. You cannot transfer a learner from a {source.institutionLevel} to a {destination.institutionLevel}. Transfers are only allowed within the same school level.");
+        }
+
         var hasPendingRequest = await _context.LearnerTransfers
             .AnyAsync(t => t.learnerId == learner.learnerId && t.status == "Pending", cancellationToken);
         if (hasPendingRequest) return Conflict("A transfer request is already pending for this learner.");

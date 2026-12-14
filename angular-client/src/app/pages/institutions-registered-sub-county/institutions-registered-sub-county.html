@@ -124,7 +124,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let inst of institutions | search: tableSearch">
+          <tr *ngFor="let inst of institutions | search: tableSearch : 'institutionId institutionName institutionType institutionLevel certificateNumber mobileNo emailId subCounty constituency headOfInstitution createdAt supervisorId updatedAt'">
             <td class="text-center">{{ inst.institutionId }}</td>
             <td>{{ inst.institutionName }}</td>
             <td>{{ inst.institutionType }}</td>

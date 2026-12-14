@@ -191,7 +191,7 @@
               </thead>
               <tbody>
                 <!-- Using the custom search pipe here -->
-                <tr *ngFor="let learner of learners | search: tableSearch">
+                <tr *ngFor="let learner of learners | search: tableSearch : 'sNo uli indexNo firstName middleName lastName institution grade gender sneStatus sneType age createdDate createdBy constituency'">
                   <td class="text-center">{{ learner.sNo }}</td>
                   <td>{{ learner.uli }}</td>
                   <td>{{ learner.indexNo }}</td>

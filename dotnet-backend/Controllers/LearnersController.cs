@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using dotnet_backend.Models;
+using dotnet_backend.Services;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace dotnet_backend.Controllers;
 
@@ -325,25 +328,61 @@ public class LearnersController : ControllerBase
 
     //5(h). Get by County (CDE)
     [HttpGet("county/{county}")]
-    public async Task<IActionResult> GetByCounty(string county)
+    public async Task<IActionResult> GetByCounty(string county, [FromQuery] bool report = false)
     {
-        var learners = await _context.Learners
-            .Where(l => l.county == county && l.status == "active")
-            .ToListAsync();
-        return Ok(learners);
+        var query = _context.Learners
+            .Where(l => l.county == county && l.status == "active");
+        return report ? await LearnerReport(query, HttpContext.RequestAborted) : Ok(await query.ToListAsync());
     }
 
     // 5(i). Get by SubCounty (SCDE)
     [HttpGet("subCounty/{subCounty}")]
-    public async Task<IActionResult> GetBySubCounty(string subCounty)
+    public async Task<IActionResult> GetBySubCounty(string subCounty, [FromQuery] bool report = false)
     {
-        var learners = await _context.Learners
-            .Where(l => l.subCounty == subCounty && l.status == "active")
-            .ToListAsync();
-        return Ok(learners);
+        var query = _context.Learners
+            .Where(l => l.subCounty == subCounty && l.status == "active");
+        return report ? await LearnerReport(query, HttpContext.RequestAborted) : Ok(await query.ToListAsync());
     }
 
-        //5(j).  Get by Cluster
+    [Authorize(Roles = "Sub-County Director of Education (SCDE)")]
+    [HttpGet("subCounty/{subCountyName}/orphans")]
+    public async Task<IActionResult> GetOrphansBySubCounty(
+        string subCountyName, [FromServices] InstitutionWorkflowService workflow, CancellationToken ct)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            return Unauthorized();
+
+        var profile = await workflow.GetScdeProfileAsync(userId, ct);
+        if (profile == null || !string.Equals(profile.subCounty.Trim(), subCountyName.Trim(),
+                StringComparison.OrdinalIgnoreCase))
+            return Forbid();
+
+        var county = profile.county.Trim().ToLowerInvariant();
+        var subCounty = profile.subCounty.Trim().ToLowerInvariant();
+        var query = _context.Learners.Where(l => l.isOrphan && l.status == "active"
+            && l.county.Trim().ToLower() == county && l.subCounty.Trim().ToLower() == subCounty);
+        return await LearnerReport(query, ct);
+    }
+
+    private async Task<IActionResult> LearnerReport(IQueryable<Learner> query, CancellationToken ct)
+    {
+        var rows = await (
+            from l in query
+            join institution in _context.BasicEducations on l.institutionId equals institution.institutionId into schools
+            from school in schools.DefaultIfEmpty()
+            orderby l.learnerId
+            select new
+            {
+                l.learnerId, l.uli, l.knecAssessmentNumber, l.firstName, l.middleName, l.lastName,
+                l.institutionName, l.cluster, l.grade, l.gender, l.isSne, l.assistiveDeviceType,
+                l.dateOfBirth, l.createdAt, l.subCounty,
+                institutionLevel = school == null ? l.educationLevel : school.institutionLevel,
+                constituency = school == null ? null : school.constituency
+            }).ToListAsync(ct);
+        return Ok(rows);
+    }
+
+    //5(j).  Get by Cluster
     [HttpGet("cluster/{clusterName}")]
     public async Task<IActionResult> GetByCluster(string clusterName)
     {
@@ -356,27 +395,23 @@ public class LearnersController : ControllerBase
 
         // 5(k). Get by Cluster and County (For CDE Dashboard)
     [HttpGet("cluster/county/{countyName}")]
-    public async Task<IActionResult> GetByClusterAndCounty(string countyName, [FromQuery] string clusterName)
+    public async Task<IActionResult> GetByClusterAndCounty(string countyName, [FromQuery] string clusterName, [FromQuery] bool report = false)
     {
-        var learners = await _context.Learners
+        var query = _context.Learners
             .Where(l => l.county != null && l.county.ToLower() == countyName.ToLower() 
                      && l.cluster != null && l.cluster.ToLower() == clusterName.ToLower() 
-                     && l.status == "active")
-            .ToListAsync();
-
-        return Ok(learners);
+                     && l.status == "active");
+        return report ? await LearnerReport(query, HttpContext.RequestAborted) : Ok(await query.ToListAsync());
     }
 
     // 5(l). Get by Cluster and SubCounty (For SCDE Dashboard)
     [HttpGet("cluster/subcounty/{subCountyName}")]
-    public async Task<IActionResult> GetByClusterAndSubCounty(string subCountyName, [FromQuery] string clusterName)
+    public async Task<IActionResult> GetByClusterAndSubCounty(string subCountyName, [FromQuery] string clusterName, [FromQuery] bool report = false)
     {
-        var learners = await _context.Learners
+        var query = _context.Learners
             .Where(l => l.subCounty != null && l.subCounty.ToLower() == subCountyName.ToLower() 
                      && l.cluster != null && l.cluster.ToLower() == clusterName.ToLower() 
-                     && l.status == "active")
-            .ToListAsync();
-
-        return Ok(learners);
+                     && l.status == "active");
+        return report ? await LearnerReport(query, HttpContext.RequestAborted) : Ok(await query.ToListAsync());
     }
 }

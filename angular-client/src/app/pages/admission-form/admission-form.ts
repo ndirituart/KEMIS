@@ -24,6 +24,7 @@ export class AdmissionForm implements OnInit {
   availableGrades: string[] = [];
   educationPathway: string = 'Age Based';
   boardingStatus: string = 'Day Scholar';
+  schoolDetails: any = null;
 
   // Form Data (Combined for final submission)
   formData: any = {
@@ -740,6 +741,8 @@ export class AdmissionForm implements OnInit {
   }
 
   configureFormBasedOnSchool(school: any) {
+
+    this.schoolDetails = school;
     // 1. Configure Grades based on School Level
     if (school.institutionLevel === 'Primary') {
       this.availableGrades = ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6'];
@@ -764,7 +767,85 @@ export class AdmissionForm implements OnInit {
     }
   }
 
+ //3. Validation Logic
+
+  validateAge(): string | null {
+    if (!this.formData.dateOfBirth || !this.formData.grade) return null;
+
+    const dob = new Date(this.formData.dateOfBirth);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+      age--;
+    }
+
+    //The child must be at least 3 years (PP1/2)
+    if (age < 3) {
+      return 'Learner must be at least 3 years old.';
+    }
+
+    // Again, I only put minimum lower age because repeaters exist,
+    //  so the upper age is not strictly enforced. But we can add a warning if needed.
+    const isJunior = ['Grade 7', 'Grade 8', 'Grade 9'].includes(this.formData.grade);
+    const isSenior = ['Grade 10', 'Grade 11', 'Grade 12'].includes(this.formData.grade);
+    
+    // If they are in PP1/PP2 or Grade 1-6, the absolute minimum (3) applies, 
+    // but usually Primary is 6+
+    const isPrimary = this.formData.grade.includes('Grade');
+    if (isPrimary && age < 6) {
+      return `Learner must be at least 6 years old for ${this.formData.grade}.`;
+    }
+    //Kids in JSS are around 11-15, and in SSS around 15-18. So we can enforce minimums.
+    if (isJunior && age < 11) {
+      return `Learner must be at least 12 years old for ${this.formData.grade}.`;
+    }
+    if (isSenior && age < 14) {
+      return `Learner must be at least 15 years old for ${this.formData.grade}.`;
+    }
+    
+    // Optional: Strict Primary check, but I won't go by this.
+    //  I assume a primary school also offers PP1 and PP2
+    if (this.formData.grade.includes('Primary') && age < 6) {
+       return 'Learner must be at least 6 years old for Primary school.';
+    }
+
+    return null;
+  }
+
+  validateGender(): string | null {
+    if (!this.formData.gender || !this.schoolDetails) return null;
+
+    const schoolType = this.schoolDetails.institutionType; // e.g., 'Boys School', 'Girls School', 'Mixed School'
+
+    if (schoolType === 'Boys School' && this.formData.gender === 'Female') {
+      return 'This is a Boys School. You cannot enroll a female learner.';
+    }
+
+    if (schoolType === 'Girls School' && this.formData.gender === 'Male') {
+      return 'This is a Girls School. You cannot enroll a male learner.';
+    }
+
+    return null;
+  }
+
+
   nextStep() {
+    if (this.currentStep === 1) {
+      // Enforces Age Check and Gender Check before moving to Guardian Information
+      const ageError = this.validateAge();
+      if (ageError) {
+        this.notification.showError(ageError);
+        return;
+      }
+
+      const genderError = this.validateGender();
+      if (genderError) {
+        this.notification.showError(genderError);
+        return;
+      }
+    }
+
     if (this.currentStep < 3) {
       this.currentStep++;
     }
@@ -798,6 +879,12 @@ export class AdmissionForm implements OnInit {
 
   //Had to update the subission function to also take the PDF and PNG uploads
   submitAdmission() {
+     // Enforce Sex and Age
+     const ageError = this.validateAge();
+    if (ageError) return this.notification.showError(ageError);
+
+    const genderError = this.validateGender();
+    if (genderError) return this.notification.showError(genderError);
     const instId = localStorage.getItem('institutionId');
     if (!instId || !/^[1-9]\d*$/.test(instId)) {
       this.notification.showError('Institution ID not found. Please log in again.');

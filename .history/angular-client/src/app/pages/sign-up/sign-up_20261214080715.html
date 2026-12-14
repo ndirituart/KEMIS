@@ -1,0 +1,62 @@
+
+<main>
+  <h1>User Registration</h1>
+  <p>Enter the new user's details and assign their role. All fields are required.</p>
+  <form #form="ngForm" (ngSubmit)="onRegister(form.valid)" autocomplete="off">
+    <section>
+      <h2><i class="bi bi-person"></i> Personal details</h2>
+      <label>Full name<input name="fullName" [(ngModel)]="registerModel.fullName" minlength="3" required></label>
+      <label>National ID<input inputmode="numeric" name="nationalId" [(ngModel)]="registerModel.nationalId" required></label>
+      <label>Email address<input type="email" name="emailId" [(ngModel)]="registerModel.emailId" email required></label>
+      <label>Mobile number<input type="tel" name="mobileNo" [(ngModel)]="registerModel.mobileNo" required></label>
+    </section>
+    <section>
+      <h2><i class="bi bi-building"></i> Role and work location</h2>
+      <label class="wide">Role
+        <select name="role" [(ngModel)]="registerModel.role" required>
+          <option value="" disabled>Select a role</option>
+          @for (role of roles; track role) { <option [value]="role">{{ role }}</option> }
+        </select>
+      </label>
+      <label>County
+        <select name="county" [(ngModel)]="registerModel.county" (change)="onCountyChange()" required>
+          <option value="" disabled>Select county</option>
+          @for (c of countiesData; track c.code) { <option [value]="c.county">{{ c.county }}</option> }
+        </select>
+      </label>
+      <label>Sub-county
+        <select name="subCounty" [(ngModel)]="registerModel.subCounty" required>
+          <option value="" disabled>Select sub-county</option>
+          @for (area of availableSubCounty; track area) { <option [value]="area">{{ area }}</option> }
+        </select>
+      </label>
+      <label class="wide">Constituency<input name="constituency" [(ngModel)]="registerModel.constituency" required></label>
+    </section>
+    <section>
+      <h2><i class="bi bi-lock"></i> Account password</h2>
+      <div>
+        <label for="password">Password</label>
+        <div class="password">
+          <input id="password" [type]="showPassword ? 'text' : 'password'" name="password" autocomplete="new-password" [(ngModel)]="registerModel.password" required>
+          <button type="button" aria-label="Toggle password visibility" [attr.aria-pressed]="showPassword" (click)="showPassword = !showPassword">
+            <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+      </div>
+      <div>
+        <label for="confirmPassword">Confirm password</label>
+        <div class="password">
+          <input id="confirmPassword" [type]="showConfirmation ? 'text' : 'password'" name="confirmPassword" autocomplete="new-password" [(ngModel)]="registerModel.confirmPassword" required>
+          <button type="button" aria-label="Toggle confirmation visibility" [attr.aria-pressed]="showConfirmation" (click)="showConfirmation = !showConfirmation">
+            <i [class]="showConfirmation ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+      </div>
+      <small class="wide">Use at least 8 characters, including a letter, a number and a special character.</small>
+    </section>
+    <footer>
+      <a [routerLink]="dashboard">Cancel</a>
+      <button type="submit" [disabled]="saving()"><i class="bi bi-person-plus"></i> {{ saving() ? 'Creating...' : 'Create user' }}</button>
+    </footer>
+  </form>
+</main>

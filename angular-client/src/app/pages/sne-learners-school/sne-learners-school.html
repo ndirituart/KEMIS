@@ -43,7 +43,7 @@
 
   <div class="table-section">
     <div class="table-search-row">
-      <input type="text" class="form-control search-input" placeholder="Search">
+      <input type="text" class="form-control search-input" placeholder="Search" [(ngModel)]="tableSearch">
     </div>
 
     <div class="table-responsive" *ngIf="learners.length > 0; else noData">
@@ -64,7 +64,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let learner of learners; let i = index">
+          <tr *ngFor="let learner of learners | search: tableSearch : 'uli firstName lastName grade gender assistiveDeviceRequired assistiveDeviceName assistiveDeviceType status createdAt'; let i = index">
             <td>{{ i + 1 }}</td>
             <td>{{ learner.uli }}</td>
             <td>{{ learner.firstName }}</td>

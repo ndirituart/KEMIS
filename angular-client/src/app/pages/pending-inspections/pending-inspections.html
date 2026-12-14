@@ -25,7 +25,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let school of schools | search: tableSearch">
+          <tr *ngFor="let school of schools | search: tableSearch : 'institutionName emailId mobileNo createdAt inspectionDate status'">
             <td>{{ school.institutionName }}</td>
             <td>{{ school.emailId }}</td>
             <td>{{ school.mobileNo }}</td>

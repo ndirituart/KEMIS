@@ -1,3 +1,4 @@
+import { SearchPipe } from '../../pipes/search.pipe';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,7 @@ import { NotificationService } from '../../services/notifications.service';
 @Component({
   selector: 'app-learners-per-grade-school',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [SearchPipe, CommonModule, FormsModule],
   templateUrl: './learners-per-grade-school.html',
   styleUrl: './learners-per-grade-school.css'
 })
@@ -22,6 +23,7 @@ export class LearnersPerGradeSchool implements OnInit {
   filter = { fromDate: '', toDate: '', grade: 'All', gender: 'All' };
 
   allLearners: any[] = [];
+  tableSearch = '';
   learners: any[] = [];
   institutionId: string | null = null;
 

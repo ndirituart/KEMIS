@@ -5,7 +5,7 @@
   width: 100vw;
   background-color: #f4f7f9;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  overflow: hidden; 
+  overflow: hidden;
 }
 
 /* 2. Fix the Sidebar */
@@ -17,7 +17,7 @@
   flex-direction: column;
   align-items: center;
   padding-top: 1rem;
-  overflow: visible !important; 
+  overflow: visible !important;
   z-index: 1000;
 }
 
@@ -28,7 +28,7 @@
   align-items: center;
   gap: 0.5rem;
   padding-bottom: 2rem;
-  overflow: visible !important; 
+  overflow: visible !important;
 }
 
 
@@ -176,12 +176,15 @@
   border-color: #d0d7de;
 }
 
-/* Actions */
+/* ==========================================
+   ACTION BUTTONS
+   ========================================== */
 .action-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   max-width: 1000px;
+  margin-bottom: 2rem;
 }
 
 .btn-download {
@@ -210,60 +213,6 @@
 }
 
 .btn-search:hover { background-color: #f8d7da; }
-
-/* Modal Backdrop */
-.modal-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1050;
-}
-
-/* Modal Dialog */
-.modal-dialog {
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  overflow: hidden;
-}
-
-.small-modal {
-  max-width: 450px;
-}
-
-.modal-header {
-  padding: 1rem 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.modal-header h5 {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-.modal-body {
-  padding: 1.5rem;
-  overflow-y: auto;
-}
-
-.modal-footer {
-  padding: 1rem 1.5rem;
-  border-top: 1px solid #eee;
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
 
 /* ==========================================
    5. TABLE SECTION

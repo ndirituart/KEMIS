@@ -55,7 +55,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let school of schools | search: tableSearch; let i = index">
+          <tr *ngFor="let school of schools | search: tableSearch : 'certificateNumber institutionName mobileNo institutionType institutionLevel createdAt status constituency emailId'; let i = index">
             <td>{{ i + 1 }}</td>
             <td>{{ school.certificateNumber }}</td>
             <td>{{ school.institutionName }}</td>

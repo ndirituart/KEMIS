@@ -1,0 +1,87 @@
+<div class="filter-section">
+  <div class="filter-grid">
+    <label class="filter-group">Institution Level
+      <select class="form-select" [(ngModel)]="filter.level">
+        @for (level of levels; track level) { <option>{{ level }}</option> }
+      </select>
+    </label>
+    <label class="filter-group">{{ isCounty() ? 'County' : 'Sub County' }}
+      <input class="form-control" readonly [value]="isCounty() ? county : subCounty">
+    </label>
+    @if (isCluster()) {
+      <label class="filter-group">Cluster
+        <select class="form-select" [(ngModel)]="filter.cluster">
+          @for (cluster of clusters; track cluster) { <option>{{ cluster }}</option> }
+        </select>
+      </label>
+      @if (isCounty()) {
+        <label class="filter-group">Sub County
+          <select class="form-select" [(ngModel)]="filter.subCounty">
+            @for (sub of subCounties; track sub) { <option>{{ sub }}</option> }
+          </select>
+        </label>
+      } @else {
+        <label class="filter-group">County <input class="form-control" readonly [value]="county"></label>
+      }
+    } @else {
+      <label class="filter-group">Gender
+        <select class="form-select" [(ngModel)]="filter.gender">
+          <option>All</option><option>Male</option><option>Female</option>
+        </select>
+      </label>
+      <label class="filter-group">Grade
+        <select class="form-select" [(ngModel)]="filter.grade">
+          @for (grade of grades; track grade) { <option>{{ grade }}</option> }
+        </select>
+      </label>
+    }
+    <label class="filter-group">From <input class="form-control" type="date" [(ngModel)]="filter.from"></label>
+    <label class="filter-group">To <input class="form-control" type="date" [(ngModel)]="filter.to"></label>
+  </div>
+  <div class="action-row">
+    <button class="btn-download" aria-haspopup="dialog" [disabled]="!matches().length" (click)="download(picker)">
+      Download <i class="bi bi-caret-down-fill ms-1"></i>
+    </button>
+    <button class="btn-search" (click)="onSearch()" [disabled]="loading()">Search</button>
+  </div>
+</div>
+
+<div class="table-search-row">
+  <input type="search" class="search-input" placeholder="Search" aria-label="Search learners"
+    [ngModel]="search()" (ngModelChange)="search.set($event); page.set(1)">
+</div>
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (loading()) {
+  <p role="status">Loading learners…</p>
+} @else {
+  <div class="table-responsive">
+    <table class="custom-table">
+      <thead><tr>@for (header of headers(); track header) { <th scope="col">{{ header }}</th> }</tr></thead>
+      <tbody>
+        @for (row of visible(); track row; let i = $index) {
+          <tr>
+            <td>{{ offset() + i + 1 }}</td>
+            @for (value of row; track $index) { <td>{{ value }}</td> }
+          </tr>
+        } @empty {
+          <tr><td [attr.colspan]="headers().length">No matching learners</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">
+    <span role="status">
+      Showing {{ matches().length ? offset() + 1 : 0 }} to {{ offset() + visible().length }} of {{ matches().length }} entries
+      @if (matches().length !== records().length) { (filtered from {{ records().length }} entries) }
+    </span>
+    @if (pageCount() > 1) {
+      <nav aria-label="Learner pages">
+        <button [disabled]="page() === 1" (click)="page.set(page() - 1)">Previous</button>
+        Page {{ page() }} of {{ pageCount() }}
+        <button [disabled]="page() === pageCount()" (click)="page.set(page() + 1)">Next</button>
+      </nav>
+    }
+  </div>
+}
+<app-download-format-picker #picker />

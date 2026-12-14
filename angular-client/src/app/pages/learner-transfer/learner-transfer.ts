@@ -87,10 +87,15 @@ export class LearnerTransfer {
     });
   }
 
-  private errorMessage(error: HttpErrorResponse, fallback: string): string {
+   private errorMessage(error: HttpErrorResponse, fallback: string): string {
     if (error.status === 401 || error.status === 403) {
       return 'Sign in with an active Head of Institution account to transfer a learner.';
+     }
+     //Error message to catch when a school of a different 
+     if (error.status === 400 && error.error) {
+      return typeof error.error === 'string' ? error.error : error.error.message || fallback;
     }
+
     return typeof error.error === 'string' ? error.error : error.error?.message || fallback;
   }
 }

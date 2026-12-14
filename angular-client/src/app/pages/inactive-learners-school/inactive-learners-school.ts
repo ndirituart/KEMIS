@@ -1,3 +1,4 @@
+import { SearchPipe } from '../../pipes/search.pipe';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,7 @@ import { NotificationService } from '../../services/notifications.service';
 @Component({
   selector: 'app-inactive-learners-school',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [SearchPipe, CommonModule, FormsModule],
   templateUrl: './inactive-learners-school.html',
   styleUrl: './inactive-learners-school.css'
 })
@@ -26,6 +27,7 @@ export class InactiveLearnersSchool implements OnInit {
   };
 
   allLearners: any[] = [];
+  tableSearch = '';
   learners: any[] = [];
 
   ngOnInit() {

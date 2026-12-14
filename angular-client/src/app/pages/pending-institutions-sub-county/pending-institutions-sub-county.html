@@ -47,7 +47,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let inst of institutions | search: tableSearch; let i = index">
+          <tr *ngFor="let inst of institutions | search: tableSearch : 'institutionId certificateNumber institutionName createdAt subCounty status supervisorId assigneeId'; let i = index">
             <td>{{ inst.institutionId }}</td>
             <td>{{ inst.certificateNumber }}</td>
             <td>{{ inst.institutionName }}</td>

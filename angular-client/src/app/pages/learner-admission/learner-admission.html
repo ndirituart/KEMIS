@@ -42,7 +42,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let learner of learners | search: tableSearch; let i = index">
+          <tr *ngFor="let learner of learners | search: tableSearch : 'uli identificationDocumentType knecAssessmentNumber birthCertificateNumber firstName middleName lastName grade createdAt status'; let i = index">
             <td>{{ i + 1 }}</td>
             <td>{{ learner.uli }}</td>
             <td>{{ learner.identificationDocumentType }}</td>

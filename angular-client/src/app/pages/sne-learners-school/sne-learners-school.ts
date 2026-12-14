@@ -1,3 +1,4 @@
+import { SearchPipe } from '../../pipes/search.pipe';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,7 @@ import { NotificationService } from '../../services/notifications.service';
 @Component({
   selector: 'app-sne-learners-school',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [SearchPipe, CommonModule, FormsModule],
   templateUrl: './sne-learners-school.html',
   styleUrl: './sne-learners-school.css'
 })
@@ -20,6 +21,7 @@ export class SneLearnersSchool implements OnInit {
   filter = { fromDate: '', toDate: '', grade: 'All' };
 
   allLearners: any[] = [];
+  tableSearch = '';
   learners: any[] = [];
 
   ngOnInit() {

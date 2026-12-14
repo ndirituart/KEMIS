@@ -1,35 +1,96 @@
-dialog {
-  width: min(28rem, calc(100% - 2rem));
-  padding: 1.5rem;
-  border: 0;
-  border-radius: .75rem;
-  box-shadow: 0 1rem 3rem rgb(0 0 0 / 22%);
+.modal-backdrop {
+  width: min(600px, 100% - 2rem);
+  max-width: none;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
-dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+.modal-backdrop::backdrop {
+  background: rgba(0, 0, 0, 0.4);
 }
 
-h2 {
-  font-size: 1.35rem;
+.download-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 4px;
+  padding: 2.5rem;
+  box-sizing: border-box;
 }
 
-.format-options {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .5rem;
+/* Header Section */
+.download-modal .modal-header {
+  margin-bottom: 2rem;
 }
 
-.format-options i {
-  display: block;
-  font-size: 1.5rem;
+.download-modal .modal-header h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 0.75rem 0;
 }
 
-.download-status {
-  margin: .75rem 0 0;
+.download-modal .modal-header p {
+  font-size: 1.1rem;
+  color: #333;
+  margin: 0;
 }
 
-.cancel {
-  display: block;
-  margin: 1rem 0 0 auto;
+/* Grid of Format Buttons */
+.format-grid {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.format-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid currentColor;
+  font-family: inherit;
+  border-radius: 4px;
+  padding: 1.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.format-btn i { font-size: 2rem; color: inherit; }
+.format-btn span { font-size: 1rem; font-weight: 600; }
+.format-btn-excel { background-color: #e8f5e9; color: #28a745; }
+.format-btn-pdf { background-color: #fce8e6; color: #dc3545; }
+.format-btn-csv { background-color: #f2f2f2; color: #6c757d; }
+.format-btn-excel:enabled:hover { background-color: #d4edda; }
+.format-btn-pdf:enabled:hover { background-color: #f8d7da; }
+.format-btn-csv:enabled:hover { background-color: #e2e2e2; }
+.format-btn:enabled:hover { transform: translateY(-2px); }
+button:disabled { opacity: 0.6; cursor: default; }
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-footer .btn-search {
+  background-color: white;
+  color: #dc3545;
+  border: 1px solid #dc3545;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-footer .btn-search:hover { background-color: #f8d7da; }
+
+@media (max-width: 480px) {
+  .download-modal { padding: 1rem; }
+  .format-grid { gap: 0.5rem; }
+  .format-btn { padding: 1rem 0.25rem; }
 }

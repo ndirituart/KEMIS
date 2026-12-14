@@ -73,11 +73,8 @@
     <!-- Download Button -->
     <!-- Action Buttons (Update these) -->
       <div class="action-row">
-        <button class="btn-download" type="button" aria-haspopup="dialog" (click)="download.open(exportTable, 'Institutions_' + filter.subCounty)">
+        <button class="btn-download" type="button" aria-haspopup="dialog" (click)="download.open(exportTable, 'Learners_' + filter.subCounty)">
           Download <i class="bi bi-caret-down-fill ms-1"></i>
-        </button>
-        <button class="btn-search" (click)="showSearchModal = true">
-          Search
         </button>
       </div>
   </div>
@@ -139,4 +136,4 @@
   </div>
 </div>
 
-<!-- <app-download-format-picker/></app-download-format-picker> -->
+<app-download-format-picker #download />

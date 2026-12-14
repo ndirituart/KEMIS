@@ -16,18 +16,18 @@ export class DownloadFormatPicker {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly hasRows = signal(false);
-  protected readonly formats = [
-    { extension: 'xlsx', label: 'Excel', icon: 'bi-file-earmark-excel', color: 'success' },
-    { extension: 'pdf', label: 'PDF', icon: 'bi-file-earmark-pdf', color: 'danger' },
-    { extension: 'csv', label: 'CSV', icon: 'bi-filetype-csv', color: 'primary' },
-  ] as const;
 
   open(table: HTMLTableElement, filename: string): void {
     const header = Array.from(table.tHead?.rows[0]?.cells ?? []);
-    this.headers = header.map(cell => cell.textContent.trim());
-    this.rows = Array.from(table.tBodies).flatMap(body => Array.from(body.rows))
+    const rows = Array.from(table.tBodies).flatMap(body => Array.from(body.rows))
       .filter(row => row.cells.length === header.length && !row.querySelector('[colspan]'))
       .map(row => Array.from(row.cells, cell => cell.textContent.trim()));
+    this.openRows(header.map(cell => cell.textContent.trim()), rows, filename);
+  }
+
+  openRows(headers: string[], rows: string[][], filename: string): void {
+    this.headers = headers;
+    this.rows = rows;
     this.filename = filename;
     this.hasRows.set(this.rows.length > 0);
     this.error.set('');

@@ -1,9 +1,9 @@
 <div class="dashboard-wrapper">
-  
+
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <nav class="sidebar-nav">
-      
+
       <!-- 1. Dashboard (No children) -->
       <a class="nav-item" routerLink="/county-education" routerLinkActive="active">
         <i class="bi bi-grid-fill"></i>
@@ -127,13 +127,9 @@
           </div>
         </div>
 
-        <!-- Action Buttons -->
         <div class="action-row">
           <button class="btn-download" type="button" aria-haspopup="dialog" (click)="download.open(exportTable, 'Institutions_County')">
             Download <i class="bi bi-caret-down-fill ms-1"></i>
-          </button>
-          <button class="btn-search" (click)="onSearch()">
-            Search
           </button>
         </div>
       </div>
@@ -143,6 +139,9 @@
         <!-- Table Search Bar -->
         <div class="table-search-row">
           <input type="text" class="form-control search-input" placeholder="Search" [(ngModel)]="tableSearch">
+          <button class="btn-search" (click)="onSearch()">
+            Search
+          </button>
         </div>
 
         <!-- Data Table -->
