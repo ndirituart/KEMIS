@@ -10,5 +10,5 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class LearnersRegisteredCounty {
 
-  import { LearnerReport } from '../../components/learner-report/learner-report';
+  
 }

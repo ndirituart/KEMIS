@@ -1,0 +1,580 @@
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { SearchPipe } from '../../pipes/search.pipe';
+import { NotificationService } from '../../services/notifications.service';
+import * as i0 from "@angular/core";
+import * as i1 from "@angular/common";
+import * as i2 from "@angular/forms";
+function LearnerAdmission_tr_46_Template(rf, ctx) { if (rf & 1) {
+    const _r1 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "tr")(1, "td");
+    i0.ɵɵtext(2);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(3, "td");
+    i0.ɵɵtext(4);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(5, "td");
+    i0.ɵɵtext(6);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(7, "td");
+    i0.ɵɵtext(8);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(9, "td");
+    i0.ɵɵtext(10);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(11, "td");
+    i0.ɵɵtext(12);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(13, "td");
+    i0.ɵɵtext(14);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(15, "td");
+    i0.ɵɵtext(16);
+    i0.ɵɵpipe(17, "date");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(18, "td")(19, "span", 16);
+    i0.ɵɵtext(20);
+    i0.ɵɵpipe(21, "titlecase");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelement(22, "i", 17);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(23, "td")(24, "button", 18);
+    i0.ɵɵlistener("click", function LearnerAdmission_tr_46_Template_button_click_24_listener() { const learner_r2 = i0.ɵɵrestoreView(_r1).$implicit; const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.openViewModal(learner_r2)); });
+    i0.ɵɵtext(25, "View");
+    i0.ɵɵelementEnd()();
+    i0.ɵɵelementStart(26, "td")(27, "button", 18);
+    i0.ɵɵlistener("click", function LearnerAdmission_tr_46_Template_button_click_27_listener() { const learner_r2 = i0.ɵɵrestoreView(_r1).$implicit; const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.openEditModal(learner_r2)); });
+    i0.ɵɵelement(28, "i", 19);
+    i0.ɵɵtext(29, " Edit ");
+    i0.ɵɵelementEnd()()();
+} if (rf & 2) {
+    const learner_r2 = ctx.$implicit;
+    const i_r4 = ctx.index;
+    i0.ɵɵadvance(2);
+    i0.ɵɵtextInterpolate(i_r4 + 1);
+    i0.ɵɵadvance(2);
+    i0.ɵɵtextInterpolate(learner_r2.uli);
+    i0.ɵɵadvance(2);
+    i0.ɵɵtextInterpolate(learner_r2.identificationDocumentType);
+    i0.ɵɵadvance(2);
+    i0.ɵɵtextInterpolate(learner_r2.knecAssessmentNumber || learner_r2.birthCertificateNumber);
+    i0.ɵɵadvance(2);
+    i0.ɵɵtextInterpolate(learner_r2.knecAssessmentNumber ? "Valid" : "In Valid");
+    i0.ɵɵadvance(2);
+    i0.ɵɵtextInterpolate3("", learner_r2.firstName, " ", learner_r2.middleName, " ", learner_r2.lastName);
+    i0.ɵɵadvance(2);
+    i0.ɵɵtextInterpolate(learner_r2.grade);
+    i0.ɵɵadvance(2);
+    i0.ɵɵtextInterpolate(i0.ɵɵpipeBind2(17, 11, learner_r2.createdAt, "dd/MM/yyyy"));
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate(i0.ɵɵpipeBind1(21, 14, learner_r2.status));
+} }
+function LearnerAdmission_div_50_Template(rf, ctx) { if (rf & 1) {
+    const _r5 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "div", 20)(1, "div", 21)(2, "div", 22)(3, "h5", 23);
+    i0.ɵɵtext(4, "Learner Admissions Details");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(5, "button", 24);
+    i0.ɵɵlistener("click", function LearnerAdmission_div_50_Template_button_click_5_listener() { i0.ɵɵrestoreView(_r5); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.closeModals()); });
+    i0.ɵɵtext(6, "\u2715");
+    i0.ɵɵelementEnd()();
+    i0.ɵɵelementStart(7, "div", 25)(8, "div", 26);
+    i0.ɵɵelement(9, "img", 27);
+    i0.ɵɵelementStart(10, "h4", 28);
+    i0.ɵɵtext(11, "Admissions Office");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(12, "p", 29);
+    i0.ɵɵtext(13, "Learner Summary Admissions Form");
+    i0.ɵɵelementEnd()();
+    i0.ɵɵelementStart(14, "h6", 30);
+    i0.ɵɵtext(15, "(A) LEARNER DETAILS");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(16, "div", 31)(17, "div", 32)(18, "span");
+    i0.ɵɵtext(19, "First Name");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(20);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(21, "div", 32)(22, "span");
+    i0.ɵɵtext(23, "Middle Name");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(24);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(25, "div", 32)(26, "span");
+    i0.ɵɵtext(27, "Last Name");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(28);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(29, "div", 32)(30, "span");
+    i0.ɵɵtext(31, "Country of Residence");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(32, ": Kenya");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(33, "div", 32)(34, "span");
+    i0.ɵɵtext(35, "County");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(36);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(37, "div", 32)(38, "span");
+    i0.ɵɵtext(39, "Sub County");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(40);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(41, "div", 32)(42, "span");
+    i0.ɵɵtext(43, "Location of Birth");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(44);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(45, "div", 32)(46, "span");
+    i0.ɵɵtext(47, "KNEC Assessment Number");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(48);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(49, "div", 32)(50, "span");
+    i0.ɵɵtext(51, "Learner Interest");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(52);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(53, "div", 32)(54, "span");
+    i0.ɵɵtext(55, "Medical Condition");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(56);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(57, "div", 32)(58, "span");
+    i0.ɵɵtext(59, "Religion");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(60);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(61, "div", 32)(62, "span");
+    i0.ɵɵtext(63, "Unique Learner Identifier");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(64);
+    i0.ɵɵelementEnd()();
+    i0.ɵɵelementStart(65, "h6", 30);
+    i0.ɵɵtext(66, "Biographical Information");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(67, "div", 31)(68, "div", 32)(69, "span");
+    i0.ɵɵtext(70, "Gender");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(71);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(72, "div", 32)(73, "span");
+    i0.ɵɵtext(74, "Date of Birth");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(75);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(76, "div", 32)(77, "span");
+    i0.ɵɵtext(78, "Orphan");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(79);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(80, "div", 32)(81, "span");
+    i0.ɵɵtext(82, "SNE/disability");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(83);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(84, "div", 32)(85, "span");
+    i0.ɵɵtext(86, "Identification Doc Type");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(87);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(88, "div", 32)(89, "span");
+    i0.ɵɵtext(90, "ID / Birth Cert Number");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(91);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(92, "div", 32)(93, "span");
+    i0.ɵɵtext(94, "Grade");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(95);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(96, "div", 32)(97, "span");
+    i0.ɵɵtext(98, "Boarding Status");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(99);
+    i0.ɵɵelementEnd()();
+    i0.ɵɵelementStart(100, "h6", 30);
+    i0.ɵɵtext(101, "(B) Parent/Guardian Details");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(102, "div", 33)(103, "div", 32)(104, "span");
+    i0.ɵɵtext(105, "Parent Name");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(106);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(107, "div", 32)(108, "span");
+    i0.ɵɵtext(109, "Relationship");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(110);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(111, "div", 32)(112, "span");
+    i0.ɵɵtext(113, "National ID");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(114);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(115, "div", 32)(116, "span");
+    i0.ɵɵtext(117, "Mobile Number");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(118);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(119, "div", 32)(120, "span");
+    i0.ɵɵtext(121, "Email");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(122);
+    i0.ɵɵelementEnd()()();
+    i0.ɵɵelementStart(123, "div", 34)(124, "button", 35);
+    i0.ɵɵlistener("click", function LearnerAdmission_div_50_Template_button_click_124_listener() { i0.ɵɵrestoreView(_r5); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.closeModals()); });
+    i0.ɵɵtext(125, "Close");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(126, "button", 36);
+    i0.ɵɵtext(127, "Download");
+    i0.ɵɵelementEnd()()()();
+} if (rf & 2) {
+    const ctx_r2 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(20);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.firstName);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", (ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.middleName) || "");
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.lastName);
+    i0.ɵɵadvance(8);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.county);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.subCounty);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", (ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.locationOfBirth) || "");
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", (ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.knecAssessmentNumber) || "");
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", (ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.learnerInterest) || "");
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", (ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.medicalCondition) || "");
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", (ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.religion) || "");
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.uli);
+    i0.ɵɵadvance(7);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.gender);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.dateOfBirth);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", (ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.isOrphan) ? "YES" : "NO");
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", (ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.isSne) ? "YES" : "NO");
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.identificationDocumentType);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.birthCertificateNumber);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.grade);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.boardingStatus);
+    i0.ɵɵadvance(7);
+    i0.ɵɵtextInterpolate2(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.parentFirstName, " ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.parentLastName);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.parentRelationship);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.parentNationalId);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.parentMobileNo);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(": ", ctx_r2.selectedLearner == null ? null : ctx_r2.selectedLearner.parentEmailId);
+} }
+function LearnerAdmission_div_51_Template(rf, ctx) { if (rf & 1) {
+    const _r6 = i0.ɵɵgetCurrentView();
+    i0.ɵɵelementStart(0, "div", 20)(1, "div", 37)(2, "div", 22)(3, "h5", 23);
+    i0.ɵɵtext(4, "Edit Learner Details");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(5, "button", 24);
+    i0.ɵɵlistener("click", function LearnerAdmission_div_51_Template_button_click_5_listener() { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.closeModals()); });
+    i0.ɵɵtext(6, "\u2715");
+    i0.ɵɵelementEnd()();
+    i0.ɵɵelementStart(7, "div", 38)(8, "form")(9, "h6", 29);
+    i0.ɵɵtext(10, "Grade Details");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(11, "div", 39)(12, "div", 40)(13, "label");
+    i0.ɵɵtext(14, "Grade Level *");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(15, "select", 41);
+    i0.ɵɵtwoWayListener("ngModelChange", function LearnerAdmission_div_51_Template_select_ngModelChange_15_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); i0.ɵɵtwoWayBindingSet(ctx_r2.editData.grade, $event) || (ctx_r2.editData.grade = $event); return i0.ɵɵresetView($event); });
+    i0.ɵɵelementStart(16, "option", 42);
+    i0.ɵɵtext(17, "Grade 7");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(18, "option", 43);
+    i0.ɵɵtext(19, "Grade 8");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(20, "option", 44);
+    i0.ɵɵtext(21, "Grade 9");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(22, "option", 45);
+    i0.ɵɵtext(23, "Grade 10");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(24, "option", 46);
+    i0.ɵɵtext(25, "Grade 11");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(26, "option", 47);
+    i0.ɵɵtext(27, "Grade 12");
+    i0.ɵɵelementEnd()()();
+    i0.ɵɵelementStart(28, "div", 40)(29, "label");
+    i0.ɵɵtext(30, "KNEC Assessment Number *");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(31, "input", 48);
+    i0.ɵɵtwoWayListener("ngModelChange", function LearnerAdmission_div_51_Template_input_ngModelChange_31_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); i0.ɵɵtwoWayBindingSet(ctx_r2.editData.knecAssessmentNumber, $event) || (ctx_r2.editData.knecAssessmentNumber = $event); return i0.ɵɵresetView($event); });
+    i0.ɵɵelementEnd()()();
+    i0.ɵɵelementStart(32, "h6", 49);
+    i0.ɵɵtext(33, "Personal Information");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(34, "div", 39)(35, "div", 50)(36, "label");
+    i0.ɵɵtext(37, "First Name *");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(38, "input", 51);
+    i0.ɵɵtwoWayListener("ngModelChange", function LearnerAdmission_div_51_Template_input_ngModelChange_38_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); i0.ɵɵtwoWayBindingSet(ctx_r2.editData.firstName, $event) || (ctx_r2.editData.firstName = $event); return i0.ɵɵresetView($event); });
+    i0.ɵɵelementEnd()();
+    i0.ɵɵelementStart(39, "div", 50)(40, "label");
+    i0.ɵɵtext(41, "Middle Name");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(42, "input", 52);
+    i0.ɵɵtwoWayListener("ngModelChange", function LearnerAdmission_div_51_Template_input_ngModelChange_42_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); i0.ɵɵtwoWayBindingSet(ctx_r2.editData.middleName, $event) || (ctx_r2.editData.middleName = $event); return i0.ɵɵresetView($event); });
+    i0.ɵɵelementEnd()();
+    i0.ɵɵelementStart(43, "div", 50)(44, "label");
+    i0.ɵɵtext(45, "Last Name *");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(46, "input", 53);
+    i0.ɵɵtwoWayListener("ngModelChange", function LearnerAdmission_div_51_Template_input_ngModelChange_46_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); i0.ɵɵtwoWayBindingSet(ctx_r2.editData.lastName, $event) || (ctx_r2.editData.lastName = $event); return i0.ɵɵresetView($event); });
+    i0.ɵɵelementEnd()()();
+    i0.ɵɵelementStart(47, "div", 54)(48, "div", 40)(49, "label");
+    i0.ɵɵtext(50, "Learner Interests");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(51, "input", 55);
+    i0.ɵɵtwoWayListener("ngModelChange", function LearnerAdmission_div_51_Template_input_ngModelChange_51_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); i0.ɵɵtwoWayBindingSet(ctx_r2.editData.learnerInterest, $event) || (ctx_r2.editData.learnerInterest = $event); return i0.ɵɵresetView($event); });
+    i0.ɵɵelementEnd()();
+    i0.ɵɵelementStart(52, "div", 40)(53, "label");
+    i0.ɵɵtext(54, "Medical Condition");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(55, "input", 56);
+    i0.ɵɵtwoWayListener("ngModelChange", function LearnerAdmission_div_51_Template_input_ngModelChange_55_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); i0.ɵɵtwoWayBindingSet(ctx_r2.editData.medicalCondition, $event) || (ctx_r2.editData.medicalCondition = $event); return i0.ɵɵresetView($event); });
+    i0.ɵɵelementEnd()()();
+    i0.ɵɵelementStart(56, "h6", 49);
+    i0.ɵɵtext(57, "Citizenship Information");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(58, "div", 39)(59, "div", 40)(60, "label");
+    i0.ɵɵtext(61, "Identification Document Type");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(62, "select", 57);
+    i0.ɵɵtwoWayListener("ngModelChange", function LearnerAdmission_div_51_Template_select_ngModelChange_62_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); i0.ɵɵtwoWayBindingSet(ctx_r2.editData.identificationDocumentType, $event) || (ctx_r2.editData.identificationDocumentType = $event); return i0.ɵɵresetView($event); });
+    i0.ɵɵelementStart(63, "option", 58);
+    i0.ɵɵtext(64, "Birth Certificate");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(65, "option", 59);
+    i0.ɵɵtext(66, "National ID (For 18+)");
+    i0.ɵɵelementEnd()()();
+    i0.ɵɵelementStart(67, "div", 40)(68, "label");
+    i0.ɵɵtext(69, "Document Number");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(70, "input", 60);
+    i0.ɵɵtwoWayListener("ngModelChange", function LearnerAdmission_div_51_Template_input_ngModelChange_70_listener($event) { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); i0.ɵɵtwoWayBindingSet(ctx_r2.editData.birthCertificateNumber, $event) || (ctx_r2.editData.birthCertificateNumber = $event); return i0.ɵɵresetView($event); });
+    i0.ɵɵelementEnd()()();
+    i0.ɵɵelementStart(71, "h6", 61);
+    i0.ɵɵtext(72, "Parent/Guardian Details (Read Only)");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(73, "div", 62)(74, "p")(75, "strong");
+    i0.ɵɵtext(76, "Name:");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(77);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(78, "p")(79, "strong");
+    i0.ɵɵtext(80, "ID:");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(81);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(82, "p")(83, "strong");
+    i0.ɵɵtext(84, "Mobile:");
+    i0.ɵɵelementEnd();
+    i0.ɵɵtext(85);
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(86, "p", 63);
+    i0.ɵɵtext(87, "Guardian details cannot be changed here. Contact the system administrator.");
+    i0.ɵɵelementEnd()()()();
+    i0.ɵɵelementStart(88, "div", 34)(89, "button", 35);
+    i0.ɵɵlistener("click", function LearnerAdmission_div_51_Template_button_click_89_listener() { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.closeModals()); });
+    i0.ɵɵtext(90, "Cancel");
+    i0.ɵɵelementEnd();
+    i0.ɵɵelementStart(91, "button", 64);
+    i0.ɵɵlistener("click", function LearnerAdmission_div_51_Template_button_click_91_listener() { i0.ɵɵrestoreView(_r6); const ctx_r2 = i0.ɵɵnextContext(); return i0.ɵɵresetView(ctx_r2.saveLearner()); });
+    i0.ɵɵtext(92, "Save Changes");
+    i0.ɵɵelementEnd()()()();
+} if (rf & 2) {
+    const ctx_r2 = i0.ɵɵnextContext();
+    i0.ɵɵadvance(15);
+    i0.ɵɵtwoWayProperty("ngModel", ctx_r2.editData.grade);
+    i0.ɵɵadvance(16);
+    i0.ɵɵtwoWayProperty("ngModel", ctx_r2.editData.knecAssessmentNumber);
+    i0.ɵɵadvance(7);
+    i0.ɵɵtwoWayProperty("ngModel", ctx_r2.editData.firstName);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtwoWayProperty("ngModel", ctx_r2.editData.middleName);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtwoWayProperty("ngModel", ctx_r2.editData.lastName);
+    i0.ɵɵadvance(5);
+    i0.ɵɵtwoWayProperty("ngModel", ctx_r2.editData.learnerInterest);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtwoWayProperty("ngModel", ctx_r2.editData.medicalCondition);
+    i0.ɵɵadvance(7);
+    i0.ɵɵtwoWayProperty("ngModel", ctx_r2.editData.identificationDocumentType);
+    i0.ɵɵadvance(8);
+    i0.ɵɵtwoWayProperty("ngModel", ctx_r2.editData.birthCertificateNumber);
+    i0.ɵɵadvance(7);
+    i0.ɵɵtextInterpolate2(" ", ctx_r2.editData.parentFirstName, " ", ctx_r2.editData.parentLastName);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(" ", ctx_r2.editData.parentNationalId);
+    i0.ɵɵadvance(4);
+    i0.ɵɵtextInterpolate1(" ", ctx_r2.editData.parentMobileNo);
+} }
+export class LearnerAdmission {
+    constructor() {
+        this.http = inject(HttpClient);
+        this.cdr = inject(ChangeDetectorRef);
+        this.notification = inject(NotificationService);
+        this.tableSearch = '';
+        this.learners = [];
+        // Modals
+        this.showViewModal = false;
+        this.showEditModal = false;
+        this.selectedLearner = null;
+        this.editData = {};
+    }
+    ngOnInit() {
+        const instId = localStorage.getItem('institutionId') || '18'; // Fallback to 18 for testing
+        this.fetchLearners(instId);
+    }
+    fetchLearners(institutionId) {
+        this.http.get(`http://localhost:5215/api/Learners/institution/${institutionId}`).subscribe({
+            next: (res) => {
+                this.learners = res;
+                this.cdr.detectChanges();
+            },
+            error: (err) => this.notification.showError('Failed to load learners')
+        });
+    }
+    // --- View Modal Logic ---
+    openViewModal(learner) {
+        this.selectedLearner = learner;
+        this.showViewModal = true;
+    }
+    // --- Edit Modal Logic ---
+    openEditModal(learner) {
+        this.selectedLearner = learner;
+        // Create a copy so we don't update the table until Save is clicked
+        this.editData = { ...learner };
+        this.showEditModal = true;
+    }
+    saveLearner() {
+        // We only send the editable fields (backend ignores others)
+        const payload = {
+            firstName: this.editData.firstName,
+            middleName: this.editData.middleName,
+            lastName: this.editData.lastName,
+            grade: this.editData.grade,
+            knecAssessmentNumber: this.editData.knecAssessmentNumber,
+            learnerInterest: this.editData.learnerInterest,
+            medicalCondition: this.editData.medicalCondition,
+            identificationDocumentType: this.editData.identificationDocumentType,
+            birthCertificateNumber: this.editData.birthCertificateNumber
+        };
+        this.http.put(`http://localhost:5215/api/Learners/update/${this.selectedLearner.learnerId}`, payload).subscribe({
+            next: () => {
+                this.notification.showSuccess('Learner updated successfully.');
+                this.closeModals();
+                // Refresh list to show updated data
+                const instId = localStorage.getItem('institutionId') || '18';
+                this.fetchLearners(instId);
+            },
+            error: () => this.notification.showError('Failed to update learner.')
+        });
+    }
+    closeModals() {
+        this.showViewModal = false;
+        this.showEditModal = false;
+        this.selectedLearner = null;
+    }
+    static { this.ɵfac = function LearnerAdmission_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || LearnerAdmission)(); }; }
+    static { this.ɵcmp = /*@__PURE__*/ i0.ɵɵdefineComponent({ type: LearnerAdmission, selectors: [["app-learner-admission"]], decls: 52, vars: 10, consts: [[1, "page-container"], [1, "page-header"], [1, "top-controls"], [1, "role-selector"], [1, "form-select"], [1, "action-buttons"], ["routerLink", "../admission-form", 1, "btn-outline-red"], ["routerLink", "../learner-transfer", 1, "btn-outline-red"], [1, "table-section"], [1, "table-search-row"], ["type", "text", "placeholder", "Search", 1, "search-input", 3, "ngModelChange", "ngModel"], [1, "table-responsive"], [1, "custom-table"], [4, "ngFor", "ngForOf"], [1, "table-footer"], ["class", "modal-backdrop", 4, "ngIf"], [1, "status-text"], [1, "bi", "bi-pencil-fill", "edit-icon"], [1, "btn-outline-red", 3, "click"], [1, "bi", "bi-pencil-square"], [1, "modal-backdrop"], [1, "modal-dialog", "large-modal", 2, "max-width", "800px"], [1, "modal-header", "bg-info", "text-white"], [1, "modal-title"], ["type", "button", 1, "btn-close-white", 3, "click"], ["id", "printable-learner", 1, "modal-body", "pdf-view"], [1, "text-center", "mb-4"], ["src", "assets/kenya-coat-of-arms.png", "height", "80", "alt", "Coat of Arms"], [1, "mt-3", "fw-bold"], [1, "text-danger"], [1, "section-title"], [1, "details-grid"], [1, "detail-row"], [1, "details-grid", "guardian-box"], [1, "modal-footer"], [1, "btn-danger", 3, "click"], ["onclick", "window.print()", 1, "btn-outline-red"], [1, "modal-dialog", "large-modal"], [1, "modal-body", "scrollable-body"], [1, "row"], [1, "col-md-6", "form-group"], ["name", "grade", 1, "form-control", 3, "ngModelChange", "ngModel"], ["value", "Grade 7"], ["value", "Grade 8"], ["value", "Grade 9"], ["value", "Grade 10"], ["value", "Grade 11"], ["value", "Grade 12"], ["type", "text", "name", "knec", 1, "form-control", 3, "ngModelChange", "ngModel"], [1, "text-danger", "mt-4"], [1, "col-md-4", "form-group"], ["type", "text", "name", "fname", 1, "form-control", 3, "ngModelChange", "ngModel"], ["type", "text", "name", "mname", 1, "form-control", 3, "ngModelChange", "ngModel"], ["type", "text", "name", "lname", 1, "form-control", 3, "ngModelChange", "ngModel"], [1, "row", "mt-2"], ["type", "text", "name", "interest", 1, "form-control", 3, "ngModelChange", "ngModel"], ["type", "text", "name", "medical", 1, "form-control", 3, "ngModelChange", "ngModel"], ["name", "idtype", 1, "form-control", 3, "ngModelChange", "ngModel"], ["value", "Birth Certificate"], ["value", "National ID"], ["type", "text", "name", "docnum", 1, "form-control", 3, "ngModelChange", "ngModel"], [1, "text-muted", "mt-5"], [1, "read-only-box"], [1, "text-muted", "small"], [1, "btn-primary", 3, "click"]], template: function LearnerAdmission_Template(rf, ctx) { if (rf & 1) {
+            i0.ɵɵelementStart(0, "div", 0)(1, "div", 1)(2, "h2");
+            i0.ɵɵtext(3, "Learner Admission");
+            i0.ɵɵelementEnd()();
+            i0.ɵɵelementStart(4, "div", 2)(5, "div", 3)(6, "label");
+            i0.ɵɵtext(7, "User Role:");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(8, "select", 4)(9, "option");
+            i0.ɵɵtext(10, "Learner");
+            i0.ɵɵelementEnd()()();
+            i0.ɵɵelementStart(11, "div", 5)(12, "button", 6);
+            i0.ɵɵtext(13, "Add New Learner");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(14, "button", 7);
+            i0.ɵɵtext(15, "Transfer ");
+            i0.ɵɵelementEnd()()();
+            i0.ɵɵelementStart(16, "div", 8)(17, "div", 9)(18, "input", 10);
+            i0.ɵɵtwoWayListener("ngModelChange", function LearnerAdmission_Template_input_ngModelChange_18_listener($event) { i0.ɵɵtwoWayBindingSet(ctx.tableSearch, $event) || (ctx.tableSearch = $event); return $event; });
+            i0.ɵɵelementEnd()();
+            i0.ɵɵelementStart(19, "div", 11)(20, "table", 12)(21, "thead")(22, "tr")(23, "th");
+            i0.ɵɵtext(24, "S.No");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(25, "th");
+            i0.ɵɵtext(26, "Unique Learner Identifier (ULI)");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(27, "th");
+            i0.ɵɵtext(28, "Certificate Type");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(29, "th");
+            i0.ɵɵtext(30, "Certificate Number");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(31, "th");
+            i0.ɵɵtext(32, "Validation Status");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(33, "th");
+            i0.ɵɵtext(34, "Full Name");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(35, "th");
+            i0.ɵɵtext(36, "Grade");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(37, "th");
+            i0.ɵɵtext(38, "Date of Admission");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(39, "th");
+            i0.ɵɵtext(40, "Status");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(41, "th");
+            i0.ɵɵtext(42, "Profile");
+            i0.ɵɵelementEnd();
+            i0.ɵɵelementStart(43, "th");
+            i0.ɵɵtext(44, "Action");
+            i0.ɵɵelementEnd()()();
+            i0.ɵɵelementStart(45, "tbody");
+            i0.ɵɵtemplate(46, LearnerAdmission_tr_46_Template, 30, 16, "tr", 13);
+            i0.ɵɵpipe(47, "search");
+            i0.ɵɵelementEnd()()();
+            i0.ɵɵelementStart(48, "div", 14);
+            i0.ɵɵtext(49);
+            i0.ɵɵelementEnd()();
+            i0.ɵɵtemplate(50, LearnerAdmission_div_50_Template, 128, 25, "div", 15)(51, LearnerAdmission_div_51_Template, 93, 13, "div", 15);
+            i0.ɵɵelementEnd();
+        } if (rf & 2) {
+            i0.ɵɵadvance(18);
+            i0.ɵɵtwoWayProperty("ngModel", ctx.tableSearch);
+            i0.ɵɵadvance(28);
+            i0.ɵɵproperty("ngForOf", i0.ɵɵpipeBind3(47, 6, ctx.learners, ctx.tableSearch, "uli identificationDocumentType knecAssessmentNumber birthCertificateNumber firstName middleName lastName grade createdAt status"));
+            i0.ɵɵadvance(3);
+            i0.ɵɵtextInterpolate2("Showing 1-", ctx.learners.length, " of ", ctx.learners.length, " entries");
+            i0.ɵɵadvance();
+            i0.ɵɵproperty("ngIf", ctx.showViewModal);
+            i0.ɵɵadvance();
+            i0.ɵɵproperty("ngIf", ctx.showEditModal);
+        } }, dependencies: [CommonModule, i1.NgForOf, i1.NgIf, FormsModule, i2.ɵNgNoValidate, i2.NgSelectOption, i2.ɵNgSelectMultipleOption, i2.DefaultValueAccessor, i2.SelectControlValueAccessor, i2.NgControlStatus, i2.NgControlStatusGroup, i2.NgModel, i2.NgForm, RouterLink, i1.TitleCasePipe, i1.DatePipe, SearchPipe], styles: ["\r\n.page-container[_ngcontent-%COMP%] { padding: 2rem; background: #f8f9fa; min-height: 100vh; font-family: system-ui, sans-serif; }\r\n.page-header[_ngcontent-%COMP%] { border-bottom: 1px solid #e0e0e0; padding-bottom: 1rem; margin-bottom: 2rem; }\r\n.page-header[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] { font-size: 1.5rem; font-weight: 700; color: #00b4d8; margin: 0; }\r\n\r\n\r\n.top-controls[_ngcontent-%COMP%] { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }\r\n.role-selector[_ngcontent-%COMP%] { display: flex; align-items: center; gap: 10px; }\r\n.role-selector[_ngcontent-%COMP%]   select[_ngcontent-%COMP%] { width: 200px; background: #e9ecef; border: none; padding: 0.5rem; border-radius: 6px; }\r\n.action-buttons[_ngcontent-%COMP%] { display: flex; gap: 10px; }\r\n\r\n\r\n.table-section[_ngcontent-%COMP%] { background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }\r\n.table-search-row[_ngcontent-%COMP%] { display: flex; justify-content: flex-end; margin-bottom: 1rem; }\r\n.search-input[_ngcontent-%COMP%] { width: 300px; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; }\r\n.custom-table[_ngcontent-%COMP%] { width: 100%; border-collapse: collapse; white-space: nowrap; }\r\n.custom-table[_ngcontent-%COMP%]   thead[_ngcontent-%COMP%] { background: #00b4d8; color: white; }\r\n.custom-table[_ngcontent-%COMP%]   th[_ngcontent-%COMP%], .custom-table[_ngcontent-%COMP%]   td[_ngcontent-%COMP%] { padding: 0.8rem 1rem; text-align: left; font-size: 0.9rem; border-right: 1px solid #eee; border-bottom: 1px solid #eee; }\r\n.custom-table[_ngcontent-%COMP%]   tbody[_ngcontent-%COMP%]   tr[_ngcontent-%COMP%]:hover { background: #f8f9fa; }\r\n.table-footer[_ngcontent-%COMP%] { margin-top: 1rem; font-size: 0.9rem; color: #555; }\r\n\r\n.status-text[_ngcontent-%COMP%] { text-transform: capitalize; margin-right: 5px; }\r\n.edit-icon[_ngcontent-%COMP%] { color: #00b4d8; cursor: pointer; font-size: 0.8rem;}\r\n\r\n\r\n.btn-outline-red[_ngcontent-%COMP%] { background: #fff; border: 1px solid #dc3545; color: #dc3545; padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; transition: 0.2s; font-size: 0.9rem;}\r\n.btn-outline-red[_ngcontent-%COMP%]:hover { background: #dc3545; color: #fff; }\r\n.btn-danger[_ngcontent-%COMP%] { background: #dc143c; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 4px; cursor: pointer; }\r\n.btn-primary[_ngcontent-%COMP%] { background: #00b4d8; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 4px; cursor: pointer; }\r\n\r\n\r\n.modal-backdrop[_ngcontent-%COMP%] { position: fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1050; }\r\n.modal-dialog[_ngcontent-%COMP%] { background:#fff; border-radius:8px; box-shadow:0 4px 20px rgba(0,0,0,0.15); display:flex; flex-direction:column; max-height:90vh; width:100%; overflow:hidden;}\r\n.large-modal[_ngcontent-%COMP%] { max-width: 900px; }\r\n.modal-header[_ngcontent-%COMP%] { background: #00b4d8; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }\r\n.btn-close-white[_ngcontent-%COMP%] { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }\r\n.modal-body[_ngcontent-%COMP%] { padding: 2rem; overflow-y: auto; }\r\n.modal-footer[_ngcontent-%COMP%] { padding: 1rem 1.5rem; border-top: 1px solid #eee; display: flex; justify-content: flex-end; gap: 10px; }\r\n\r\n\r\n.pdf-view[_ngcontent-%COMP%] { padding: 2rem 4rem; color: #333; }\r\n.section-title[_ngcontent-%COMP%] { border-bottom: 1px dashed #999; padding-bottom: 0.5rem; margin-top: 1.5rem; font-weight: 700; font-size: 1rem; }\r\n.details-grid[_ngcontent-%COMP%] { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 2rem; margin-top: 1rem; }\r\n.detail-row[_ngcontent-%COMP%] { font-size: 0.9rem; display: flex; }\r\n.detail-row[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] { width: 180px; font-weight: 500; }\r\n.guardian-box[_ngcontent-%COMP%] { background: #f8f9fa; padding: 1rem; border-radius: 8px; border: 1px solid #eee; }\r\n\r\n\r\n.form-group[_ngcontent-%COMP%] { margin-bottom: 1rem; }\r\n.form-group[_ngcontent-%COMP%]   label[_ngcontent-%COMP%] { font-size: 0.85rem; color: #555; font-weight: 600; margin-bottom: 0.3rem; display: block; }\r\n.form-control[_ngcontent-%COMP%] { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid #ccc; border-radius: 6px; background: #f8f9fa; }\r\n.form-control[_ngcontent-%COMP%]:focus { border-color: #00b4d8; outline: none; background: #fff;}\r\n.read-only-box[_ngcontent-%COMP%] { background: #e9ecef; padding: 1rem; border-radius: 6px; border: 1px solid #dee2e6; font-size: 0.9rem; }"] }); }
+}
+(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassMetadata(LearnerAdmission, [{
+        type: Component,
+        args: [{ selector: 'app-learner-admission', standalone: true, imports: [CommonModule, FormsModule, RouterLink, SearchPipe], template: "<div class=\"page-container\">\n  <div class=\"page-header\">\n    <h2>Learner Admission</h2>\n  </div>\n\n  <!-- Top Controls -->\n  <div class=\"top-controls\">\n    <div class=\"role-selector\">\n      <label>User Role:</label>\n      <select class=\"form-select\">\n        <option>Learner</option>\n      </select>\n    </div>\n\n    <div class=\"action-buttons\">\n      <button class=\"btn-outline-red\" routerLink=\"../admission-form\">Add New Learner</button>\n      <button class=\"btn-outline-red\" routerLink=\"../learner-transfer\">Transfer </button>\n    </div>\n  </div>\n\n  <!-- Table -->\n  <div class=\"table-section\">\n    <div class=\"table-search-row\">\n      <input type=\"text\" class=\"search-input\" placeholder=\"Search\" [(ngModel)]=\"tableSearch\">\n    </div>\n\n    <div class=\"table-responsive\">\n      <table class=\"custom-table\">\n        <thead>\n          <tr>\n            <th>S.No</th>\n            <th>Unique Learner Identifier (ULI)</th>\n            <th>Certificate Type</th>\n            <th>Certificate Number</th>\n            <th>Validation Status</th>\n            <th>Full Name</th>\n            <th>Grade</th>\n            <th>Date of Admission</th>\n            <th>Status</th>\n            <th>Profile</th>\n            <th>Action</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr *ngFor=\"let learner of learners | search: tableSearch : 'uli identificationDocumentType knecAssessmentNumber birthCertificateNumber firstName middleName lastName grade createdAt status'; let i = index\">\n            <td>{{ i + 1 }}</td>\n            <td>{{ learner.uli }}</td>\n            <td>{{ learner.identificationDocumentType }}</td>\n            <td>{{ learner.knecAssessmentNumber || learner.birthCertificateNumber }}</td>\n            <td>{{ learner.knecAssessmentNumber ? 'Valid' : 'In Valid' }}</td>\n            <td>{{ learner.firstName }} {{ learner.middleName }} {{ learner.lastName }}</td>\n            <td>{{ learner.grade }}</td>\n            <td>{{ learner.createdAt | date:'dd/MM/yyyy' }}</td>\n            <td>\n              <span class=\"status-text\">{{ learner.status | titlecase }}</span>\n              <i class=\"bi bi-pencil-fill edit-icon\"></i>\n            </td>\n            <td>\n              <button class=\"btn-outline-red\" (click)=\"openViewModal(learner)\">View</button>\n            </td>\n            <td>\n              <button class=\"btn-outline-red\" (click)=\"openEditModal(learner)\">\n                <i class=\"bi bi-pencil-square\"></i> Edit\n              </button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"table-footer\">Showing 1-{{learners.length}} of {{learners.length}} entries</div>\n  </div>\n\n  <!-- ========================================== -->\n  <!-- MODAL 1: VIEW LEARNER (Screen 2)           -->\n  <!-- ========================================== -->\n  <div class=\"modal-backdrop\" *ngIf=\"showViewModal\">\n    <div class=\"modal-dialog large-modal\" style=\"max-width: 800px;\">\n      <div class=\"modal-header bg-info text-white\">\n        <h5 class=\"modal-title\">Learner Admissions Details</h5>\n        <button type=\"button\" class=\"btn-close-white\" (click)=\"closeModals()\">\u2715</button>\n      </div>\n\n      <div class=\"modal-body pdf-view\" id=\"printable-learner\">\n        <!-- Header -->\n        <div class=\"text-center mb-4\">\n          <img src=\"assets/kenya-coat-of-arms.png\" height=\"80\" alt=\"Coat of Arms\">\n          <h4 class=\"mt-3 fw-bold\">Admissions Office</h4>\n          <p class=\"text-danger\">Learner Summary Admissions Form</p>\n        </div>\n\n        <!-- (A) Learner Details -->\n        <h6 class=\"section-title\">(A) LEARNER DETAILS</h6>\n        <div class=\"details-grid\">\n          <div class=\"detail-row\"><span>First Name</span>: {{ selectedLearner?.firstName }}</div>\n          <div class=\"detail-row\"><span>Middle Name</span>: {{ selectedLearner?.middleName || '' }}</div>\n          <div class=\"detail-row\"><span>Last Name</span>: {{ selectedLearner?.lastName }}</div>\n          <div class=\"detail-row\"><span>Country of Residence</span>: Kenya</div>\n          <div class=\"detail-row\"><span>County</span>: {{ selectedLearner?.county }}</div>\n          <div class=\"detail-row\"><span>Sub County</span>: {{ selectedLearner?.subCounty }}</div>\n          <div class=\"detail-row\"><span>Location of Birth</span>: {{ selectedLearner?.locationOfBirth || '' }}</div>\n          <div class=\"detail-row\"><span>KNEC Assessment Number</span>: {{ selectedLearner?.knecAssessmentNumber || '' }}</div>\n          <div class=\"detail-row\"><span>Learner Interest</span>: {{ selectedLearner?.learnerInterest || '' }}</div>\n          <div class=\"detail-row\"><span>Medical Condition</span>: {{ selectedLearner?.medicalCondition || '' }}</div>\n          <div class=\"detail-row\"><span>Religion</span>: {{ selectedLearner?.religion || '' }}</div>\n          <div class=\"detail-row\"><span>Unique Learner Identifier</span>: {{ selectedLearner?.uli }}</div>\n        </div>\n\n        <!-- Biographical Info -->\n        <h6 class=\"section-title\">Biographical Information</h6>\n        <div class=\"details-grid\">\n          <div class=\"detail-row\"><span>Gender</span>: {{ selectedLearner?.gender }}</div>\n          <div class=\"detail-row\"><span>Date of Birth</span>: {{ selectedLearner?.dateOfBirth }}</div>\n          <div class=\"detail-row\"><span>Orphan</span>: {{ selectedLearner?.isOrphan ? 'YES' : 'NO' }}</div>\n          <div class=\"detail-row\"><span>SNE/disability</span>: {{ selectedLearner?.isSne ? 'YES' : 'NO' }}</div>\n          <div class=\"detail-row\"><span>Identification Doc Type</span>: {{ selectedLearner?.identificationDocumentType }}</div>\n          <div class=\"detail-row\"><span>ID / Birth Cert Number</span>: {{ selectedLearner?.birthCertificateNumber }}</div>\n          <div class=\"detail-row\"><span>Grade</span>: {{ selectedLearner?.grade }}</div>\n          <div class=\"detail-row\"><span>Boarding Status</span>: {{ selectedLearner?.boardingStatus }}</div>\n        </div>\n\n        <!-- (B) Parent/Guardian Details -->\n        <h6 class=\"section-title\">(B) Parent/Guardian Details</h6>\n        <div class=\"details-grid guardian-box\">\n          <div class=\"detail-row\"><span>Parent Name</span>: {{ selectedLearner?.parentFirstName }} {{ selectedLearner?.parentLastName }}</div>\n          <div class=\"detail-row\"><span>Relationship</span>: {{ selectedLearner?.parentRelationship }}</div>\n          <div class=\"detail-row\"><span>National ID</span>: {{ selectedLearner?.parentNationalId }}</div>\n          <div class=\"detail-row\"><span>Mobile Number</span>: {{ selectedLearner?.parentMobileNo }}</div>\n          <div class=\"detail-row\"><span>Email</span>: {{ selectedLearner?.parentEmailId }}</div>\n        </div>\n      </div>\n\n      <div class=\"modal-footer\">\n        <button class=\"btn-danger\" (click)=\"closeModals()\">Close</button>\n        <button class=\"btn-outline-red\" onclick=\"window.print()\">Download</button>\n      </div>\n    </div>\n  </div>\n\n  <!-- ========================================== -->\n  <!-- MODAL 2: EDIT LEARNER (Screen 3)           -->\n  <!-- ========================================== -->\n  <div class=\"modal-backdrop\" *ngIf=\"showEditModal\">\n    <div class=\"modal-dialog large-modal\">\n      <div class=\"modal-header bg-info text-white\">\n        <h5 class=\"modal-title\">Edit Learner Details</h5>\n        <button type=\"button\" class=\"btn-close-white\" (click)=\"closeModals()\">\u2715</button>\n      </div>\n\n      <div class=\"modal-body scrollable-body\">\n        <form>\n          <!-- GRADE & KNEC -->\n          <h6 class=\"text-danger\">Grade Details</h6>\n          <div class=\"row\">\n            <div class=\"col-md-6 form-group\">\n              <label>Grade Level *</label>\n              <select class=\"form-control\" [(ngModel)]=\"editData.grade\" name=\"grade\">\n                <option value=\"Grade 7\">Grade 7</option>\n                <option value=\"Grade 8\">Grade 8</option>\n                <option value=\"Grade 9\">Grade 9</option>\n                <option value=\"Grade 10\">Grade 10</option>\n                <option value=\"Grade 11\">Grade 11</option>\n                <option value=\"Grade 12\">Grade 12</option>\n              </select>\n            </div>\n            <div class=\"col-md-6 form-group\">\n              <label>KNEC Assessment Number *</label>\n              <input type=\"text\" class=\"form-control\" [(ngModel)]=\"editData.knecAssessmentNumber\" name=\"knec\">\n            </div>\n          </div>\n\n          <!-- PERSONAL INFO -->\n          <h6 class=\"text-danger mt-4\">Personal Information</h6>\n          <div class=\"row\">\n            <div class=\"col-md-4 form-group\">\n              <label>First Name *</label>\n              <input type=\"text\" class=\"form-control\" [(ngModel)]=\"editData.firstName\" name=\"fname\">\n            </div>\n            <div class=\"col-md-4 form-group\">\n              <label>Middle Name</label>\n              <input type=\"text\" class=\"form-control\" [(ngModel)]=\"editData.middleName\" name=\"mname\">\n            </div>\n            <div class=\"col-md-4 form-group\">\n              <label>Last Name *</label>\n              <input type=\"text\" class=\"form-control\" [(ngModel)]=\"editData.lastName\" name=\"lname\">\n            </div>\n          </div>\n\n          <div class=\"row mt-2\">\n            <div class=\"col-md-6 form-group\">\n              <label>Learner Interests</label>\n              <input type=\"text\" class=\"form-control\" [(ngModel)]=\"editData.learnerInterest\" name=\"interest\">\n            </div>\n            <div class=\"col-md-6 form-group\">\n              <label>Medical Condition</label>\n              <input type=\"text\" class=\"form-control\" [(ngModel)]=\"editData.medicalCondition\" name=\"medical\">\n            </div>\n          </div>\n\n          <!-- IDENTIFICATION (Highlighting the 18+ logic) -->\n          <h6 class=\"text-danger mt-4\">Citizenship Information</h6>\n          <div class=\"row\">\n            <div class=\"col-md-6 form-group\">\n              <label>Identification Document Type</label>\n              <select class=\"form-control\" [(ngModel)]=\"editData.identificationDocumentType\" name=\"idtype\">\n                <option value=\"Birth Certificate\">Birth Certificate</option>\n                <option value=\"National ID\">National ID (For 18+)</option>\n              </select>\n            </div>\n            <div class=\"col-md-6 form-group\">\n              <label>Document Number</label>\n              <input type=\"text\" class=\"form-control\" [(ngModel)]=\"editData.birthCertificateNumber\" name=\"docnum\">\n            </div>\n          </div>\n\n          <!-- GUARDIAN (READ ONLY) -->\n          <h6 class=\"text-muted mt-5\">Parent/Guardian Details (Read Only)</h6>\n          <div class=\"read-only-box\">\n            <p><strong>Name:</strong> {{ editData.parentFirstName }} {{ editData.parentLastName }}</p>\n            <p><strong>ID:</strong> {{ editData.parentNationalId }}</p>\n            <p><strong>Mobile:</strong> {{ editData.parentMobileNo }}</p>\n            <p class=\"text-muted small\">Guardian details cannot be changed here. Contact the system administrator.</p>\n          </div>\n\n        </form>\n      </div>\n\n      <div class=\"modal-footer\">\n        <button class=\"btn-danger\" (click)=\"closeModals()\">Cancel</button>\n        <button class=\"btn-primary\" (click)=\"saveLearner()\">Save Changes</button>\n      </div>\n    </div>\n  </div>\n</div>\n", styles: ["/* --- Base --- */\r\n.page-container { padding: 2rem; background: #f8f9fa; min-height: 100vh; font-family: system-ui, sans-serif; }\r\n.page-header { border-bottom: 1px solid #e0e0e0; padding-bottom: 1rem; margin-bottom: 2rem; }\r\n.page-header h2 { font-size: 1.5rem; font-weight: 700; color: #00b4d8; margin: 0; }\r\n\r\n/* --- Top Controls --- */\r\n.top-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }\r\n.role-selector { display: flex; align-items: center; gap: 10px; }\r\n.role-selector select { width: 200px; background: #e9ecef; border: none; padding: 0.5rem; border-radius: 6px; }\r\n.action-buttons { display: flex; gap: 10px; }\r\n\r\n/* --- Table --- */\r\n.table-section { background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }\r\n.table-search-row { display: flex; justify-content: flex-end; margin-bottom: 1rem; }\r\n.search-input { width: 300px; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; }\r\n.custom-table { width: 100%; border-collapse: collapse; white-space: nowrap; }\r\n.custom-table thead { background: #00b4d8; color: white; }\r\n.custom-table th, .custom-table td { padding: 0.8rem 1rem; text-align: left; font-size: 0.9rem; border-right: 1px solid #eee; border-bottom: 1px solid #eee; }\r\n.custom-table tbody tr:hover { background: #f8f9fa; }\r\n.table-footer { margin-top: 1rem; font-size: 0.9rem; color: #555; }\r\n\r\n.status-text { text-transform: capitalize; margin-right: 5px; }\r\n.edit-icon { color: #00b4d8; cursor: pointer; font-size: 0.8rem;}\r\n\r\n/* --- Buttons --- */\r\n.btn-outline-red { background: #fff; border: 1px solid #dc3545; color: #dc3545; padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; transition: 0.2s; font-size: 0.9rem;}\r\n.btn-outline-red:hover { background: #dc3545; color: #fff; }\r\n.btn-danger { background: #dc143c; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 4px; cursor: pointer; }\r\n.btn-primary { background: #00b4d8; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 4px; cursor: pointer; }\r\n\r\n/* --- Modals --- */\r\n.modal-backdrop { position: fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1050; }\r\n.modal-dialog { background:#fff; border-radius:8px; box-shadow:0 4px 20px rgba(0,0,0,0.15); display:flex; flex-direction:column; max-height:90vh; width:100%; overflow:hidden;}\r\n.large-modal { max-width: 900px; }\r\n.modal-header { background: #00b4d8; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }\r\n.btn-close-white { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }\r\n.modal-body { padding: 2rem; overflow-y: auto; }\r\n.modal-footer { padding: 1rem 1.5rem; border-top: 1px solid #eee; display: flex; justify-content: flex-end; gap: 10px; }\r\n\r\n/* --- Print/View Modal Specific (Screen 2) --- */\r\n.pdf-view { padding: 2rem 4rem; color: #333; }\r\n.section-title { border-bottom: 1px dashed #999; padding-bottom: 0.5rem; margin-top: 1.5rem; font-weight: 700; font-size: 1rem; }\r\n.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 2rem; margin-top: 1rem; }\r\n.detail-row { font-size: 0.9rem; display: flex; }\r\n.detail-row span { width: 180px; font-weight: 500; }\r\n.guardian-box { background: #f8f9fa; padding: 1rem; border-radius: 8px; border: 1px solid #eee; }\r\n\r\n/* --- Edit Modal Specific (Screen 3) --- */\r\n.form-group { margin-bottom: 1rem; }\r\n.form-group label { font-size: 0.85rem; color: #555; font-weight: 600; margin-bottom: 0.3rem; display: block; }\r\n.form-control { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid #ccc; border-radius: 6px; background: #f8f9fa; }\r\n.form-control:focus { border-color: #00b4d8; outline: none; background: #fff;}\r\n.read-only-box { background: #e9ecef; padding: 1rem; border-radius: 6px; border: 1px solid #dee2e6; font-size: 0.9rem; }"] }]
+    }], null, null); })();
+(() => { (typeof ngDevMode === "undefined" || ngDevMode) && i0.ɵsetClassDebugInfo(LearnerAdmission, { className: "LearnerAdmission", filePath: "app/pages/learner-admission/learner-admission.ts", lineNumber: 16 }); })();

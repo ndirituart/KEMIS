@@ -64,7 +64,7 @@ export class LearnersRegisteredSubCounty implements OnInit {
 
     this.http.get<any[]>(url).subscribe({
       next: (res) => {
-        console.log('✅ Data received from backend:', res); // Check this!
+        console.log(' Data received from backend:', res); // Check this!
         
         this.allLearners = res.map(learner => ({
           ...learner,

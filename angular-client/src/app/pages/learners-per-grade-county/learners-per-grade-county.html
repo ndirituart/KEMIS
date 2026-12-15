@@ -168,6 +168,7 @@
           </div>
 
           <!-- Data Table Wrapper -->
+          @let visibleLearners = learners | search: tableSearch : 'sNo uli indexNo firstName middleName lastName institution grade gender sneStatus sneType age createdDate createdBy constituency';
           <div class="table-responsive">
             <table #exportTable class="custom-table">
               <thead>
@@ -191,7 +192,7 @@
               </thead>
               <tbody>
                 <!-- Using the custom search pipe here -->
-                <tr *ngFor="let learner of learners | search: tableSearch : 'sNo uli indexNo firstName middleName lastName institution grade gender sneStatus sneType age createdDate createdBy constituency'">
+                <tr *ngFor="let learner of visibleLearners">
                   <td class="text-center">{{ learner.sNo }}</td>
                   <td>{{ learner.uli }}</td>
                   <td>{{ learner.indexNo }}</td>
@@ -214,7 +215,7 @@
 
           <!-- Pagination / Footer Info -->
           <div class="table-footer">
-            <span>Showing 1-25 of 2653 entries</span>
+            <span>Showing {{ visibleLearners.length }} of {{ learners.length }} entries</span>
           </div>
 
         </div>

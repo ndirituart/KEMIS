@@ -38,7 +38,7 @@ export class OrphanLearnersSubCounty implements OnInit {
 
     this.http.get<any[]>(url).subscribe({
       next: (res) => {
-        console.log('✅ Data received:', res); // DEBUG: Check if data arrives
+        console.log(' Data received:', res); // DEBUG: Check if data arrives
         this.allLearners = res;
         this.learners = [...this.allLearners];
         this.cdr.detectChanges();

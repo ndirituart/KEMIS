@@ -6,11 +6,12 @@ import { HttpClient } from '@angular/common/http';
 // import { SearchPipe } from '../../pipes/search.pipe';
 // import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NotificationService } from '../../services/notifications.service';
+import { SearchPipe } from '../../pipes/search.pipe';
 
 @Component({
   selector: 'app-learners-registered-sub-county',
   standalone: true,
-  imports: [CommonModule, FormsModule,],
+  imports: [CommonModule, FormsModule, SearchPipe],
   templateUrl: './learners-registered-sub-county.html',
   styleUrl: './learners-registered-sub-county.css'
 })
@@ -40,6 +41,8 @@ export class LearnersRegisteredSubCounty implements OnInit {
   // --- Live Data ---
   allLearners: any[] = [];
   learners: any[] = [];
+subCounties: any;
+download: any;
 
   ngOnInit() {
     // Get the SubCounty from LocalStorage || 'Embakasi'
@@ -53,7 +56,7 @@ export class LearnersRegisteredSubCounty implements OnInit {
     //The issue all this time was a typo "subcounty" instead of "subCounty"
     const subCounty = localStorage.getItem('subCounty');
     const searchSubCounty = subCounty ? subCounty.trim() : 'Embakasi';
-    
+
     console.log(' Logged in SCDE SubCounty:', searchSubCounty);
 //Maybe the issue is upeerlower case, let me retest
     const url = `http://localhost:5215/api/Learners/subCounty/${encodeURIComponent(searchSubCounty)}`;
@@ -62,7 +65,7 @@ export class LearnersRegisteredSubCounty implements OnInit {
     this.http.get<any[]>(url).subscribe({
       next: (res) => {
         console.log(' Data received from backend:', res); //For error loggin on Inspect
-        
+
         this.allLearners = res.map(learner => ({
           ...learner,
           age: this.calculateAge(learner.dateOfBirth)
@@ -72,7 +75,7 @@ export class LearnersRegisteredSubCounty implements OnInit {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.error(' Backend Error:', err); 
+        console.error(' Backend Error:', err);
         this.notification.showError(`Failed to load learners for ${searchSubCounty}.`);
       }
     });

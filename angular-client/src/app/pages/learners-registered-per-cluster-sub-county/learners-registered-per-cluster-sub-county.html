@@ -1,9 +1,125 @@
 <div class="page-container">
-  
-  <!-- Page Title -->
   <div class="page-header">
-    <h2>Learners Registered per Cluster in Sub County</h2>
+    <h2>Learners Registered Per Cluster (Sub-County)</h2>
   </div>
 
-  <app-learner-report mode="clusterSubCounty" />
+  <!-- Filters Section -->
+  <div class="filter-section">
+    <div class="filter-grid">
+      
+      <!-- Institution Level -->
+      <div class="filter-group">
+        <label>Institution Level</label>
+        <select class="form-select" [(ngModel)]="filter.institutionLevel">
+          <option *ngFor="let level of institutionLevels" [value]="level">{{ level }}</option>
+        </select>
+      </div>
+
+      <!-- Cluster -->
+      <div class="filter-group">
+        <label>Select Cluster</label>
+        <select class="form-select" [(ngModel)]="filter.cluster">
+          <option *ngFor="let cluster of clusters" [value]="cluster">{{ cluster }}</option>
+        </select>
+      </div>
+
+      <!-- From Date -->
+      <div class="filter-group">
+        <label>From</label>
+        <input type="date" class="form-control" [(ngModel)]="filter.fromDate">
+      </div>
+
+      <!-- To Date -->
+      <div class="filter-group">
+        <label>To</label>
+        <input type="date" class="form-control" [(ngModel)]="filter.toDate">
+      </div>
+
+      <!-- County (Locked to SCDE's county) -->
+      <div class="filter-group">
+        <label>County</label>
+        <select class="form-select bg-light" [(ngModel)]="filter.county">
+          <option *ngFor="let county of counties" [value]="county">{{ county }}</option>
+        </select>
+      </div>
+
+      <!-- Subcounty (Locked to SCDE's subcounty) -->
+      <div class="filter-group">
+        <label>Subcounty</label>
+        <select class="form-select bg-light" [(ngModel)]="filter.subCounty">
+          <option *ngFor="let sub of subCounties" [value]="sub">{{ sub }}</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-row">
+      <button class="btn-download" (click)="onDownload()">
+        Download <i class="bi bi-caret-down-fill ms-1"></i>
+      </button>
+      <button class="btn-search" (click)="onSearch()">
+        Search
+      </button>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="table-section">
+    <div class="table-search-row">
+      <input type="text" class="form-control search-input" placeholder="Search" [(ngModel)]="tableSearch">
+    </div>
+
+    @let visibleLearners = learners | search: tableSearch;
+    <div class="table-responsive" *ngIf="learners.length > 0; else noDataTpl">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>S. No</th>
+            <th>Unique Learner Identifier (ULI)</th>
+            <th>KCPE/KCSE Index Number</th>
+            <th>Learner First Name</th>
+            <th>Learner Middle Name</th>
+            <th>Learner Last Name</th>
+            <th>Institution</th>
+            <th>Cluster</th>
+            <th>Grade</th>
+            <th>Gender</th>
+            <th>SNE Status</th>
+            <th>Age</th>
+            <th>Created Date</th>
+            <th>Constituency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let learner of visibleLearners; let i = index">
+            <td class="text-center">{{ i + 1 }}</td>
+            <td>{{ learner.uli }}</td>
+            <td>{{ learner.knecAssessmentNumber }}</td>
+            <td>{{ learner.firstName }}</td>
+            <td>{{ learner.middleName }}</td>
+            <td>{{ learner.lastName }}</td>
+            <td>{{ learner.institutionName }}</td>
+            <td>
+              <span class="badge-cluster">{{ learner.cluster || 'Unassigned' }}</span>
+            </td>
+            <td>{{ learner.grade }}</td>
+            <td>{{ learner.gender }}</td>
+            <td>{{ learner.isSne ? 'YES' : 'NO' }}</td>
+            <td>{{ learner.age }}</td>
+            <td>{{ learner.createdAt | date:'dd-MM-yyyy' }}</td>
+            <td>{{ learner.constituency }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #noDataTpl>
+      <div class="no-data-message">No Records to display</div>
+    </ng-template>
+
+    <div class="table-footer">
+      <span>Showing {{ visibleLearners.length }} of {{ learners.length }} entries</span>
+    </div>
+  </div>
 </div>

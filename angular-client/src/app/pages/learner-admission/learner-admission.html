@@ -24,6 +24,7 @@
       <input type="text" class="search-input" placeholder="Search" [(ngModel)]="tableSearch">
     </div>
 
+    @let visibleLearners = learners | search: tableSearch : 'uli identificationDocumentType knecAssessmentNumber birthCertificateNumber firstName middleName lastName grade createdAt status';
     <div class="table-responsive">
       <table class="custom-table">
         <thead>
@@ -42,7 +43,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let learner of learners | search: tableSearch : 'uli identificationDocumentType knecAssessmentNumber birthCertificateNumber firstName middleName lastName grade createdAt status'; let i = index">
+          <tr *ngFor="let learner of visibleLearners; let i = index">
             <td>{{ i + 1 }}</td>
             <td>{{ learner.uli }}</td>
             <td>{{ learner.identificationDocumentType }}</td>
@@ -67,7 +68,7 @@
         </tbody>
       </table>
     </div>
-    <div class="table-footer">Showing 1-{{learners.length}} of {{learners.length}} entries</div>
+    <div class="table-footer">Showing {{ visibleLearners.length }} of {{ learners.length }} entries</div>
   </div>
 
   <!-- ========================================== -->

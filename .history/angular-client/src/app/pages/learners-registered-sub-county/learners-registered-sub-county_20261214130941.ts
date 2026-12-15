@@ -56,15 +56,15 @@ export class LearnersRegisteredSubCounty implements OnInit {
     // Fallback just in case, but let's log it
     const searchSubCounty = subCounty ? subCounty.trim() : 'Embakasi';
     
-    console.log('🔥 Logged in SCDE SubCounty:', searchSubCounty);
+    console.log(' Logged in SCDE SubCounty:', searchSubCounty);
 
     // 2. Build the URL (we use encodeURIComponent to handle spaces correctly)
     const url = `http://localhost:5215/api/Learners/subCounty/${encodeURIComponent(searchSubCounty)}`;
-    console.log('🔥 Fetching from URL:', url);
+    console.log(' Fetching from URL:', url);
 
     this.http.get<any[]>(url).subscribe({
       next: (res) => {
-        console.log('✅ Data received from backend:', res); // Check this!
+        console.log(' Data received from backend:', res); // Check this!
         
         this.allLearners = res.map(learner => ({
           ...learner,
@@ -75,7 +75,7 @@ export class LearnersRegisteredSubCounty implements OnInit {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        // 🔥 THIS is where the error is hidden. Let's print it to the console!
+        //  THIS is where the error is hidden. Let's print it to the console!
         console.error(' Backend Error:', err); 
         this.notification.showError(`Failed to load learners for ${searchSubCounty}.`);
       }

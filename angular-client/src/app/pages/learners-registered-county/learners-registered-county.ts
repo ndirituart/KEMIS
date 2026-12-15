@@ -6,11 +6,12 @@ import { HttpClient } from '@angular/common/http';
 // import { SearchPipe } from '../../pipes/search.pipe';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NotificationService } from '../../services/notifications.service';
+import { SearchPipe } from '../../pipes/search.pipe';
 
 @Component({
   selector: 'app-learners-registered-county',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive, SearchPipe],
   templateUrl: './learners-registered-county.html',
   styleUrl: './learners-registered-county.css'
 })
@@ -43,6 +44,7 @@ export class LearnersRegisteredCounty implements OnInit {
   // --- Pagination ---
   currentPage = 1;
   pageSize = 25;
+download: any;
 
   get startEntry(): number {
     if (this.learners.length === 0) return 0;
@@ -69,7 +71,7 @@ export class LearnersRegisteredCounty implements OnInit {
 
   fetchLearners() {
     const url = `http://localhost:5215/api/Learners/county/${encodeURIComponent(this.filter.county)}`;
-    console.log('Fetching learners from:', url); 
+    console.log('Fetching learners from:', url);
 
     this.http.get<any[]>(url).subscribe({
       next: (res) => {
