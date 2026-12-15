@@ -4,11 +4,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { NotificationService } from '../../services/notifications.service';
+import { SearchPipe } from '../../pipes/search.pipe';
 
 @Component({
   selector: 'app-orphan-learners-sub-county',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SearchPipe],
   templateUrl: './orphan-learners-sub-county.html',
   styleUrl: './orphan-learners-sub-county.css'
 })
@@ -31,14 +32,13 @@ export class OrphanLearnersSubCounty implements OnInit {
 
   fetchOrphanLearners(subCounty: string | null) {
     // This URL imesumbua aki woi
-    const cleanSubCounty = (subCounty || 'Embakasi').trim(); 
-    
+    const cleanSubCounty = (subCounty || 'Embakasi').trim();
+
     const url = `http://localhost:5215/api/Learners/subCounty/${encodeURIComponent(cleanSubCounty)}/orphans`;
     console.log(' Fetching from URL:', url); // DEBUG: Check if URL is correct in the console
 
     this.http.get<any[]>(url).subscribe({
       next: (res) => {
-        console.log(' Data received:', res); // DEBUG: Check if data arrives
         this.allLearners = res;
         this.learners = [...this.allLearners];
         this.cdr.detectChanges();
@@ -52,7 +52,7 @@ export class OrphanLearnersSubCounty implements OnInit {
 
   onSearch() {
     let filtered = this.allLearners;
-    
+
     if (this.filter.grade !== 'All') {
       filtered = filtered.filter(l => l.grade === this.filter.grade);
     }
@@ -62,7 +62,7 @@ export class OrphanLearnersSubCounty implements OnInit {
     if (this.filter.toDate) {
       filtered = filtered.filter(l => new Date(l.createdAt) <= new Date(this.filter.toDate));
     }
-    
+
     this.learners = filtered;
     this.cdr.detectChanges();
   }

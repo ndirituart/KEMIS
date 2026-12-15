@@ -364,7 +364,14 @@ public class LearnersController : ControllerBase
         var subCounty = profile.subCounty.Trim().ToLowerInvariant();
         var query = _context.Learners.Where(l => l.isOrphan && l.status == "active"
             && l.county.Trim().ToLower() == county && l.subCounty.Trim().ToLower() == subCounty);
-        return await LearnerReport(query, ct);
+        var rows = await query.OrderBy(l => l.learnerId)
+            .Select(l => new
+            {
+                l.learnerId, l.uli, l.institutionName, l.firstName, l.lastName, l.grade, l.gender,
+                l.parentRelationship, l.parentFirstName, l.parentLastName,
+                parentMobileNumber = l.parentMobileNo, l.parentEmailId, l.status, l.createdAt
+            }).ToListAsync(ct);
+        return Ok(rows);
     }
 
     private async Task<IActionResult> LearnerReport(IQueryable<Learner> query, CancellationToken ct)
