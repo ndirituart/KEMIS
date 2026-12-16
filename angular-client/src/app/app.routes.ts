@@ -34,10 +34,12 @@ import { LearnersRegisteredCounty } from './pages/learners-registered-county/lea
 import { PendingInstitutionCounty } from './pages/pending-institution-county/pending-institution-county';
 import { InstitutionsOnboardedPerCluster } from './pages/institutions-onboarded-per-cluster/institutions-onboarded-per-cluster';
 import { LearnersRegisteredPerCluster } from './pages/learners-registered-per-cluster/learners-registered-per-cluster';
+import { LearnerTransferApprovals } from './pages/learner-transfer-approvals/learner-transfer-approvals';
 // 3. System User SCDE and their child routes
 import { SubCountyEducation } from './pages/sub-county-education/sub-county-education';
 import { InstitutionsRegisteredSubCounty } from './pages/institutions-registered-sub-county/institutions-registered-sub-county';
-//  import { LearnersPerGradeSubCounty } from './pages/learners-per-grade-sub-county/learners-per-grade-sub-county';
+import { LearnerTransferAppeal } from './pages/learner-transfer-appeal/learner-transfer-appeal';
+//import { LearnersPerGradeSubCounty } from './pages/learners-per-grade-sub-county/learners-per-grade-sub-county';
 import { LearnersRegisteredSubCounty } from './pages/learners-registered-sub-county/learners-registered-sub-county';
 import { PendingInstitutionsSubCounty } from './pages/pending-institutions-sub-county/pending-institutions-sub-county';
 import { InstitutionOnboardedPerClusterSubCounty } from './pages/institution-onboarded-per-cluster-sub-county/institution-onboarded-per-cluster-sub-county';
@@ -57,7 +59,7 @@ import { schoolDashboardGuard } from './guards/school-dashboard/school-dashboard
 import { subCountyQAGuard } from './guards/subcounty-qualityassurance/sub-county-qa-guard';
 /// Import Layouts
 import { HoiLayout } from './layout/hoi-layout/hoi-layout';
-// import { CdeLayoutComponent } from '../layouts/cde-layout/cde-layout.';
+import { CdeLayout } from './layout/cde-layout/cde-layout';
 import { ScdeLayout } from '../app/layout/scde-layout/scde-layout';
 import { ScqasoLayout } from './layout/scqaso-layout/scqaso-layout';
 // import { AdminLayoutComponent } from '../layouts/admin-layout/admin-layout';
@@ -106,15 +108,27 @@ export const routes: Routes = [
   },
 
   //CDE children pages
-  { path: 'county-education', redirectTo: 'cde', pathMatch: 'full' },
-  { path: 'cde', component: CountyEducation, canActivate:[cDEGuard], data:{ allowedRoles: 'County Director of Education (CDE)'} },
-  { path: 'institution-registered-county', component: InstitutionRegisteredCounty,canActivate:[cDEGuard], data:{ allowedRoles: 'County Director of Education (CDE)'} },
-  { path: 'learners-per-grade-county', component: LearnersPerGradeCounty, canActivate:[cDEGuard], data:{ allowedRoles: 'County Director of Education (CDE)'} },
-  { path: 'learners-registered-county', component: LearnersRegisteredCounty, canActivate:[cDEGuard], data:{ allowedRoles: 'County Director of Education (CDE)'} },
-  { path: 'pending-institution-county', component: PendingInstitutionCounty, canActivate: [cDEGuard], data: { allowedRoles: 'County Director of Education (CDE)' } },
-  { path: 'institutions-onboarded-per-cluster', component: InstitutionsOnboardedPerCluster, canActivate: [cDEGuard], data: { allowedRoles: 'County Director of Education (CDE)' } },
-  { path: 'learners-registered-per-cluster', component: LearnersRegisteredPerCluster, canActivate: [cDEGuard], data: { allowedRoles: 'County Director of Education (CDE)' } },
-//SCDE Children pages
+  {
+    path: 'cde', //Prefix!
+    component: CdeLayout,
+    canActivate: [cDEGuard],
+    data: { allowedRoles: ['County Director of Education (CDE)'] },
+    children: [
+      // Show the CDE dashboard when opening /cde.
+      { path: '', redirectTo: 'cde', pathMatch: 'full' },
+      { path: 'cde', component: CountyEducation },
+      { path: 'institution-registered-county', component: InstitutionRegisteredCounty },
+      { path: 'learners-per-grade-county', component: LearnersPerGradeCounty },
+      { path: 'learners-registered-county', component: LearnersRegisteredCounty },
+      { path: 'pending-institution-county', component: PendingInstitutionCounty },
+      { path: 'institutions-onboarded-per-cluster', component: InstitutionsOnboardedPerCluster },
+      { path: 'learners-registered-per-cluster', component: LearnersRegisteredPerCluster },
+      { path: 'learner-transfer-approvals', component: LearnerTransferApprovals },
+      { path: 'learner-transfer-appeal', component: LearnerTransferAppeal }
+    ],
+  },
+  
+  //SCDE Children pages
   {
     path: 'scde', //Prefix!
     component: ScdeLayout,
@@ -131,6 +145,8 @@ export const routes: Routes = [
       { path: 'institutions-onboarded-per-cluster-sub-county', component: InstitutionOnboardedPerClusterSubCounty },
       { path: 'learners-registered-per-cluster-sub-county', component: LearnersRegisteredPerClusterSubCounty },
       { path: 'orphan-learners-sub-county', component: OrphanLearnersSubCounty },
+      { path: 'learner-transfer-approvals', component: LearnerTransferApprovals },
+      { path: 'learner-transfer-appeal', component: LearnerTransferAppeal},
     ],
   },
   //SCQASO Children Pages

@@ -1,14 +1,12 @@
-import { UserMenu } from '../../components/user-menu/user-menu';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-county-education',
   standalone: true,
-  imports: [UserMenu, CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './county-education.html',
   styleUrl: './county-education.css'
 })

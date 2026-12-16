@@ -1,101 +1,7 @@
-<div class="dashboard-wrapper">
+<div class="page-container">
 
-  <!-- SIDEBAR           -->
-   <aside class="sidebar">
-    <div class="sidebar-logo">
-  <img *ngIf="dashboardData.county && dashboardData.county !== 'Loading...'"
-       [src]="'assets/counties/' + dashboardData.county.toLowerCase() + '.png'"
-       alt="County Logo"
-       onerror="this.src='assets/counties/default.png'" />
-</div>
-        <nav class="sidebar-nav">
-      <!-- 1. Dashboard (Default) -->
-      <a class="nav-item active" routerLink="/cde">
-        <i class="bi bi-grid-fill"></i>
-        <span>Dashboard</span>
-      </a>
-
-      <!-- 2. Menu Search (Will just do a search tab instead) -->
-      <a class="nav-item">
-        <i class="bi bi-search"></i>
-        <span>Menu Search</span>
-      </a>
-
-      <!-- 3. KEMIS Reports-->
-      <div class="nav-parent has-children">
-        <a class="nav-item">
-          <i class="bi bi-clipboard-check"></i>
-          <span>KEMIS Reports</span>
-        </a>
-        <ul class="nav-children">
-         <li><a href="/institution-registered-county">Institutions onboarded in the County</a></li>
-          <li><a href="/learners-registered-county">Learner list in the County</a></li>
-          <li><a href="/learners-per-grade-county">Learners Per Grade in the County</a></li>
-          <li><a href="/pending-institution-county">Pending Institutions onboarding</a></li>
-          <li><a href="/institutions-onboarded-per-cluster"> Institution Onboarding per Cluster</a></li>
-          <li><a href="/learners-registered-per-cluster">Learners Registered Per Cluster</a></li>
-        </ul>
-      </div>
-       <!-- 4. Registration -->
-      <div class="nav-parent has-children">
-        <a class="nav-item">
-          <i class="bi bi-pencil-square"></i>
-          <span>Registration</span>
-        </a>
-        <ul class="nav-children">
-          <li><a href="#">Institution Approval</a></li>
-          <li><a href="#">Learner Transfer approval</a></li>
-          <li><a href="#">Learner Transfer Appeal</a></li>
-          <li><a routerLink="/sign-up">System Admin User Registration</a></li>
-          <li><a href="#">Certificate Issuance recommendation</a></li>
-          <li><a href="#">Institution Details Update Approval</a></li>
-          <li><a href="#">Institution Email Update</a></li>
-        </ul>
-      </div>
-      <!--5.  Escalations from SCDE -->
-      <a class="nav-item text-danger mt-4">
-        <i class="bi bi-book"></i>
-        <span>Escalations</span>
-      </a>
-
-      <!--6. User Manual-->
-      <a class="nav-item text-danger mt-4">
-        <i class="bi bi-book"></i>
-        <span>User Manual</span>
-      </a>
-    </nav>
-  </aside>
-
-  <!-- MAIN CONTENT AREA -->
-  <main class="main-content">
-
-    <!-- Top Header -->
-    <header class="top-header">
-      <div class="header-left">
-        <button class="back-btn"><i class="bi bi-chevron-left"></i></button>
-        <!-- The text "nation" is cut off in the screenshot, likely part of "Onboarding Nation" or similar
-        <span class="header-text">nation</span> -->
-      </div>
-
-      <div class="header-right">
-        <!-- New Dropdowns -->
-        <select class="form-select header-select" [(ngModel)]="selectedLevel">
-          <option value="Junior School">Junior School</option>
-          <option value="Primary School">Primary School</option>
-          <option value="Secondary School">Secondary School</option>
-        </select>
-        <select class="form-select header-select" [(ngModel)]="selectedSubCounty">
-          <option value="" disabled selected>▼ Select Sub-County</option>
-          <!--Collects Subcounty based on County -->
-          <option *ngFor="let subCounty of subCounty" [value]="subCounty">
-            {{ subCounty }}
-          </option>
-        </select>
-
-        <app-user-menu></app-user-menu>
-      </div>
-    </header>
-
+  <!-- Page Title -->
+    <div class="page-title">
     <!-- Page Content -->
     <div class="content-body">
 
@@ -248,5 +154,4 @@
 
       </div>
     </div>
-  </main>
 </div>

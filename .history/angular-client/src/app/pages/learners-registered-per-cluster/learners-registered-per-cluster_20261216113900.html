@@ -1,0 +1,133 @@
+<!-- Page Content -->
+<div class="page-container">
+      <div class="page-header">
+        <h2>Learners Registered Per Cluster in County</h2>
+      </div>
+
+      <!-- Filters Section -->
+      <div class="filter-section">
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label>Institution Level</label>
+            <select class="form-select" [(ngModel)]="filter.institutionLevel">
+              <option *ngFor="let level of institutionLevels" [value]="level">{{ level }}</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Sub County</label>
+            <select class="form-select bg-light" [(ngModel)]="filter.subCounty">
+              <option *ngFor="let c of availableSubCounties" [value]="c">{{ c }}</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Gender</label>
+            <select class="form-select" [(ngModel)]="$any(filter).gender">
+              <option *ngFor="let gender of genders" [value]="gender">{{ gender }}</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Grade</label>
+            <select class="form-select" [(ngModel)]="$any(filter).grade">
+              <option *ngFor="let grade of grades" [value]="grade">{{ grade }}</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>From</label>
+            <input type="date" class="form-control" [(ngModel)]="filter.fromDate" />
+          </div>
+
+          <div class="filter-group">
+            <label>To</label>
+            <input type="date" class="form-control" [(ngModel)]="filter.toDate" />
+          </div>
+
+          <div class="filter-group">
+            <label for="cluster">Cluster</label>
+            <select id="cluster" class="form-select" [(ngModel)]="filter.cluster">
+              <option *ngFor="let cluster of clusters" [value]="cluster">{{ cluster }}</option>
+            </select>
+          </div>
+
+          <div class="filter-group align-end">
+            <button class="btn-search" (click)="onSearch()">Search</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button
+            class="btn-download"
+            type="button"
+            aria-haspopup="dialog"
+            (click)="download.open(exportTable, 'Learners_County')"
+          >
+            Download <i class="bi bi-caret-down-fill ms-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Table Section -->
+      <div class="table-section">
+        <div class="table-search-row">
+          <input
+            type="text"
+            class="form-control search-input"
+            placeholder="Search"
+            [(ngModel)]="tableSearch"
+          />
+        </div>
+
+        @let visibleLearners = learners | search: tableSearch;
+        <div class="table-responsive">
+          <table #exportTable class="custom-table">
+            <thead>
+              <tr>
+                <th>S. No</th>
+                <th>Unique Learner Identifier (ULI)</th>
+                <th>KCPE/KCSE Index Number</th>
+                <th>Learner First Name</th>
+                <th>Learner Middle Name</th>
+                <th>Learner Last Name</th>
+                <th>Institution</th>
+                <th>Grade</th>
+                <th>Gender</th>
+                <th>SNE Status</th>
+                <th>SNE Type</th>
+                <th>Age</th>
+                <th>Created Date</th>
+                <th>Created By</th>
+                <th>Constituency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let learner of visibleLearners; let i = index">
+                <td class="text-center">{{ i + 1 }}</td>
+                <td>{{ learner.uli }}</td>
+                <td>{{ learner.indexNo }}</td>
+                <td>{{ learner.firstName }}</td>
+                <td>{{ learner.middleName }}</td>
+                <td>{{ learner.lastName }}</td>
+                <td>{{ learner.institution }}</td>
+                <td>{{ learner.grade }}</td>
+                <td>{{ learner.gender }}</td>
+                <td>{{ learner.sneStatus }}</td>
+                <td>{{ learner.sneType }}</td>
+                <td>{{ learner.age }}</td>
+                <td>{{ learner.createdDate }}</td>
+                <td>{{ learner.createdBy }}</td>
+                <td>{{ learner.constituency }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span>Showing {{ visibleLearners.length }} of {{ learners.length }} entries</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
