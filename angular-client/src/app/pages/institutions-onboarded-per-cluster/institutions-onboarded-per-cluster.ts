@@ -1,4 +1,3 @@
-import { RouterLink } from '@angular/router';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +8,7 @@ import { NotificationService } from '../../services/notifications.service'; //po
 @Component({
   selector: 'app-institutions-onboarded-per-cluster',
   standalone: true,
-  imports: [RouterLink, CommonModule, FormsModule, SearchPipe],
+  imports: [CommonModule, FormsModule, SearchPipe],
   templateUrl: './institutions-onboarded-per-cluster.html',
   styleUrl: './institutions-onboarded-per-cluster.css'
 })

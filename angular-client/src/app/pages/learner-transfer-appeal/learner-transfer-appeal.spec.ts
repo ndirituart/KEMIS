@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LearnerTransferAppeal } from './learner-transfer-appeal';
@@ -9,6 +11,7 @@ describe('LearnerTransferAppeal', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LearnerTransferAppeal],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LearnerTransferAppeal);

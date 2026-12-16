@@ -4,14 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 // import { DownloadFormatPicker } from '../../components/download-format-picker/download-format-picker';
 // import { SearchPipe } from '../../pipes/search.pipe';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NotificationService } from '../../services/notifications.service';
 import { SearchPipe } from '../../pipes/search.pipe';
 
 @Component({
   selector: 'app-learners-registered-county',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive, SearchPipe],
+  imports: [CommonModule, FormsModule, SearchPipe],
   templateUrl: './learners-registered-county.html',
   styleUrl: './learners-registered-county.css'
 })

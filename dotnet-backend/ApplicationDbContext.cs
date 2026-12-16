@@ -40,7 +40,10 @@ public class ApplicationDbContext : DbContext
         var schools = modelBuilder.Entity<BasicEducation>().ToTable("BasicEducation");
         schools.Property(s => s.status).IsConcurrencyToken();
         schools.Property(s => s.updatedAt).IsConcurrencyToken();
-        
+
+        modelBuilder.Entity<LearnerTransfer>()
+        .Property(t => t.Version)
+        .IsRowVersion(); // Npgsql maps this to xmin    
 
 
     }

@@ -4,20 +4,16 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { SearchPipe } from '../../pipes/search.pipe';
-import { NotificationService } from '../../services/notifications.service'; //pop up notifications
-import { RouterLink, RouterLinkActive } from '@angular/router'; //nav l
-
 
 @Component({
   selector: 'app-institutions-registered-county',
   standalone: true,
-  imports: [DownloadFormatPicker, CommonModule, FormsModule, RouterLink, RouterLinkActive, SearchPipe],
+  imports: [DownloadFormatPicker, CommonModule, FormsModule, SearchPipe],
   templateUrl: './institution-registered-county.html',
   styleUrl: './institution-registered-county.css',
 })
 export class InstitutionRegisteredCounty implements OnInit {
   private http = inject(HttpClient);
-  //  private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
 
   // Filter Options

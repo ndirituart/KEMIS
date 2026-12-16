@@ -3,14 +3,11 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SearchPipe } from '../../pipes/search.pipe'; //for filtering
-import { RouterLink, RouterLinkActive } from '@angular/router'; //nav links
-
-
 
 @Component({
   selector: 'app-learners-per-grade-county',
   standalone: true,
-  imports: [DownloadFormatPicker, CommonModule, FormsModule, SearchPipe, RouterLink, RouterLinkActive ],
+  imports: [DownloadFormatPicker, CommonModule, FormsModule, SearchPipe],
   templateUrl: './learners-per-grade-county.html',
   styleUrl: './learners-per-grade-county.css'
 })

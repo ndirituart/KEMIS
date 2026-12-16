@@ -10,7 +10,8 @@ public class LearnerTransfer
     [Key]
     public int transferId { get; set; }
     public int learnerId { get; set; }
-    public Learner learner { get; set; } = null!;public int fromInstitutionId { get; set; }
+    public Learner learner { get; set; } = null!;
+    public int fromInstitutionId { get; set; }
     public BasicEducation fromInstitution { get; set; } = null!;
 
     public int toInstitutionId { get; set; }
@@ -25,6 +26,15 @@ public class LearnerTransfer
     [MaxLength(20)]
     [AllowedValues("Pending", "Approved", "Rejected")]
     public string status { get; set; } = "Pending";
+
+    [Timestamp]
+    public uint Version { get; set; }
+    public bool awaitingAcceptance { get; set; }
+    public DateTimeOffset? acceptedAt { get; set; }
+    public int? assignedToUserId { get; set; }
+    public User? assignedToUser { get; set; }
+    public string? appealReason { get; set; }
+    public List<TransferActivity> activities { get; set; } = new();
 
     public int? decidedByUserId { get; set; }
     public User? decidedByUser { get; set; }
@@ -77,4 +87,23 @@ public sealed record LearnerTransferResponse(
     string? DecidedByName,
     DateTimeOffset? DecidedAt,
     string? RequestComments,
-    string? DecisionComments);
+    string? DecisionComments,
+    bool AwaitingAcceptance,
+    DateTimeOffset? AcceptedAt,
+    string? AppealReason);
+
+[Table("TransferActivities")]
+public class TransferActivity
+{
+    [Key] public int activityId { get; set; }
+    public int transferId { get; set; }
+    [ForeignKey(nameof(transferId))] public LearnerTransfer transfer { get; set; } = null!;
+    public int authorId { get; set; }
+    public User author { get; set; } = null!;
+    public DateTimeOffset createdAt { get; set; } = DateTimeOffset.UtcNow;
+    public string action { get; set; } = "";
+    public string? note { get; set; }
+}
+
+public sealed record TransferNote([Required, MaxLength(2000)] string Comments);
+public sealed record TransferAssignment(int UserId);

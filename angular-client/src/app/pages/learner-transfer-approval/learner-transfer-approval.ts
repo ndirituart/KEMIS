@@ -20,6 +20,9 @@ interface TransferRequest {
   toInstitutionName: string;
   requestedAt: string;
   status: 'Pending' | Decision;
+  awaitingAcceptance: boolean;
+  acceptedAt: string | null;
+  appealReason: string | null;
   requestComments: string | null;
   decisionComments: string | null;
 }
@@ -51,10 +54,10 @@ export class LearnerTransferApproval implements OnInit {
 
   showDetailsModal = false;
   showCommentModal = false;
-  showDecisionModal = false;
+  showActionModal = false;
   selectedTransfer: TransferRequest | null = null;
-  status: Decision | null = null;
-  decisionComment = '';
+  action: 'Appeal' | 'Accept' | null = null;
+  appealReason = '';
 
   ngOnInit(): void {
     this.loadTransfers(this.route.snapshot.queryParamMap.get('view') === 'outgoing' ? 'outgoing' : 'incoming');
@@ -94,41 +97,41 @@ export class LearnerTransferApproval implements OnInit {
     this.showCommentModal = true;
   }
 
-  openDecisionModal(transfer: TransferRequest, decision: Decision): void {
+  openActionModal(transfer: TransferRequest, action: 'Appeal' | 'Accept'): void {
     this.selectedTransfer = transfer;
-    this.status = decision;
-    this.decisionComment = '';
-    this.showDecisionModal = true;
+    this.action = action;
+    this.appealReason = '';
+    this.showActionModal = true;
   }
 
   closeModals(): void {
     if (this.isSubmitting()) return;
     this.showDetailsModal = false;
     this.showCommentModal = false;
-    this.showDecisionModal = false;
+    this.showActionModal = false;
     this.selectedTransfer = null;
-    this.status = null;
+    this.action = null;
   }
 
-  submitDecision(): void {
+  submitAction(): void {
     const transfer = this.selectedTransfer;
-    const decision = this.status;
-    if (!transfer || !decision || this.view() !== 'incoming' || this.isSubmitting()) return;
+    const action = this.action;
+    if (!transfer || !action || this.isSubmitting()) return;
+    if (action === 'Accept' && (this.view() !== 'incoming' || !transfer.awaitingAcceptance || transfer.status !== 'Approved')) return;
+    if (action === 'Appeal' && (this.view() !== 'outgoing' || transfer.status !== 'Rejected' || !this.appealReason.trim())) return;
 
     this.isSubmitting.set(true);
-    this.http.post<TransferRequest>(`${this.url}/${transfer.transferId}/Decision`, {
-      decision,
-      comments: this.decisionComment.trim(),
-    }).subscribe({
+    const body = action === 'Appeal' ? { comments: this.appealReason.trim() } : {};
+    this.http.post<TransferRequest>(this.url + '/' + transfer.transferId + '/' + action, body).subscribe({
       next: updated => {
         this.transfers.update(rows => rows.map(row => row.transferId === updated.transferId ? updated : row));
         this.isSubmitting.set(false);
         this.closeModals();
-        this.notification.showSuccess(`Transfer ${decision.toLowerCase()} successfully!`);
+        this.notification.showSuccess(action === 'Appeal' ? 'Appeal submitted.' : 'Transfer accepted.');
       },
       error: (error: HttpErrorResponse) => {
         this.isSubmitting.set(false);
-        this.notification.showError(this.errorMessage(error, 'Could not save your decision.'));
+        this.notification.showError(this.errorMessage(error, 'Could not save this update.'));
       }
     });
   }
@@ -136,7 +139,7 @@ export class LearnerTransferApproval implements OnInit {
   private errorMessage(error: HttpErrorResponse, fallback: string): string {
     if (error.status === 0 || error.status >= 500) return fallback;
     if (error.status === 401) return 'Sign in with an active Head of Institution account.';
-    if (error.status === 403) return 'Only the learner?s current institution can decide this request.';
+    if (error.status === 403) return 'Your school cannot perform this action.';
     return typeof error.error === 'string' ? error.error : error.error?.message || fallback;
   }
 }

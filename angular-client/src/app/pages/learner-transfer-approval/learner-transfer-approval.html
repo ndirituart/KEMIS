@@ -1,6 +1,6 @@
 <div class="page-container">
   <div class="page-header">
-    <h2 class="text-primary">Learner Transfer Approval</h2>
+    <h2 class="text-primary">Learner Transfer Requests</h2>
   </div>
 
   <div class="d-flex flex-wrap gap-2 mb-2" aria-label="Transfer views">
@@ -15,7 +15,7 @@
   </div>
   <p>{{ view() === 'incoming'
     ? 'Requests from other schools for learners enrolled at your institution.'
-    : 'Requests your institution sent to the learners? current schools.' }}</p>
+    : 'Requests your institution sent for review.' }}</p>
 
   <div class="table-section">
     <div class="table-search-row">
@@ -74,13 +74,15 @@
                 'text-success': t.status === 'Approved',
                 'text-danger': t.status === 'Rejected'
               }">{{ t.status }}</span>
+              <div *ngIf="t.appealReason && t.status === 'Pending'">Appeal under review</div>
+              <div *ngIf="t.awaitingAcceptance">Awaiting acceptance</div>
+              <div *ngIf="t.acceptedAt">Accepted {{ t.acceptedAt | date:'mediumDate' }}</div>
             </td>
             <td>
-              <!-- If pending, show Approve/Reject. -->
-              <div *ngIf="view() === 'incoming' && t.status === 'Pending'" class="d-flex gap-2">
-                <button class="btn-success btn-sm" (click)="openDecisionModal(t, 'Approved')">Approve</button>
-                <button class="btn-danger btn-sm" (click)="openDecisionModal(t, 'Rejected')">Reject</button>
-              </div>
+              <button *ngIf="view() === 'incoming' && t.status === 'Approved' && t.awaitingAcceptance"
+                class="btn-success btn-sm" (click)="openActionModal(t, 'Accept')">Accept decision</button>
+              <button *ngIf="view() === 'outgoing' && t.status === 'Rejected'"
+                class="btn-primary btn-sm" (click)="openActionModal(t, 'Appeal')">Appeal</button>
             </td>
           </tr>
         </tbody>
@@ -138,6 +140,7 @@
       </div>
       <div class="modal-body">
         <div class="mb-3">
+          <p *ngIf="selectedTransfer?.appealReason">Appeal: {{ selectedTransfer?.appealReason }}</p>
           <label class="fw-bold">Requesting Institution Comment:</label>
           <p class="p-2 bg-light border rounded">{{ selectedTransfer?.requestComments || 'No comment provided by requesting school.' }}</p>
         </div>
@@ -153,25 +156,24 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- MODAL 3: APPROVE / REJECT DECISION         -->
-  <!-- ========================================== -->
-  <div class="modal-backdrop" *ngIf="showDecisionModal">
+  <div class="modal-backdrop" *ngIf="showActionModal && selectedTransfer">
     <div class="modal-dialog" style="max-width: 500px;">
-      <div class="modal-header" [ngClass]="status === 'Approved' ? 'bg-success' : 'bg-danger'" style="color: white;">
-        <h5 class="modal-title">{{ status }} Transfer</h5>
-        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">{{ action }} transfer decision</h5>
       </div>
       <div class="modal-body">
-        <p>Are you sure you want to <strong>{{ status === 'Approved' ? 'approve' : 'reject' }}</strong> the transfer request for <strong>{{ selectedTransfer ? learnerName(selectedTransfer) : '' }}</strong>?</p>
-        <div class="mb-3">
-          <label class="form-label fw-bold">Add a comment (Optional)</label>
-          <textarea class="form-control" rows="3" [(ngModel)]="decisionComment" maxlength="2000" [disabled]="isSubmitting()" placeholder="Enter reason for decision..."></textarea>
-        </div>
+        <p>{{ learnerName(selectedTransfer) }} ? {{ selectedTransfer.status }}</p>
+        <p>{{ selectedTransfer.decisionComments }}</p>
+        <p *ngIf="action === 'Accept'">Acceptance will move the learner to {{ selectedTransfer.toInstitutionName }}.</p>
+        <label *ngIf="action === 'Appeal'">Reason for appeal
+          <textarea class="form-control" rows="3" [(ngModel)]="appealReason" maxlength="2000" required></textarea>
+        </label>
       </div>
       <div class="modal-footer">
         <button class="btn-secondary" (click)="closeModals()">Cancel</button>
-        <button class="btn" [ngClass]="status === 'Approved' ? 'btn-success' : 'btn-danger'" (click)="submitDecision()" [disabled]="isSubmitting()">
-          {{ isSubmitting() ? 'Saving?' : (status === 'Approved' ? 'Confirm approval' : 'Confirm rejection') }}
+        <button class="btn btn-primary" (click)="submitAction()"
+          [disabled]="isSubmitting() || (action === 'Appeal' && !appealReason.trim())">
+          {{ action === 'Appeal' ? 'Submit appeal' : 'Accept decision' }}
         </button>
       </div>
     </div>

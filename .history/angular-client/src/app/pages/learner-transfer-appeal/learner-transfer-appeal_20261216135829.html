@@ -1,0 +1,183 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2 class="text-primary">Learner Transfer Appeal for CDEs and</h2>
+  </div>
+
+  <div class="table-section">
+    <div class="table-search-row">
+      <input type="text" class="form-control search-input" placeholder="Search" [(ngModel)]="tableSearch">
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <span>Loading transfer requests...</span>
+    </div>
+
+    <!-- Empty State (Matches Screenshot) -->
+    <div *ngIf="!isLoading && transfers.length === 0" class="no-data-message">
+      No Records to display
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-responsive" *ngIf="!isLoading && transfers.length > 0">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Releasing School</th>
+            <th>Requesting School</th>
+            <th>Learner Name</th>
+            <th>ULI</th>
+            <th>Sub County</th>
+            <th>Request Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of transfers">
+            <td>
+              <strong>{{ t.releasingSchool }}</strong><br>
+              <small class="text-muted">{{ t.releasingSchoolDetails?.subCounty }}, {{ t.releasingSchoolDetails?.county }}</small>
+            </td>
+            <td>
+              <strong>{{ t.requestedSchool }}</strong><br>
+              <small class="text-muted">{{ t.requestingSchoolDetails?.subCounty }}, {{ t.requestingSchoolDetails?.county }}</small>
+            </td>
+            <td>{{ t.learnerName }}</td>
+            <td>{{ t.uli }}</td>
+            <td>{{ t.requestingSchoolDetails?.subCounty || 'N/A' }}</td>
+            <td>{{ t.requestDate | date:'dd-MM-yyyy hh:mm a' }}</td>
+            <td>
+              <span class="badge-status" [ngClass]="{
+                'badge-pending': t.status === 'Pending',
+                'badge-approved': t.status === 'Approved',
+                'badge-rejected': t.status === 'Rejected'
+              }">{{ t.status }}</span>
+            </td>
+            <td class="action-buttons">
+              <!-- View Details -->
+              <button class="btn-icon" (click)="openDetailsModal(t)" title="View Details">
+                <i class="bi bi-eye-fill"></i>
+              </button>
+              <!-- Comment -->
+              <button class="btn-icon" (click)="openCommentModal(t)" title="Add Comment">
+                <i class="bi bi-chat-fill"></i>
+              </button>
+              
+              <!-- Decision Buttons for Pending -->
+              <ng-container *ngIf="t.status === 'Pending'">
+                <button class="btn-approve" (click)="openDecisionModal(t, 'Approved')">Approve</button>
+                <button class="btn-reject" (click)="openDecisionModal(t, 'Rejected')">Reject</button>
+              </ng-container>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="table-footer" *ngIf="!isLoading && transfers.length > 0">
+      <span>Showing 1-{{transfers.length}} of {{transfers.length}} entries</span>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: INSTITUTION DETAILS & ASSIGN SCDE -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showDetailsModal">
+    <div class="modal-dialog large-modal">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">Transfer Details</h5>
+        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="details-columns">
+          <!-- Releasing School -->
+          <div class="school-column">
+            <h6 class="column-header">I. Releasing School</h6>
+            <div class="detail-list">
+              <div class="detail-row"><span>Institution Name</span> : {{ selectedTransfer?.releasingSchool }}</div>
+              <div class="detail-row"><span>Sub County</span> : {{ selectedTransfer?.releasingSchoolDetails?.subCounty }}</div>
+              <div class="detail-row"><span>County</span> : {{ selectedTransfer?.releasingSchoolDetails?.county }}</div>
+              <div class="detail-row"><span>Type</span> : {{ selectedTransfer?.releasingSchoolDetails?.institutionType }}</div>
+            </div>
+          </div>
+          <!-- Requesting School -->
+          <div class="school-column">
+            <h6 class="column-header">II. Requesting School</h6>
+            <div class="detail-list">
+              <div class="detail-row"><span>Institution Name</span> : {{ selectedTransfer?.requestedSchool }}</div>
+              <div class="detail-row"><span>Sub County</span> : {{ selectedTransfer?.requestingSchoolDetails?.subCounty }}</div>
+              <div class="detail-row"><span>County</span> : {{ selectedTransfer?.requestingSchoolDetails?.county }}</div>
+              <div class="detail-row"><span>Type</span> : {{ selectedTransfer?.requestingSchoolDetails?.institutionType }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Info -->
+        <div class="mt-4 p-3 bg-light rounded">
+          <h6 class="fw-bold">Learner Information</h6>
+          <p><strong>Name:</strong> {{ selectedTransfer?.learnerName }}</p>
+          <p><strong>ULI:</strong> {{ selectedTransfer?.uli }}</p>
+          <p><strong>Request Comment:</strong> {{ selectedTransfer?.requestComments || 'None' }}</p>
+        </div>
+
+        <!-- Assign SCDE Section -->
+        <div class="mt-3">
+          <h6 class="fw-bold">Assign an SCDE for Review</h6>
+          <select class="form-control" [(ngModel)]="selectedSCDE">
+            <option value="">Select SCDE...</option>
+            <option value="scde1">SCDE 1 (Embakasi)</option>
+            <option value="scde2">SCDE 2 (Westlands)</option>
+          </select>
+          <button class="btn btn-sm btn-primary mt-2" (click)="assignSCDE()">Assign</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-danger" (click)="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: ADD COMMENT                       -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showCommentModal">
+    <div class="modal-dialog small-modal">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">Add Comment</h5>
+        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Comment for Learner Transfer</label>
+        <textarea class="form-control" rows="3" [(ngModel)]="newCommentText"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModals()">Cancel</button>
+        <button class="btn-primary" (click)="openDecisionModal(selectedTransfer, 'Approved')">Save & Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: APPROVE / REJECT DECISION         -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showDecisionModal">
+    <div class="modal-dialog small-modal">
+      <div class="modal-header" [ngClass]="decisionType === 'Approved' ? 'bg-success' : 'bg-danger'" style="color:white;">
+        <h5 class="modal-title">{{ decisionType }} Transfer</h5>
+        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Confirm <strong>{{ decisionType | lowercase }}</strong> for <strong>{{ selectedTransfer?.learnerName }}</strong>?</p>
+        <textarea class="form-control" rows="2" [(ngModel)]="decisionComment" placeholder="Add decision notes..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModals()">Cancel</button>
+        <button class="btn" [ngClass]="decisionType === 'Approved' ? 'btn-success' : 'btn-danger'" (click)="submitDecision()">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
