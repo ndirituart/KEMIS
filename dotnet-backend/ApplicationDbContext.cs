@@ -41,9 +41,55 @@ public class ApplicationDbContext : DbContext
         schools.Property(s => s.status).IsConcurrencyToken();
         schools.Property(s => s.updatedAt).IsConcurrencyToken();
 
-        modelBuilder.Entity<LearnerTransfer>()
-        .Property(t => t.Version)
-        .IsRowVersion(); // Npgsql maps this to xmin    
+        modelBuilder.Entity<LearnerTransfer>(e =>
+            {
+                e.HasKey(t => t.transferId);
+                e.Property(t => t.Version).IsRowVersion(); //Track version control of the same request
+                e.Property(t => t.status)
+                    .HasMaxLength(20)
+                    .HasDefaultValue("Pending");
+                e.Property(t => t.awaitingAcceptance)
+                    .HasDefaultValue(true);
+                e.HasOne(t => t.learner)
+                    .WithMany()
+                    .HasForeignKey(t => t.learnerId)
+                    .OnDelete(DeleteBehavior.Cascade);
+                e.HasOne(t => t.fromInstitution)
+                    .WithMany()
+                    .HasForeignKey(t => t.fromInstitutionId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(t => t.toInstitution)
+                    .WithMany()
+                    .HasForeignKey(t => t.toInstitutionId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(t => t.initiatedByUser)
+                    .WithMany()
+                    .HasForeignKey(t => t.initiatedByUserId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(t => t.decidedByUser)
+                    .WithMany()
+                    .HasForeignKey(t => t.decidedByUserId)
+                    .OnDelete(DeleteBehavior.SetNull);
+                e.HasOne(t => t.assignedToUser)
+                    .WithMany()
+                    .HasForeignKey(t => t.assignedToUserId)
+                    .OnDelete(DeleteBehavior.SetNull);
+                e.HasMany(t => t.activities)
+                    .WithOne(a => a.transfer)
+                    .HasForeignKey(a => a.transferId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+        modelBuilder.Entity<TransferActivity>(e =>
+        {
+            e.HasKey(a => a.activityId);
+            e.Property(a => a.action).HasMaxLength(100).IsRequired();
+            e.Property(a => a.note).HasMaxLength(2000);
+            e.HasOne(a => a.author)
+                .WithMany()
+                .HasForeignKey(a => a.authorId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });   
 
 
     }

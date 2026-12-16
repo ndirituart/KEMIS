@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace dotnet_backend.Models;
 
 [Table("LearnerTransfers")]
+//The transfer object itself
 public class LearnerTransfer
 {
     [Key]
@@ -46,7 +47,7 @@ public class LearnerTransfer
     [MaxLength(2000)]
     public string? decisionComments { get; set; }
 }
-
+//The transfer request object that is sent to the SCDE for approval
 public sealed record CreateLearnerTransferRequest
 {
     [Required]
@@ -67,7 +68,8 @@ public sealed record ReviewLearnerTransferRequest
     public string? Comments { get; init; }
 }
 
-/// <summary>Transfer request details, including the learner ULI and decision audit fields.</summary>
+/// Transfer request details, including the learner ULI 
+/// and decision audit fields
 public sealed record LearnerTransferResponse(
     int TransferId,
     int LearnerId,
@@ -92,6 +94,8 @@ public sealed record LearnerTransferResponse(
     DateTimeOffset? AcceptedAt,
     string? AppealReason);
 
+//This is a separate object that tracks the Transfer journey for the HOI
+//CDE assigning an SCDE who may approve/reject and then goes back to new HOI
 [Table("TransferActivities")]
 public class TransferActivity
 {
