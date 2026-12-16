@@ -34,8 +34,7 @@ throw new Error('Method not implemented.');
     cluster: 'All',
     fromDate: '',
     toDate: '',
-    county: 'Nairobi',
-    subCounty: 'All'
+    subCounty: 'Nairobi',
   };
 
   tableSearch = '';
@@ -55,30 +54,40 @@ throw new Error('Method not implemented.');
   }
 
   fetchLearners() {
-    // Use 'All' for the cluster param if it's currently set to 'All', 
-    // otherwise pass the selected cluster.
-    const clusterParam = this.filter.cluster === 'All' ? 'All' : this.filter.cluster;
-    
-    const url = `http://localhost:5215/api/Learners/cluster/subcounty/${encodeURIComponent(this.filter.subCounty)}?clusterName=${encodeURIComponent(clusterParam)}`;
-    
+    const { subCounty, cluster, institutionLevel, fromDate, toDate } = this.filter;
+    const base = 'http://localhost:5215/api/Learners';
+    const countyPath = encodeURIComponent(subCounty);
+    const url = cluster === 'All'
+      ? `${base}/subCounty/${countyPath}?report=true`
+      : `${base}/cluster/subCounty/${countyPath}?clusterName=${encodeURIComponent(cluster)}&report=true`;
+
+    //This is failing because it sees "All" as a cluster const url = `http://localhost:5215/api/Learners/cluster/subcounty/${encodeURIComponent(this.filter.subCounty)}?clusterName=${encodeURIComponent(clusterParam)}`;
+
     console.log(' Fetching learners from:', url);
 
-    this.http.get<any[]>(url).subscribe({
+   this.http.get<any[]>(url).subscribe({
       next: (res) => {
-        console.log(' Learners received:', res.length);
-        
-        // Calculate age dynamically for each learner
-        this.allLearners = res.map(learner => ({
+        const matches = (value: string | null, selected: string) =>
+          selected === 'All' || value?.trim().toLowerCase() === selected.toLowerCase();
+        this.learners = res.filter(learner => {
+          const date = learner.createdAt?.slice(0, 10);
+          return matches(learner.institutionLevel, institutionLevel)
+            && matches(learner.subCounty, subCounty)
+            && (!fromDate || date >= fromDate)
+            && (!toDate || date <= toDate);
+        }).map(learner => ({
           ...learner,
+          indexNo: learner.knecAssessmentNumber,
+          institution: learner.institutionName,
+          sneStatus: learner.isSne ? 'Yes' : 'No',
+          createdDate: learner.createdAt?.slice(0, 10),
           age: this.calculateAge(learner.dateOfBirth)
         }));
-        
-        this.learners = [...this.allLearners];
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.error(' Failed to fetch learners:', err);
-        this.notification.showError('Failed to load learners for this cluster.');
+        console.error('Failed to fetch learners', err);
+        this.notification.showError('Failed to load learners.');
       }
     });
   }
@@ -97,7 +106,7 @@ throw new Error('Method not implemented.');
 
   onSearch() {
     //Default is "All" clusters before narrowing down
-    
+
     if (this.filter.cluster === 'All') {
       this.fetchLearners();
       return;

@@ -6,7 +6,7 @@
   <!-- Filters Section -->
   <div class="filter-section">
     <div class="filter-grid">
-      
+
       <!-- Institution Level -->
       <div class="filter-group">
         <label>Institution Level</label>
@@ -33,14 +33,6 @@
       <div class="filter-group">
         <label>To</label>
         <input type="date" class="form-control" [(ngModel)]="filter.toDate">
-      </div>
-
-      <!-- County (Locked to SCDE's county) -->
-      <div class="filter-group">
-        <label>County</label>
-        <select class="form-select bg-light" [(ngModel)]="filter.county">
-          <option *ngFor="let county of counties" [value]="county">{{ county }}</option>
-        </select>
       </div>
 
       <!-- Subcounty (Locked to SCDE's subcounty) -->
