@@ -23,14 +23,14 @@
               {
                 "glob": "**/*",
                 "input": "src/assets",
-                "output": "assets" 
+                "output": "assets"
               }
             ],
             "styles": [
               "src/styles.css",
               "./node_modules/bootstrap/dist/css/bootstrap-grid.css",
-              "./node_modules/bootstrap-icons/font/bootstrap-icons.css"
-             
+              "./node_modules/bootstrap-icons/font/bootstrap-icons.css",
+              "leaflet/dist/leaflet.css"
 
             ]
           },

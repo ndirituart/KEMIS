@@ -1,0 +1,74 @@
+<!-- Main Page Content -->
+<div class="page-container">
+  <div class="page-header">
+    <h2 class="text-primary">Learner Transfer</h2>
+    
+  </div>
+
+
+  <div class="content-area">
+    <p>Click the button below to initiate a transfer request for a learner from another institution.</p>
+    <button class="btn-primary" (click)="openSearchModal()">Transfer Learner</button>
+    <a class="ms-3" routerLink="/hoi/learner-transfer-approval" [queryParams]="{ view: 'outgoing' }">View transfer status</a>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TRANSFER MODAL (Screen 3)                  -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showSearchModal">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-header bg-info text-white justify-content-center">
+        <h5 class="modal-title">Create</h5>
+        <button type="button" class="btn-close-white" style="position: absolute; right: 1rem;" (click)="closeSearchModal()" [disabled]="isSearching() || isSubmitting()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Search Form -->
+        <div class="search-form">
+          <label class="fw-bold">Unique Learner Identifier (ULI) <span class="text-danger">*</span></label>
+          <div class="search-input-group">
+            <input type="text" class="form-control" [(ngModel)]="searchUli" (ngModelChange)="foundLearner.set(null)" (keydown.enter)="searchLearner()" [disabled]="isSearching() || isSubmitting()" placeholder="Enter ULI...">
+            <button class="btn-outline-red" (click)="searchLearner()" [disabled]="isSearching() || isSubmitting() || !searchUli.trim()">
+              {{ isSearching() ? 'Searching...' : 'Search' }}
+            </button>
+          </div>
+        </div>
+
+       <!-- Fetched Learner Details (If found) -->
+        <div class="learner-details-box mt-4" *ngIf="foundLearner() as learner">
+          <h6 class="text-success mb-3">Learner Found!</h6>
+          
+          <div class="d-flex align-items-start gap-4">
+            
+            <!-- New Idea to have Dynamic Image Display -->
+            <div class="profile-pic-container">
+              <img 
+                [src]="learner.studentPhotoUrl ? 'http://localhost:5215' + learner.studentPhotoUrl : 'assets/default-avatar.png'"
+                alt="Student Photo" 
+                class="profile-pic"
+                onerror="this.src='assets/default-avatar.png'"
+              >
+            </div>
+
+            <!-- Learner Details -->
+            <div class="details-grid flex-grow-1">
+              <div><strong>Name:</strong> {{ learner.firstName }} {{ learner.middleName }} {{ learner.lastName }}</div>
+              <div><strong>Grade:</strong> {{ learner.grade }}</div>
+              <div><strong>Current School:</strong> {{ learner.institutionName }}</div>
+              <div><strong>Location:</strong> {{ learner.subCounty }}, {{ learner.county }}</div>
+              <div><strong>Gender:</strong> {{ learner.gender }}</div>
+              <div><strong>ULI:</strong> {{ learner.uli }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-outline-red" (click)="closeSearchModal()" [disabled]="isSearching() || isSubmitting()">Close</button>
+        <button class="btn-primary" (click)="requestTransfer()" [disabled]="!foundLearner() || isSubmitting()">
+          {{ isSubmitting() ? 'Submitting?' : 'Request Transfer' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

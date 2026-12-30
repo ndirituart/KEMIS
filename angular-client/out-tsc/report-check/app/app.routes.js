@@ -46,7 +46,12 @@ import { OrphanLearnersSubCounty } from './pages/orphan-learners-sub-county/orph
 import { SubCountyQualityAssurance } from './pages/sub-county-quality-assurance/sub-county-quality-assurance';
 import { InspectedSchools } from './pages/inspected-schools/inspected-schools';
 import { PendingInspections } from './pages/pending-inspections/pending-inspections';
+//5. Super Admin and their children routes
 import { SuperAdmin } from './pages/super-admin/super-admin';
+import { SystemLearners } from './pages/system-learners/system-learners';
+import { SystemSchools } from './pages/system-schools/system-schools';
+import { SystemTransfers } from './pages/system-transfers/system-transfers';
+import { SystemUsers } from './pages/system-users/system-users';
 //guards for routes
 import { adminGuard } from './guards/admin/admin-guard';
 import { cDEGuard } from './guards/cde/cde-guard';
@@ -59,7 +64,7 @@ import { HoiLayout } from './layout/hoi-layout/hoi-layout';
 // import { CdeLayoutComponent } from '../layouts/cde-layout/cde-layout.';
 import { ScdeLayout } from '../app/layout/scde-layout/scde-layout';
 import { ScqasoLayout } from './layout/scqaso-layout/scqaso-layout';
-// import { AdminLayoutComponent } from '../layouts/admin-layout/admin-layout';
+import { AdminLayout } from './layouts/admin-layout/admin-layout';
 export const routes = [
     { path: 'user-profile', component: UserProfile },
     { path: 'change-password', component: ChangePassword },
@@ -141,8 +146,34 @@ export const routes = [
             { path: 'pending-inspections', component: PendingInspections },
         ]
     },
-    { path: 'sub-county-quality-assurance', redirectTo: 'scqaso/sub-county-quality-assurance', pathMatch: 'full' },
-    { path: 'super-admin', component: SuperAdmin, canActivate: [adminGuard], data: { allowedRoles: 'Admin' } },
-    { path: '', redirectTo: 'home', pathMatch: 'full' },
+
+      //SCQASO Children Pages
+    {
+        path: 'scqaso',
+        component: ScqasoLayout,
+        canActivateChild: [subCountyQAGuard],
+        data: { allowedRoles: 'Sub-County Quality Assurance and Standards Officer (SCQASO)' },
+        children: [
+            { path: '', redirectTo: 'sub-county-quality-assurance', pathMatch: 'full' },
+            { path: 'sub-county-quality-assurance', component: SubCountyQualityAssurance },
+            { path: 'inspected-schools', component: InspectedSchools },
+            { path: 'pending-inspections', component: PendingInspections },
+        ]
+    },
+    //Super Admin Children pages
+    {
+      path: 'admin',
+      component: AdminLayout,
+      canActivateChild: [adminGuard],
+      data: { allowedRoles: 'Admin'},
+      children: [
+        { path: '', redirectTo: 'super-admin', pathMatch: 'full' },
+        { path: 'system-learners', component: SystemLearners },
+        { path: 'system-schools', component: SystemSchools },
+        { path: 'system-transfers', component: SystemTransfers },
+        { path: 'system-users', component: SystemUsers}
+      ]
+    },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
     { path: '**', redirectTo: 'home' }
 ];

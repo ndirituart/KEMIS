@@ -1,0 +1,82 @@
+<div class="dashboard-wrapper">
+  <!-- SIDEBAR           -->
+   <aside class="sidebar">
+     <div class="sidebar-logo">
+      <img src="../../../assets/default-avatar.png" alt="Avatar" class="logo-img">
+    </div>
+        <nav class="sidebar-nav">
+      <!-- 1. Dashboard (Default) -->
+      <a class="nav-item" href="/admin/super-admin">
+        <i class="bi bi-grid-fill"></i>
+        <span>Dashboard</span>
+      </a>
+
+        <!-- 2. Menu Search (Will just do a search tab instead) -->
+      <a class="nav-item">
+        <i class="bi bi-search"></i>
+        <span>Menu Search</span>
+      </a>
+
+      <!-- 3. KEMIS Reports-->
+      <div class="nav-parent has-children">
+        <a class="nav-item">
+          <i class="bi bi-clipboard-check"></i>
+          <span>System Management</span>
+        </a>
+        <ul class="nav-children">
+         <li><a routerLink="/admin/system-users" routerLinkActive="active">System Users</a></li>
+          <li><a routerLink="/admin/system-schools" routerLinkActive="active">System Schools</a></li>
+          <li><a routerLink="/admin/system-learners" routerLinkActive="active">System Learners</a></li>
+          <li><a routerLink="/admin/system-transfers" routerLinkActive="active">System Learner Transfers</a></li>
+        </ul>
+      </div>
+
+       <!-- 4. Registration -->
+      <div class="nav-parent has-children">
+        <a class="nav-item">
+          <i class="bi bi-pencil-square"></i>
+          <span>Registration</span>
+        </a>
+        <ul class="nav-children">
+          <li><a routerLink="sign-up">System User Registration</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="main-content">
+
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <button class="back-btn"><i class="bi bi-chevron-left"></i></button>
+        <!-- The text "nation" is cut off in the screenshot, likely part of "Onboarding Nation" or similar
+        <span class="header-text">nation</span> -->
+      </div>
+
+      <div class="header-right">
+        <!-- New Dropdowns -->
+        <select class="form-select header-select" [(ngModel)]="selectedLevel">
+          <option value="Junior School">Junior School</option>
+          <option value="Primary School">Primary School</option>
+          <option value="Secondary School">Secondary School</option>
+        </select>
+        <select class="form-select header-select" [(ngModel)]="selectedSubCounty">
+          <option value="" disabled selected>▼ Select Sub-County</option>
+          <!--Collects Subcounty based on County -->
+          <option *ngFor="let subCounty of subCounty" [value]="subCounty">
+            {{ subCounty }}
+          </option>
+        </select>
+
+        <app-user-menu></app-user-menu>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT (Allows each page to render its content) -->
+    <router-outlet></router-outlet>
+
+  </main>
+</div>

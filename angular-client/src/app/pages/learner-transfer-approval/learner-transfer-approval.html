@@ -2,17 +2,36 @@
   <div class="page-header">
     <h2 class="text-primary">Learner Transfer Requests</h2>
   </div>
+<!--Improving styling of these buttons here and on CSS-->
+ <div class="d-flex flex-wrap gap-2 mb-2 transfer-views" aria-label="Transfer views">
+  <button type="button" class="btn transfer-view-btn"
+          data-variant="incoming"
+          [class.is-active]="view() === 'incoming'"
+          [attr.aria-pressed]="view() === 'incoming'"
+          [disabled]="isLoading()"
+          (click)="loadTransfers('incoming')">
+    <i class="bi bi-box-arrow-in-down"></i>
+    <span>Incoming</span>
+  </button>
 
-  <div class="d-flex flex-wrap gap-2 mb-2" aria-label="Transfer views">
-    <button type="button" class="btn" [class.btn-primary]="view() === 'incoming'"
-      [class.btn-outline-secondary]="view() !== 'incoming'" [attr.aria-pressed]="view() === 'incoming'"
-      [disabled]="isLoading()" (click)="loadTransfers('incoming')">Incoming</button>
-    <button type="button" class="btn" [class.btn-primary]="view() === 'outgoing'"
-      [class.btn-outline-secondary]="view() !== 'outgoing'" [attr.aria-pressed]="view() === 'outgoing'"
-      [disabled]="isLoading()" (click)="loadTransfers('outgoing')">Outgoing</button>
-    <button type="button" class="btn btn-outline-secondary" [disabled]="isLoading()"
-      (click)="loadTransfers(view())">Refresh</button>
-  </div>
+  <button type="button" class="btn transfer-view-btn"
+          data-variant="outgoing"
+          [class.is-active]="view() === 'outgoing'"
+          [attr.aria-pressed]="view() === 'outgoing'"
+          [disabled]="isLoading()"
+          (click)="loadTransfers('outgoing')">
+    <i class="bi bi-box-arrow-up"></i>
+    <span>Outgoing</span>
+  </button>
+
+  <button type="button" class="btn transfer-view-btn"
+          data-variant="refresh"
+          [disabled]="isLoading()"
+          (click)="loadTransfers(view())">
+    <i class="bi bi-recycle"></i>
+    <span>Refresh</span>
+  </button>
+</div>
   <p>{{ view() === 'incoming'
     ? 'Requests from other schools for learners enrolled at your institution.'
     : 'Requests your institution sent for review.' }}</p>

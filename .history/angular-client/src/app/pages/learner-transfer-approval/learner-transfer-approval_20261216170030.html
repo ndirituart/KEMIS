@@ -1,0 +1,211 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2 class="text-primary">Learner Transfer Requests</h2>
+  </div>
+
+ <div class="d-flex flex-wrap gap-2 mb-2 transfer-views" aria-label="Transfer views">
+  <button type="button" class="btn transfer-view-btn"
+          data-variant="incoming"
+          [class.is-active]="view() === 'incoming'"
+          [attr.aria-pressed]="view() === 'incoming'"
+          [disabled]="isLoading()"
+          (click)="loadTransfers('incoming')">
+    <svg class="transfer-view-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+         viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 1v9.5l3.2-3.2 1.1 1.1L8 13.7 3.7 8.4l1.1-1.1L8 10.5V1h0z"/>
+      <path d="M2 14h12v1.5H2z"/>
+    </svg>
+    <span>Incoming</span>
+  </button>
+
+  <button type="button" class="btn transfer-view-btn"
+          data-variant="outgoing"
+          [class.is-active]="view() === 'outgoing'"
+          [attr.aria-pressed]="view() === 'outgoing'"
+          [disabled]="isLoading()"
+          (click)="loadTransfers('outgoing')">
+    <svg class="transfer-view-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+         viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 15V5.5L4.8 8.7 3.7 7.6 8 3.3l4.3 4.3-1.1 1.1L8 5.5V15h0z"/>
+      <path d="M2 1h12v1.5H2z"/>
+    </svg>
+    <span>Outgoing</span>
+  </button>
+
+  <button type="button" class="btn transfer-view-btn"
+          data-variant="refresh"
+          [disabled]="isLoading()"
+          (click)="loadTransfers(view())">
+    <svg class="transfer-view-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+         viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 3a5 5 0 1 0 4.9 6h1.5A6.5 6.5 0 1 1 8 1.5c1.8 0 3.4.7 4.6 1.9V1.5h1.5v4.5h-4.5V4.5h2.2A4.98 4.98 0 0 0 8 3z"/>
+    </svg>
+    <span>Refresh</span>
+  </button>
+</div>
+  <p>{{ view() === 'incoming'
+    ? 'Requests from other schools for learners enrolled at your institution.'
+    : 'Requests your institution sent for review.' }}</p>
+
+  <div class="table-section">
+    <div class="table-search-row">
+      <input type="text" class="form-control search-input" placeholder="Search by learner, ULI or school" aria-label="Search transfer requests"
+        [ngModel]="search()" (ngModelChange)="search.set($event)">
+    </div>
+
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Releasing Institution</th>
+            <th>Requested Institution</th>
+            <th>Learner Full Name</th>
+            <th>Unique Learner Identifier (ULI)</th>
+            <th>Institution Details</th>
+            <th>Transfer Requested Date</th>
+            <th>Comments</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="isLoading()">
+            <td colspan="9" class="text-center py-4">Loading transfer requests...</td>
+          </tr>
+          <tr *ngIf="loadError()">
+            <td colspan="9" class="text-center py-4 text-danger" role="alert">{{ loadError() }}</td>
+          </tr>
+          <tr *ngIf="!isLoading() && !loadError() && filteredTransfers().length === 0">
+            <td colspan="9" class="text-center py-4">
+              {{ search().trim() ? 'No transfers match your search.' : 'No ' + view() + ' transfer requests found.' }}
+            </td>
+          </tr>
+
+          <tr *ngFor="let t of filteredTransfers()">
+            <td>{{ t.fromInstitutionName }}</td>
+            <td>{{ t.toInstitutionName }}</td>
+            <td>{{ learnerName(t) }}</td>
+            <td>{{ t.uli }}</td>
+            <td>
+              <button class="btn-outline-red" (click)="openDetailsModal(t)">
+                <i class="bi bi-eye-fill text-danger"></i> View
+              </button>
+            </td>
+            <td>{{ t.requestedAt | date:'dd-MM-yyyy hh:mm a' }}</td>
+            <td class="text-center">
+              <!-- Comments Button -->
+              <button class="btn-chat" aria-label="View transfer comments" (click)="openCommentModal(t)">
+                <i class="bi bi-chat-fill"></i>
+              </button>
+            </td>
+            <td>
+              <span class="fw-bold" [ngClass]="{
+                'text-warning': t.status === 'Pending',
+                'text-success': t.status === 'Approved',
+                'text-danger': t.status === 'Rejected'
+              }">{{ t.status }}</span>
+              <div *ngIf="t.appealReason && t.status === 'Pending'">Appeal under review</div>
+              <div *ngIf="t.awaitingAcceptance">Awaiting acceptance</div>
+              <div *ngIf="t.acceptedAt">Accepted {{ t.acceptedAt | date:'mediumDate' }}</div>
+            </td>
+            <td>
+              <button *ngIf="view() === 'incoming' && t.status === 'Approved' && t.awaitingAcceptance"
+                class="btn-success btn-sm" (click)="openActionModal(t, 'Accept')">Accept decision</button>
+              <button *ngIf="view() === 'outgoing' && t.status === 'Rejected'"
+                class="btn-primary btn-sm" (click)="openActionModal(t, 'Appeal')">Appeal</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer" *ngIf="!isLoading() && !loadError()">Showing {{ filteredTransfers().length }} of {{ transfers().length }} entries</div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: VIEW INSTITUTION DETAILS          -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showDetailsModal">
+    <div class="modal-dialog" style="max-width: 800px;">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">Institution's Details</h5>
+        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="details-columns">
+          <!-- Releasing School -->
+          <div class="school-column">
+            <h6 class="column-header">I. Releasing School</h6>
+            <div class="detail-list">
+              <div class="detail-row"><span>Institution Name</span> : {{ selectedTransfer?.fromInstitutionName }}</div>
+              <div class="detail-row"><span>Institution ID</span> : {{ selectedTransfer?.fromInstitutionId }}</div>
+            </div>
+          </div>
+
+          <!-- Requesting School -->
+          <div class="school-column">
+            <h6 class="column-header">II. Requesting School</h6>
+            <div class="detail-list">
+              <div class="detail-row"><span>Institution Name</span> : {{ selectedTransfer?.toInstitutionName }}</div>
+              <div class="detail-row"><span>Institution ID</span> : {{ selectedTransfer?.toInstitutionId }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: VIEW COMMENTS                     -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showCommentModal">
+    <div class="modal-dialog" style="max-width: 500px;">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">Transfer Comments</h5>
+        <button type="button" class="btn-close-white" (click)="closeModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <p *ngIf="selectedTransfer?.appealReason">Appeal: {{ selectedTransfer?.appealReason }}</p>
+          <label class="fw-bold">Requesting Institution Comment:</label>
+          <p class="p-2 bg-light border rounded">{{ selectedTransfer?.requestComments || 'No comment provided by requesting school.' }}</p>
+        </div>
+        <div class="mb-3" *ngIf="selectedTransfer?.decisionComments">
+          <label class="fw-bold">Decision Comment:</label>
+          <p class="p-2 bg-light border rounded">{{ selectedTransfer?.decisionComments }}</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <div class="modal-backdrop" *ngIf="showActionModal && selectedTransfer">
+    <div class="modal-dialog" style="max-width: 500px;">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">{{ action }} transfer decision</h5>
+      </div>
+      <div class="modal-body">
+        <p>{{ learnerName(selectedTransfer) }} ? {{ selectedTransfer.status }}</p>
+        <p>{{ selectedTransfer.decisionComments }}</p>
+        <p *ngIf="action === 'Accept'">Acceptance will move the learner to {{ selectedTransfer.toInstitutionName }}.</p>
+        <label *ngIf="action === 'Appeal'">Reason for appeal
+          <textarea class="form-control" rows="3" [(ngModel)]="appealReason" maxlength="2000" required></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModals()">Cancel</button>
+        <button class="btn btn-primary" (click)="submitAction()"
+          [disabled]="isSubmitting() || (action === 'Appeal' && !appealReason.trim())">
+          {{ action === 'Appeal' ? 'Submit appeal' : 'Accept decision' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

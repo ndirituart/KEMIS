@@ -142,7 +142,7 @@ export class LearnersInstitution {
         this.http = inject(HttpClient);
         this.cdr = inject(ChangeDetectorRef);
         // --- Filter Data ---
-        this.institutionLevels = ['All', 'Pre-Primary', 'Primary', 'Junior School', 'Secondary', 'High School'];
+        this.institutionLevels = ['All', 'Pre-Primary School', 'Primary School', 'Junior School', 'Senior School', 'Comprehensive School'];
         this.genders = ['All', 'Male', 'Female'];
         this.grades = ['All', 'PP1', 'PP2', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
         this.counties = ['All', 'Nairobi', 'Mombasa', 'Kisumu', 'Nakuru', 'Kwale', 'Siaya', 'Nyeri'];
